@@ -10,7 +10,7 @@ test('gains add up by day; nothing for a spend; old days drop off', () => {
   assert.equal(Object.keys(l).length,C.COINLOG.keepDays);
 });
 test('a month grid starts on its weekday, Sunday first; totals and month shifts', () => {
-  const g=C.monthGrid('2026-11');assert.equal(g[0][0],'2026-11-01');// 2026-11-01 is a Sunday
+  const g=C.monthGrid('2026-11');assert.equal(g[0][0],'2026-11-01');  // is a Sunday
   assert.equal(g.flat().filter(Boolean).length,30);assert.ok(g.every(w=>w.length===7));
   assert.equal(C.monthGrid('2026-12')[0][2],'2026-12-01');
   assert.equal(C.monthTotal({'2026-11-02':5,'2026-11-30':7,'2026-12-01':9},'2026-11'),12);

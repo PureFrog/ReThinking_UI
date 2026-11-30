@@ -1,7 +1,7 @@
-// A garden on real prices (private test, 2026-11-17): a holding typed in with its stock code, buying day and quantity
-// takes its buying price from that day's real close; afterwards its return and how long it has been under water come
-// from the latest real close (app/core/jigi/stocks.ts keeps the bars, loaded from Supabase price_daily). Only the
-// portfolio is made up; prices are real. Moa's notes on these trees use only what the bars show: no made-up numbers.
+// A garden on real prices: a holding typed in with its stock code, buying day and quantity takes its buying price
+// from that day's real close; afterwards its return and how long it has been under water come from the latest real
+// close (app/core/jigi/stocks.ts keeps the bars, loaded from Supabase price_daily). Only the portfolio is made up;
+// prices are real. Moa's notes on these trees use only what the bars show: no made-up numbers.
 import type {Holding} from './model';
 import type {Bar} from './jigi/stocks';
 

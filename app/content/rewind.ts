@@ -1,8 +1,8 @@
-// The cases for 되감기 (core/rewind.ts). Today these are MADE-UP companies with made-up numbers, shown as such
-// ("연습 · 가상 회사"): no real company's prices are invented. Each round is built from its number, so a player meets
-// the same sequence on every device. The analyst's note comes from the same maker as the garden's (signals.ts
-// madeSignal). The models are right a bit more often than not, as a real model would be; the server (R5) swaps
-// rewindProvider for the team's real past cases (a real note and the real 30-day move) without touching the screen.
+// The cases for 되감기 (core/rewind.ts). Today these are MADE-UP companies with made-up numbers, shown as such ("연습 · 가상
+// 회사"): no real company's prices are invented. Each round is built from its number, so a player meets the same
+// sequence on every device. The analyst's note comes from the same maker as the garden's (signals.ts madeSignal). The
+// models are right a bit more often than not, as a real model would be; the server swaps rewindProvider for the
+// team's real past cases (a real note and the real 30-day move) without touching the screen.
 import {madeSignal,type Signal} from './signals';
 import type {Holding} from '../core/model';
 export type RewindCase={id:string;name:string;sector:string;held:string;rate:number;sig:Signal;after:number;loss:boolean};

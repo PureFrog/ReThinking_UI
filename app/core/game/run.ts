@@ -1,5 +1,5 @@
-// One run through a 판 (docs/game.md 3·5): the decision moments, the chips, the swap after a 정리, the orders a choice
-// turns into, and the three paths shown at the reveal (mine, doing nothing, following only the crash model).
+// One run through a 판: the decision moments, the chips, the swap after a 정리, the orders a choice turns into, and the
+// three paths shown at the reveal (mine, doing nothing, following only the crash model).
 import {barAt,closeBefore,type GamePack,type GameEvent,type GameCompany} from './pack';
 import {simulate,returnOf,type Order} from './engine';
 import type {Choice,Decision} from './grade';
@@ -13,7 +13,8 @@ export const chipsLeft=(decisions:{chips:number}[])=>CHIPS-decisions.reduce((s,d
 export function moments(pack:GamePack,heldOn:(code:string,tick:number)=>boolean):(GameEvent&{tick:number})[]{
   return pack.events.map(e=>({...e,tick:pack.days.indexOf(e.d)})).filter(e=>e.tick>=0&&heldOn(e.code,e.tick)).sort((a,b)=>a.tick-b.tick);
 }
-// held at a tick, given the swaps made so far (a 정리 at tick t drops the company from t+1 and brings its replacement in)
+// held at a tick, given the swaps made so far (a 정리 at tick t drops the company from t+1 and brings its replacement
+// in)
 export type Swap={tick:number;out:string;in:string};
 export function heldAt(pack:GamePack,swaps:Swap[],code:string,tick:number){
   const c=pack.companies.find(x=>x.code===code);if(!c)return false;
@@ -61,7 +62,7 @@ export function weeklyPack(ids:string[],today:string){
   const n=Math.round(Date.parse(weekStart(today)+'T00:00:00Z')/(7*86400000));
   return ids[((n%ids.length)+ids.length)%ids.length];
 }
-// hits, ret (my return %) and follow (whose lean each decision went with, core/game/meta.ts) came in G4; old saves lack them
+// hits, ret (my return %) and follow came in; old saves lack them
 export type RunRecord={pack:string;week:string;decisions:Decision[];total:number;at:string;hits?:number;ret?:number;follow?:{who:'tori'|'moa'|'luon';result:'hit'|'miss'|'tie'}[];results?:('hit'|'miss'|'tie')[];
   // what the server replays (core/game/verify.ts): my orders and the swaps
   orders?:Order[];swaps?:Swap[]};

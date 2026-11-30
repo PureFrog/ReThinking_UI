@@ -1,7 +1,7 @@
-// W5 정원 타임랩스 (docs/brief-wow.md): the garden from a year ago to today. Each holding's past return is made up
-// deterministically from its name (the server's real price history replaces it later): it starts at 0 on the day it was
-// bought, ends at today's return, and wanders in between (a bridge of a few slow waves). A tree is not there before it
-// was bought. Called "타임랩스" so it is never confused with 되감기 (the practice rounds, core/rewind.ts).
+// the garden from a year ago to today. Each holding's past return is made up deterministically from its name (the
+// server's real price history replaces it later): it starts at 0 on the day it was bought, ends at today's return,
+// and wanders in between (a bridge of a few slow waves). A tree is not there before it was bought. Called "타임랩스" so
+// it is never confused with 되감기 (the practice rounds, core/rewind.ts).
 import {heldDays,type Holding} from './model';
 import type {Judgment} from './judgment';
 export const LAPSE={days:365,step:7/* one frame a week */,ruin:-20/* a return at or below this counts toward lossDays */};

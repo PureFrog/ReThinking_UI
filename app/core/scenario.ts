@@ -1,12 +1,12 @@
-// 시나리오 퀘스트 (PM 설계 "시나리오 퀘스트 상세 설계" 2026-11-22): 과거 한 분기를 재생하며 세 번 판단한다.
+// 시나리오 퀘스트: 과거 한 분기를 재생하며 세 번 판단한다.
 // 오늘의 거장 → 포트폴리오 → (신문 → 수첩 → 통신기) × 3 → 내 성과 → 거장의 결과 → 내 일지 피드백.
-// Pure: the bookmark, the market (orders fill at the next trading day's open, fee 0.1%), the scores (12장) and the
-// feedback. 일지 채점은 서버 LLM 채점(10장)이 붙기 전까지 같은 항목(E 자료 읽기 · W 논리 연결)을 낱말로 보는 임시 채점이다.
+// Pure: the bookmark, the market (orders fill at the next trading day's open, fee 0.1%), the scores and the
+// feedback. 일지 채점은 서버 LLM 채점이 붙기 전까지 같은 항목(E 자료 읽기 · W 논리 연결)을 낱말로 보는 임시 채점이다.
 import type {SqPack} from '../content/scenario-practice';
 
 export type SqDir='up'|'flat'|'down';
 export const DIR_LABEL:Record<SqDir,string>={up:'늘어날 것이다',flat:'비슷할 것이다',down:'줄어들 것이다'};
-// 4장: keep, or sell 1/8 · 1/4 · 1/2 of what is left
+// keep, or sell · · of what is left
 export const SELLS:[number,string][]=[[0,'유지'],[1/8,'1/8 매도'],[1/4,'1/4 매도'],[1/2,'1/2 매도']];
 export type SqNote={dir:SqDir;reason:string};
 export type SqStep='mentor'|'portfolio'|'run'|'turn'|'result'|'reveal'|'feedback';
@@ -33,7 +33,7 @@ export const nextStop=(p:SqPack,b:SqBook)=>b.turn<p.turns.length?p.turns[b.turn]
 // what the sell would leave (the screen shows it before 확정)
 export const leftAfter=(qty:number,f:number)=>qty-Math.floor(qty*f);
 
-// 일지 임시 채점 (10장, 1회차: E 40 · W 60). Each item: first check 0.5, both 1, else 0
+// 일지 임시 채점. Each item: first check 0.5, both 1, else 0
 const CAUSE=/때문|니까|아서|어서|해서|라서|므로|그래서|으면|다면|라면|봐서|보니|덕분|탓/;
 const DIRWORD:Record<SqDir,RegExp>={up:/늘|증가|오르|많아|커질/,flat:/비슷|유지|버티|그대로|변함없|비슷할/,down:/줄|감소|떨어|빠지|적어|떠나/};
 export type SqGrade={e:number;w:number;score:number;fix:string[];quoteFact:string|null};
@@ -50,12 +50,12 @@ export function gradeNote(p:SqPack,turn:number,n:SqNote):SqGrade{
   if(!w1)fix.push('그 사실이 왜 네 예상으로 이어지는지 한 줄 더 이어 봐.');else if(!w2)fix.push(otherDir?'고른 방향과 문장의 방향이 달라 보여. 하나로 맞춰 봐.':'왜 그 방향인지 “~라서”처럼 이유를 이어 써 봐.');
   return {e,w,score:Math.round(e*40+w*60),fix,quoteFact:fact};
 }
-// a prediction against what was measured (1장 '비슷' = ±similar%), or held back when there is no measure yet
+// a prediction against what was measured, or held back when there is no measure yet
 export function verdict(p:SqPack,turn:number,n:SqNote):'hit'|'miss'|'hold'{
   const v=p.turns[turn].actual.value;if(v===null)return 'hold';
   const got:SqDir=Math.abs(v)<=p.similar?'flat':v>0?'up':'down';return got===n.dir?'hit':'miss';
 }
-// 12장: J = the three scenes' mean; R = 50 + 5 × (my return − holding on), 0..100; total = 0.7 J + 0.3 R
+// J = the three scenes' mean; R = 50 + 5 × (my return − holding on), 0..100; total = 0.7 J + 0.3 R
 export function result(p:SqPack,b:SqBook){
   const end=position(p,b.orders,lastDay(p)),s0=startValue(p);
   const me=(end.value/s0-1)*100,hold=(p.holding.qty*p.market.close[lastDay(p)]/s0-1)*100,delta=me-hold;
@@ -64,10 +64,10 @@ export function result(p:SqPack,b:SqBook){
   const R=Math.max(0,Math.min(100,50+5*delta));
   return {me,hold,delta,J:Math.round(J),R:Math.round(R),total:Math.round((0.7*J+0.3*R)*10)/10,grades,end};
 }
-// 7장: the filing pair as words
+// the filing pair as words
 export function filingWord(before:number,after:number){return after>before?'공시상 보유 증가':after===before?'분기 말 신고 수량 유지':after>0?'공시상 보유 감소':'대상 분기 공시에서 보유 미확인'}
-// 1장 검수 3: what may be kept of a bookmark (a day's own only; an unconfirmed order is never sent by itself)
-// a run cut short ends at its stop: the next turn's desk, or the results
+// what may be kept of a bookmark (a day's own only; an unconfirmed order is never sent by itself) a run cut short
+// ends at its stop: the next turn's desk, or the results
 export function readBook(raw:unknown,p:SqPack,day:string):SqBook|null{
   const b=raw as SqBook|null;if(!b||b.v!==1||b.packId!==p.id||b.day!==day||!Array.isArray(b.notes)||!Array.isArray(b.orders))return null;
   if(b.step==='run')return {...b,tick:nextStop(p,b),step:b.turn<p.turns.length?'turn':'result',sub:'desk',sell:null};

@@ -1,11 +1,9 @@
--- 017: 실제 유저끼리 보기 (2026-11-26, "리그 들어가면 사람들 못 만남"). Run once in Supabase → SQL Editor after 016.
--- 비공개 테스트 동안은 입장코드를 넣은 유저 전부가 한 리그 그룹이다 (사용자 결정 2026-11-26). 12명이 넘으면
+-- 017: 실제 유저끼리 보기. Run once in Supabase → SQL Editor after 016. 비공개 테스트 동안은 입장코드를 넣은 유저 전부가 한 리그 그룹이다. 12명이 넘으면
 -- league_groups / league_members로 나눈다 (db/schema.sql). Everything a player reads about others goes through the
--- security definer functions below, and each one answers only a caller who entered an invite code.
---   league_scores   my week's points, written by my own app (app/proto3d/server.ts leagueRepo.week)
---   planet_notes    a short note (방명록, at most 80 characters) left on someone's planet; the writer or the owner
---                   can delete it
---   planet_cheers   (db/schema.sql) one cheer per neighbour per week, now readable by the two people in it
+-- security definer functions below, and each one answers only a caller who entered an invite code. league_scores my
+-- week's points, written by my own app (app/garden/server.ts leagueRepo.week) planet_notes a short note (방명록, at
+-- most 80 characters) left on someone's planet; the writer or the owner can delete it
+-- planet_cheers (db/schema.sql) one cheer per neighbour per week, now readable by the two people in it
 
 create table if not exists league_scores (
   player_id   uuid not null references players(id) on delete cascade default auth.uid(),

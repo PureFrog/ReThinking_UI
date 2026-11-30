@@ -1,6 +1,6 @@
-// 이번 주 목표: three goals a week (Monday to Sunday, the league's week), picked from a pool by the week so everyone
-// gets the same three, counted from what the player did that week. All three done pays once (EARN.weekDone).
-// Goals are about the practice of judging; none asks for returns, and none asks to buy or sell.
+// 이번 주 목표: three goals a week (Monday to Sunday, the league's week), picked from a pool by the week so everyone gets
+// the same three, counted from what the player did that week. All three done pays once (EARN.weekDone). Goals are
+// about the practice of judging; none asks for returns, and none asks to buy or sell.
 export type GoalId='judge3'|'grade2'|'case3'|'rewind3'|'humble1'|'rethink1'|'days2';
 export type WeekCtx={judgments:{day:string;confidence:number;rebuttal?:string}[];graded:{day:string}[];cases:{day:string}[];rewinds:{day:string}[];daysDone:string[]};
 export const GOALS:{id:GoalId;text:string;need:number;count:(c:WeekCtx,inW:(d:string)=>boolean)=>number}[]=[

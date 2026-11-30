@@ -1,7 +1,6 @@
-// The badges beside a stock on the MTS balance (멘토링 2026-11-22): the same model notes the garden shows
-// (content/signals.ts signalProvider), read on the same lines the garden will plant, so a badge on the MTS is always
-// the note the analyst opens with inside. Only loss signals get a badge. A badge names what the model saw; it never
-// says to buy or sell.
+// The badges beside a stock on the MTS balance: the same model notes the garden shows (content/signals.ts
+// signalProvider), read on the same lines the garden will plant, so a badge on the MTS is always the note the analyst
+// opens with inside. Only loss signals get a badge. A badge names what the model saw; it never says to buy or sell.
 import {stdToHoldings,type StdHolding} from '../../core/holdings-in';
 import {signalProvider} from '../signals';
 import {kindOf} from '../portfolio';

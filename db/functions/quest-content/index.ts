@@ -1,15 +1,12 @@
 // Supabase edge function (Deno): 오늘의 관측소 content (daily_quest_design 7·8, db/migrations/009).
-//   today   {}                                    any invited player: today's (KST) assignment — the master and the
-//                                                 principle only, never a scene; none → the sample as practice
-//   upload  {pack, report}                        editor: a pack built by tools/content/build-pack.mjs, stored as a draft
-//                                                 (its report must have no error; the shape is checked again here)
-//   approve {pack_id, version, review:{hold,sell}} approver, not the uploader: two journals that both play through
-//   ops     {days?}                               editor: the model calls of the last days per task and model (failure
-//                                                 rate, latency, tokens) and the editors' revision rate
-//   publish {pack_id, version, day, level?}       approver: onto a free KST day and level (0 = every level without its
-//                                                 own pack); the version is frozen from then on
-// Every editor action leaves a line in editor_audit. Build: node tools/build-functions.mjs quest-content.
-// deno-lint-ignore-file no-explicit-any
+// today {} any invited player: today's (KST) assignment — the master and the principle only, never a scene; none →
+// the sample as practice upload {pack, report} editor: a pack built by tools/content/build-pack.mjs, stored as a
+// draft (its report must have no error; the shape is checked again here) approve {pack_id, version,
+// review:{hold,sell}} approver, not the uploader: two journals that both play through ops {days?} editor: the model
+// calls of the last days per task and model (failure rate, latency, tokens) and the editors' revision rate publish
+// {pack_id, version, day, level?} approver: onto a free KST day and level (0 = every level without its own pack); the
+// version is frozen from then on Every editor action leaves a line in editor_audit. Build: node
+// tools/build-functions.mjs quest-content. deno-lint-ignore-file no-explicit-any
 import {checkPackShape,checkReview} from '../../../app/core/game/daily/official';
 import {kstDay,type DailyPack} from '../../../app/core/game/daily/model';
 import {sha} from '../../../app/core/content/live/http';
@@ -19,8 +16,8 @@ declare const Deno:any;
 const cors={'access-control-allow-origin':'*','access-control-allow-headers':'authorization, apikey, content-type, x-client-info','access-control-allow-methods':'POST, OPTIONS'};
 const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,'content-type':'application/json'}});
 
-// a day with no published pack (발행 실패일): the oldest approved, never-used pack takes the day (level 0) and the
-// audit says so; with none left, the day is plainly practice on the sample (design 7)
+// a day with no published pack (발행 실패일): the oldest approved, never-used pack takes the day (level 0) and the audit
+// says so; with none left, the day is plainly practice on the sample (design 7)
 async function assignToday(get:(p:string)=>Promise<any[]>,send:(p:string,m:string,b:unknown,pr?:string)=>Promise<Response>,day:string){
   const used=new Set(((await get('daily_assignments?select=pack_id,version')) as any[]).map(a=>`${a.pack_id}@${a.version}`));
   const spare=((await get('packs?status=eq.approved&select=pack_id,version,approved_at&order=approved_at.asc')) as any[]).find(p=>!used.has(`${p.pack_id}@${p.version}`));

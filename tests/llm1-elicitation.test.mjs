@@ -74,7 +74,7 @@ test('finish is checked: not while the player is still talking; sufficient build
   assert.equal(ok.elicitation_status,'ready');assert.equal(ok.delivery_request_id,'ar001');
   const job=h.store.jobs[0],p=job.payload;
   assert.equal(job.route,'argument_analysis');assert.equal(p.company_id,'005930');
-  // v2.0: the body is the talk as question/answer pairs, the player's words as said (no quotes cut out, no S4 adapter)
+  // v2.0: the body is the talk as question/answer pairs, the player's words as said
   assert.equal(p.schema_version,'2.0');assert.ok(!('segments' in p)&&!('investor_natural_language' in p));
   assert.deepEqual(p.conversation.map(c=>c.answer),['메모리 업황이 바닥이라고 봤어','1년 정도. 그리고 하나 더','HBM 수주도 기대했어']);
   assert.equal(p.conversation[0].question,'왜 샀었어?');assert.equal(p.conversation[1].question,'그렇구나. 언제까지 볼 생각이었어?');
@@ -144,7 +144,7 @@ test('two question turns in a row: the third asks for a line without a question'
   assert.match(h.calls.at(-1).msgs.at(-1).content,/연속 질문/);
 });
 
-// the remaining pieces of 정균's engine (2026-11-16): expire_stale, reopen_for_correction, the ops log, company files
+// the remaining pieces of 정균's engine: expire_stale, reopen_for_correction, the ops log, company files
 const deliver=async h=>{const ok=await E.runDeliveryWorker(h.store,async j=>({request_id:j.request_id,payload_hash:j.payload_hash,status:'persisted'}),h.now());h.store=ok.store};
 
 test('a talk left unanswered for 7 days expires: quotes gone, signal expired, 보리 back to daily; old job records go after 30 days', async () => {
@@ -190,7 +190,7 @@ test('each turn gives an ops line without any message text; the company file goe
   assert.equal(line.elicitation_status,'collecting');assert.doesNotMatch(JSON.stringify(line),/삼성전자 어떻게/);
 });
 
-// 사용자 요청 2026-11-23: 탐지 모드 출력에는 서버가 처리한 시각이 찍히고, 평상시 모드에는 없다
+// 탐지 모드 출력에는 서버가 처리한 시각이 찍히고, 평상시 모드에는 없다
 test('detection-mode output carries the time (KST); daily talk does not', async () => {
   const h=harness();h.signal(['005930']);
   const o=await h.open(elic('삼성전자 손절 신호가 떴더라. 왜 샀는지 얘기해줄래?'));

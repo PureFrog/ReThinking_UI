@@ -1,6 +1,6 @@
-// The grade reveal as a short sequence (redesign 4-2, the moment the loop is built around): the move after the judgment
-// counts up from 0, then the verdict stamps down, then the score and the analysts' lines come in. The lengths live in
-// TIMING (core/timing.ts); this file only says where a given moment of the sequence is.
+// The grade reveal as a short sequence: the move after the judgment counts up from 0, then the verdict stamps down,
+// then the score and the analysts' lines come in. The lengths live in TIMING (core/timing.ts); this file only says
+// where a given moment of the sequence is.
 import {TIMING} from './timing';
 export type RevealPhase='count'|'stamp'|'done';
 export const REVEAL_TOTAL=TIMING.revealCount+TIMING.revealStamp;

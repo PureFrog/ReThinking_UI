@@ -1,8 +1,8 @@
-// News from publishers' RSS feeds (사용자 2026-11-22: "기사 전문은 없어도 요약 발췌문이 있다"). A feed gives the headline,
-// the link, the time and a short excerpt (<description>); the body is never fetched. The excerpt is the publisher's own
-// summary, shown under the headline as plain text and cut short (excerpt below).
-//   NEWS_RSS_URLS  feed URLs, comma or newline separated; "언론사|https://…" names the publisher when the feed's own
-//                  <title> is not the name to show
+// News from publishers' RSS feeds. A feed gives the headline, the link, the time and a short excerpt (<description>);
+// the body is never fetched. The excerpt is the publisher's own summary, shown under the headline as plain text and
+// cut short (excerpt below).
+// NEWS_RSS_URLS feed URLs, comma or newline separated; "언론사|https://…" names the publisher when the feed's own
+// <title> is not the name to show
 // No XML library: RSS 2.0 <item> and Atom <entry> are read with a small tolerant reader; a feed that is not either is
 // refused (ProviderError 'shape'), never half-used.
 import {ProviderError,type Ctx,type NewsItem,type NewsProvider} from '../ports';

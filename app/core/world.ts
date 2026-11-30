@@ -1,9 +1,8 @@
-// The garden's spread (2026-11-16 feedback "맵이 조금 더 넓게, 지금 너무 옹기종기"): every place stands SPREAD times
-// farther from the middle than in the first, compact layout, but the things that belong to a place (its door, the
-// seat beside it, a tree plot in its field, the rocks round the campfire) keep their distance to it.
-// spread(x,z) takes a point of the compact layout: it finds the anchor it belongs to (the nearest one below) and
-// moves it with that anchor. Every garden coordinate written in the old layout goes through here once, where it
-// is defined (places.ts, land.ts, routine.ts, garden-items.ts, Scene3D, Proto3D).
+// The garden's spread: every place stands SPREAD times farther from the middle than in the first, compact layout, but
+// the things that belong to a place (its door, the seat beside it, a tree plot in its field, the rocks round the
+// campfire) keep their distance to it. spread(x,z) takes a point of the compact layout: it finds the anchor it
+// belongs to (the nearest one below) and moves it with that anchor. Every garden coordinate written in the old layout
+// goes through here once, where it is defined (places.ts, land.ts, routine.ts, garden-items.ts, Scene3D, GardenApp).
 export const SPREAD=1.4;
 
 // the compact layout's anchors (x,z): the places, the campfire, the signpost, the bridge, the fields and orchards,

@@ -1,7 +1,7 @@
-// 지기 LLM calls (docs/jigi.md; spec: A 가설 구조화, B 작성 도움, C 분석 설명). All three run on the server
-// (db/functions/jigi-llm, OpenAI); the prompts and the checks on what comes back live here so tests cover them.
-// The rules every call keeps: only what the player wrote (A, B) or what the code counted (C); no new numbers, dates
-// or confidence; no buy/sell advice, no price calls; nothing about a person's ability. Anything that breaks a rule is
+// 지기 LLM calls. All three run on the server
+// (db/functions/jigi-llm, OpenAI); the prompts and the checks on what comes back live here so tests cover them. The
+// rules every call keeps: only what the player wrote (A, B) or what the code counted (C); no new numbers, dates or
+// confidence; no buy/sell advice, no price calls; nothing about a person's ability. Anything that breaks a rule is
 // dropped and the rule-based fallback is used instead.
 import {DOMAINS,FORMS,ROLES,DIRS,type Draft} from './extract';
 import type {Journal} from './journal';
@@ -42,7 +42,8 @@ export function assistPrompt(j:Journal,block:string,title:string):Msg[]{
 }
 export function parseAssist(raw:string):string[]|null{const qs=raw.split('\n').map(s=>s.replace(/^[-\d.)\s]+/,'').trim()).filter(s=>s.length>=6&&s.length<=140&&jigiSafe(s)).slice(0,2);return qs.length?qs:null}
 
-// C: two or three sentences explaining numbers the code counted; any number not in the facts sends us back to the fallback
+// C: two or three sentences explaining numbers the code counted; any number not in the facts sends us back to the
+// fallback
 export function explainPrompt(topic:string,facts:unknown):Msg[]{
   return [{role:'system',content:['투자일지 분석 화면의 설명 문단을 쓴다. "계산 결과"는 코드가 계산한 사실이다. 이 사실만 쓰고 숫자를 새로 만들지 않는다.',
     '2~3문장, 한국어 해요체. 관찰된 사실을 먼저 말하고, 가능한 해석은 "~일 수 있어요"로 구분한다. 원인을 단정하지 않고 사람을 평가하지 않는다.',

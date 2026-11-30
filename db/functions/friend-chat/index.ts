@@ -1,9 +1,9 @@
 // Supabase edge function (Deno): free talk with 보리 (app/core/friend.ts). The player's own sign-in names them; each
-// player gets FRIEND_TALK.perDay answers a day (friend_talk_take in db/migrations/002_saves_and_delete.sql); the prompt
-// and the safety filter are the app's own, so tests cover them. Nothing is stored but the day's count.
-// Build one pasteable file: node tools/build-functions.mjs  →  db/functions/friend-chat/bundle.js
-// Secrets (Supabase → Edge Functions → Secrets, never in the repo): OPENAI_API_KEY, optional OPENAI_MODEL (default gpt-6-luna, core/llmModel.ts).
-// SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are given to every function by Supabase.
+// player gets FRIEND_TALK.perDay answers a day (friend_talk_take in db/migrations/002_saves_and_delete.sql); the
+// prompt and the safety filter are the app's own, so tests cover them. Nothing is stored but the day's count.
+// Build one pasteable file: node tools/build-functions.mjs → db/functions/friend-chat/bundle.js Secrets (Supabase →
+// Edge Functions → Secrets, never in the repo): OPENAI_API_KEY, optional OPENAI_MODEL (default gpt-6-luna,
+// core/llmModel.ts). SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are given to every function by Supabase.
 // deno-lint-ignore-file no-explicit-any
 import {chatBody,LLM_DEFAULT} from '../../../app/core/llmModel';
 import {friendPrompt,friendSafe,FRIEND_TALK,type FriendCtx,type TalkLine} from '../../../app/core/friend';

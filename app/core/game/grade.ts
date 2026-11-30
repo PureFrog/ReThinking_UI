@@ -1,6 +1,6 @@
-// Grading a 판 (docs/game.md 4-3). Each decision is checked against doing the opposite over the next 20 trading days
-// (fill at the next open, read the close 20 days later; the epilogue covers the end of the 판). Points come from the
-// chips staked on it, so calibration — betting more where you are surer — is what the score rewards, not returns.
+// Grading a 판. Each decision is checked against doing the opposite over the next 20 trading days (fill at the next
+// open, read the close 20 days later; the epilogue covers the end of the 판). Points come from the chips staked on it,
+// so calibration — betting more where you are surer — is what the score rewards, not returns.
 import {barAt,type GamePack} from './pack';
 export const HORIZON=20,TIE_PP=2,POINT=10;
 export type Choice='지킴'|'절반'|'정리';

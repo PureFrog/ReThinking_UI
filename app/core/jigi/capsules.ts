@@ -1,6 +1,6 @@
-// 지기 J2 (docs/jigi.md 2.4): a confirmed hypothesis that will be graded goes under its tree as a capsule, and comes up
-// when its verdict is in. One marker per tree: a verdict not yet opened first (oldest end date first), otherwise the
-// nearest end date still to come (D-n). Hypotheses with no tree (a stock not in the garden) keep no capsule.
+// 지기 J2: a confirmed hypothesis that will be graded goes under its tree as a capsule, and comes up when its verdict
+// is in. One marker per tree: a verdict not yet opened first (oldest end date first), otherwise the nearest end date
+// still to come (D-n). Hypotheses with no tree (a stock not in the garden) keep no capsule.
 import {verdict} from './hypothesis';
 import {live,type Journal} from './journal';
 

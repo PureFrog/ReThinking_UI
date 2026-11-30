@@ -44,19 +44,19 @@ export class ProfileUpdater{
     if(existing&&typeof existing==='object')[basis,conf]=this.clamp(existing,basis,conf,ch.source_refs,index);
     this.ensure(uj,rp);
     setPath(uj,full,{value:ch.value,basis,confidence:conf,scope:ch.scope,evidence_summary:ch.evidence_summary,updated_at:this.now()});
-    // 수량 규칙에서 기준이 없으면 미해결 사항을 남김 (설계 5.5)
+    // 수량 규칙에서 기준이 없으면 미해결 사항을 남김
     if(rp.kind==='strategy'&&rp.valueType==='quantity'&&(ch.value as Json).reference==null){
       const st=((uj.investment_philosophy as Json).strategies as Json)[rp.strategyId!] as Json,list=(st.unresolved_points??=[]) as string[];
       const note=`${rp.relPath}: 기준(reference) 미확정 — 원문 조건 '${(ch.value as Json).condition}'`;if(!list.includes(note))list.push(note)}
     return null;
   }
-  // 종목 하나의 생각을 일반 성향으로 넓히지 않도록 (설계 5.5·부록 A)
+  // 종목 하나의 생각을 일반 성향으로 넓히지 않도록
   private generalization(uj:Json,path:string,basis:string):string|null{
     const rule=this.reg.data.generalization_rules?.[path];if(!rule||basis==='explicit')return null;
     const need=Number(rule.inferred_min_company_views??0),have=Object.values((uj.company_views??{}) as Json).filter(v=>v&&typeof v==='object'&&(v as Json).current_thesis).length;
     return have<need?`${path}: 추론으로 기록하려면 생각이 기록된 종목이 ${need}개 이상 필요(현재 ${have}개) — 사용자가 직접 일반화해 말한 경우만 explicit으로 기록`:null;
   }
-  // 설계 6-6: 새 사용자 근거가 없으면 basis·confidence를 올리지 않는다 (새 근거 = 기존 값 이후에 쓴 사용자 메시지를 인용)
+  // 새 사용자 근거가 없으면 basis·confidence를 올리지 않는다 (새 근거 = 기존 값 이후에 쓴 사용자 메시지를 인용)
   private clamp(existing:Json,basis:string,conf:string,refs:SourceRef[],index:MessageIndex):[string,string]{
     const ex=t(existing.updated_at);
     const hasNew=refs.some(r=>{const m=index.get(r.message_id);const mt=t(m?.created_at);return isNaN(ex)||(!isNaN(mt)&&mt>ex)});
@@ -90,7 +90,7 @@ export class ProfileUpdater{
     return {applied,rejected};
   }
 }
-// 서비스의 '기억 삭제' API (설계 6-9): LLM을 거치지 않는 직접 삭제
+// 서비스의 '기억 삭제' API: LLM을 거치지 않는 직접 삭제
 export function forgetPath(uj:Json,reg:FieldRegistry,path:string):Json{
   const next=clone(uj),rp=reg.resolve(path,next);setPath(next,rp.path,null);
   const mp=(next.memory_policy??={}) as Json,blocked=(mp.blocked_profile_paths??=[]) as string[];if(!blocked.includes(rp.path))blocked.push(rp.path);

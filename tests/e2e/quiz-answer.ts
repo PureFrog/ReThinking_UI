@@ -1,5 +1,5 @@
-// 투자학습 퀴즈 100문항: answer the paper on top whatever its kind (the first option, the items in the order shown, a 0
-// in a blank), then wait for its back. Right or wrong does not matter to the tests that use it.
+// 투자학습 퀴즈 100문항: answer the paper on top whatever its kind (the first option, the items in the order shown, a 0 in a
+// blank), then wait for its back. Right or wrong does not matter to the tests that use it.
 import { expect, type Page } from "@playwright/test";
 export async function answerPaper(page: Page) {
   const quiz = page.locator(".hs-quiz[data-side=front]");

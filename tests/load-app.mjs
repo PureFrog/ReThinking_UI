@@ -1,7 +1,7 @@
 // Loads app/ TypeScript modules for the node:test unit tests.
-// Every .ts file under app/ is transpiled once into a scratch folder with the same layout; relative imports point at
-// the .mjs copies and JSON files are imported as JSON. The folder is removed when the test process ends.
-// usage: const {treeState} = await load('core/model');
+// Every.ts file under app/ is transpiled once into a scratch folder with the same layout; relative imports point at
+// the.mjs copies and JSON files are imported as JSON. The folder is removed when the test process ends.
+// usage: const {treeState} = await load('core/model')
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';

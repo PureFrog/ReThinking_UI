@@ -1,11 +1,10 @@
--- 008: 마스터 계정 (2026-11-17). Run once in Supabase → SQL Editor after 007.
+-- 008: 마스터 계정. Run once in Supabase → SQL Editor after 007.
 -- A master account needs no invite code, has no daily AI cap (bori-talk, friend-chat, jigi-llm, portfolio-read), and
 -- the app tops its coins up (app/core/ledger.ts MASTER). The functions stay as they are: a master gets an invite_uses
 -- row with no code, and the two cap functions let a master through.
---
 -- Who is a master is never written in the repo. Add the row yourself in the SQL Editor, once, after the person has
--- signed in at least once (players row exists):
---   insert into masters (player_id, note) select id, 'owner' from auth.users where email = '<the account email>';
+-- signed in at least once (players row exists)
+-- insert into masters (player_id, note) select id, 'owner' from auth.users where email = '<the account email>'
 create table if not exists masters (
   player_id  uuid primary key references players(id) on delete cascade,
   note       text,

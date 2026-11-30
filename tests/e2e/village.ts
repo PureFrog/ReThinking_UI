@@ -1,9 +1,9 @@
-// The village screen (나현 2026-11-22, PM 집·마을 시나리오): no bottom dock any more. What the old four tabs did:
-//   정원   → close what is open (the garden is always behind)
-//   일지   → the notebook button in the corner (수첩 펼치기)
-//   관측소 → the request notice in the garden, or the observatory door sheet
-//   더보기 → no door in the village yet: the old list opens through the e2e hook (Proto3D __proto3d.more / open)
-// The map button stands where the dock stood as "the garden's controls are up".
+// The village screen: no bottom dock any more. What the old four tabs did: 정원 → close what is open (the garden is
+// always behind)
+// 일지 → the notebook button in the corner (수첩 펼치기)
+// 관측소 → the request notice in the garden, or the observatory door sheet
+// 더보기 → no door in the village yet: the old list opens through the e2e hook (GardenApp __proto3d.more / open) The map
+// button stands where the dock stood as "the garden's controls are up".
 import { expect, type Page } from "@playwright/test";
 
 type Hk = { ready?: boolean; open?: (sh: { kind: string; [k: string]: unknown }) => void; more?: (id: string) => void };
@@ -17,12 +17,13 @@ export async function villageReady(page: Page, timeout = 60_000) {
   await expect(controls(page)).toBeVisible({ timeout });
 }
 
-// a sheet the old dock or 더보기 opened (kind as in Proto3D SheetState)
+// a sheet the old dock or 더보기 opened (kind as in GardenApp SheetState)
 export async function openSheet(page: Page, sheet: { kind: string; [k: string]: unknown }) {
   await page.evaluate(sh => (window as unknown as { __proto3d: Required<Hk> }).__proto3d.open(sh), sheet);
 }
 
-// an item of the old 더보기 list (ui/Home.tsx MoreId: shop, case, rewind, me, drawer, league, sky, holdings, settings, build, cities)
+// an item of the old 더보기 list (ui/Home.tsx MoreId: shop, case, rewind, me, drawer, league, sky, holdings, settings,
+// build, cities)
 export async function more(page: Page, id: string) {
   await page.evaluate(i => (window as unknown as { __proto3d: Required<Hk> }).__proto3d.more(i), id);
 }
@@ -47,7 +48,7 @@ export async function observatory(page: Page) {
   await openSheet(page, { kind: "game" });
 }
 
-// the old tree card (빠른 기록, 쿨다운, 일지 쓰기): a tap on a tree opens its read-only status since 2026-11-22
+// the old tree card (빠른 기록, 쿨다운, 일지 쓰기): a tap on a tree opens its read-only status since
 export async function treeCard(page: Page, id: number) {
   await page.evaluate(i => (window as unknown as { __proto3d: { pick: (id: number) => void } }).__proto3d.pick(i), id);
 }

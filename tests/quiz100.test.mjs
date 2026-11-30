@@ -1,5 +1,5 @@
-// 투자학습 퀴즈 100문항 (core/quiz100.ts, content/quiz100.json): the file reads, every answer grades right against
-// itself, near misses grade wrong, and the day's bundle is dealt from these papers.
+// 투자학습 퀴즈 100문항 (core/quiz100.ts, content/quiz100.json): the file reads, every answer grades right against itself,
+// near misses grade wrong, and the day's bundle is dealt from these papers.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';

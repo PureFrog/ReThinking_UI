@@ -1,6 +1,6 @@
-// 13.7-11 the daily pull: quizzes, paid by how many days in a row the player keeps coming, not by being right.
-// A day counts once any quiz is answered (a quiz book page or a news quiz, right or wrong, a review page too).
-// Missing a day resets the run by default. Coming back after a short miss, a friend comes, scolds a little and gives
+// quizzes, paid by how many days in a row the player keeps coming, not by being right. A day counts once any quiz is
+// answered. Missing a day resets the run by default. Coming back after a short miss, a friend comes, scolds a little
+// and gives
 // one last chance: answer a few quizzes today and the run goes on. Once per run. A longer miss, or a second miss in
 // the same run, and the friend says it can't help it: the run starts over.
 // All the numbers live here.

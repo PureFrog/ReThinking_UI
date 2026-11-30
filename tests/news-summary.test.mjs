@@ -1,6 +1,6 @@
-// News excerpts (사용자 2026-11-22: "기사 전문은 없어도 요약 발췌문이 있다"). An RSS feed gives the headline, the link,
-// the time and the publisher's short excerpt; the excerpt is cleaned to plain text, cut short, carried through the
-// vendor adapter and the quest pipeline (held to the headline's rules), and shown under the headline. No body is kept.
+// News excerpts. An RSS feed gives the headline, the link, the time and the publisher's short excerpt; the excerpt is
+// cleaned to plain text, cut short, carried through the vendor adapter and the quest pipeline (held to the headline's
+// rules), and shown under the headline. No body is kept.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';

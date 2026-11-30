@@ -1,5 +1,5 @@
-// Accounts (docs/mockups/landing.html): what sign-up asks and checks, before any server. The server (Supabase Auth,
-// docs/server.md) does the real work later; these rules stay the same on both sides of the seam (proto3d/server.ts).
+// Accounts: what sign-up asks and checks, before any server. The server does the real work later; these rules stay
+// the same on both sides of the seam (garden/server.ts).
 export type ConsentId='age14'|'terms'|'privacy'|'overseas'|'marketing';
 export const CONSENTS:{id:ConsentId;label:string;sub?:string;required:boolean}[]=[
   {id:'age14',label:'만 14세 이상이에요',required:true},

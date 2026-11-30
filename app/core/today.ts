@@ -1,12 +1,12 @@
-// Today's three (a game day with a start and an end): what to do on opening the garden, ticked off as it happens.
-// 1. a judgment on one of today's signals (or a 되감기 round when nothing was flagged)
+// Today's three (a game day with a start and an end): what to do on opening the garden, ticked off as it happens. 1.
+// a judgment on one of today's signals (or a 되감기 round when nothing was flagged)
 // 2. today's case
 // 3. the grades that arrived (or a 되감기 round when none did)
 // Finishing all three closes the day once (a small bonus, core/ledger.ts EARN.dayDone). Also: when the next grade is
-// due, the reason to come back (the in-app line now; a push from the app shell or server later, docs/server.md).
+// due, the reason to come back.
 import {MARKS,shiftDay,daysBetween,type Judgment,type Graded,type Mark} from './judgment';
-// 퀘스트 게시판 (게임 구성 2026-11-20): the day's three are the day of the game itself: the quiz at the desk, one
-// journal on a real stock, and one cast at the pond. All three done closes the day (core/ledger.ts EARN.dayDone).
+// 퀘스트 게시판: the day's three are the day of the game itself: the quiz at the desk, one journal on a real stock, and one
+// cast at the pond. All three done closes the day (core/ledger.ts EARN.dayDone).
 export type TaskId='quiz'|'judge'|'fish';
 export type TodayTask={id:TaskId;done:boolean};
 export type TodayInput={quizDone:boolean;judgedToday:number;fishedToday:number};
@@ -14,10 +14,9 @@ export function todayTasks(i:TodayInput):TodayTask[]{
   return [{id:'quiz',done:i.quizDone},{id:'judge',done:i.judgedToday>0},{id:'fish',done:i.fishedToday>0}];
 }
 export const dayDone=(tasks:{done:boolean}[])=>tasks.every(t=>t.done);
-// 피드백 2026-11-26 "오늘의 퀘스트는 매일 조금씩 변해야": three a day from three groups, picked by the date (the same all
-// day, different the next): one to learn, one to practise judging, one bit of village life. Two days in a row never
-// bring the same three. done: what the game says happened today (quizDone, a journal saved, a cast, and the day's
-// 했다 list kept on the device: core/did.ts).
+// three a day from three groups, picked by the date (the same all day, different the next): one to learn, one to
+// practise judging, one bit of village life. Two days in a row never bring the same three. done: what the game says
+// happened today (quizDone, a journal saved, a cast, and the day's 했다 list kept on the device: core/did.ts).
 export type QuestId='quiz'|'news'|'master'|'judge'|'vbuy'|'chart'|'fish'|'pet'|'fire'|'arcade';
 export const QUEST_GROUPS:QuestId[][]=[['quiz','news','master'],['judge','vbuy','chart'],['fish','pet','fire','arcade']];
 const dayNo=(day:string)=>Math.floor(Date.parse(day+'T00:00:00Z')/86400000);

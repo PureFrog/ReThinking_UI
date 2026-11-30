@@ -1,7 +1,7 @@
-// 지기 J3 과정 점수 (docs/jigi.md, decided 2026-11-15): the league and the job titles count the work, not the hits —
-// a journal saved, a hypothesis confirmed for grading, a review written after a verdict, a journal written while a
-// study task is on. Hitting is never scored (the 지기 rule: a hit rate is not a ranking of skill). Demo and practice
-// pages earn nothing. Old 30·90-day grades already earned stay as they were (core/league.ts, core/rank.ts).
+// 지기 J3 과정 점수: the league and the job titles count the work, not the hits — a journal saved, a hypothesis confirmed
+// for grading, a review written after a verdict, a journal written while a study task is on. Hitting is never scored
+// (the 지기 rule: a hit rate is not a ranking of skill). Demo and practice pages earn nothing. Old 30·90-day grades
+// already earned stay as they were (core/league.ts, core/rank.ts).
 import {live,type Journal} from './journal';
 import {weekOf} from '../league';
 

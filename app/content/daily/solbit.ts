@@ -1,8 +1,8 @@
-// The sample pack for 오늘의 관측소 (daily_quest_design v1, 4장 "세 장면 편집 예시"): a made-up company, made-up numbers,
-// and a made-up master. Every screen that shows it says so. The real service links a master's own source and a real,
-// checked event instead (design 7, 9-2); until then nothing here may be read as a real person, company or filing.
-// Prices are drawn to agree with the cards: the anchor days below are exactly the moves the cards state
-// (발표 당일 −7%, 시장 −0.3% · 실적 날 −4%, 시장 +0.4% · 인수 발표 뒤로 주가 +1%, 시장 +1.5%).
+// The sample pack for 오늘의 관측소: a made-up company, made-up numbers, and a made-up master. Every screen that shows it
+// says so. The real service links a master's own source and a real, checked event instead (design 7, 9-2); until then
+// nothing here may be read as a real person, company or filing. Prices are drawn to agree with the cards: the anchor
+// days below are exactly the moves the cards state (발표 당일 −7%, 시장 −0.3% · 실적 날 −4%, 시장 +0.4% · 인수 발표 뒤로 주가 +1%, 시장
+// +1.5%).
 import type {Bar,DailyPack,Observe} from '../../core/game/daily/model';
 
 // a steady walk pinned to anchor days (a bridge: the noise is zero on every anchor), rounded to 50원
@@ -23,8 +23,8 @@ const opens=close.map((c,t)=>t===0?c:Math.round(close[t-1]*(1+(((t*37)%11)-5)/10
 const prices:Bar[]=close.map((c,t)=>[opens[t],c]);
 const index=series([[0,1000],[39,998],[40,995],[55,980],[79,1006],[80,1010],[100,1005]],LEN,11,.004).map(v=>Math.round(v*10)/10);
 
-// what can be checked (feedback F2; used from 중급, where the target is picked): the profit and the sales announced at
-// the integrated results. Changes are against the same quarter a year before; ±2% counts as 비슷.
+// what can be checked: the profit and the sales announced at the integrated results. Changes are against the same
+// quarter a year before; ±2% counts as 비슷.
 const SOL_T=[{id:'op',label:'솔빛산업의 영업이익'},{id:'rev',label:'솔빛산업의 매출'}];
 const SOL_SRC={r1:'첫 통합 분기보고서 (예시)',r2:'두 번째 통합 분기보고서 (예시)',r3:'세 번째 통합 분기보고서 (예시)'};
 export const SOL_BEFORE:Observe={targets:SOL_T,periods:[{id:'r1',label:'첫 통합 실적 발표 때'},{id:'r2',label:'두 번째 통합 실적 발표 때'}],
@@ -91,6 +91,6 @@ export const SOLBIT:DailyPack={
     sources:[{card:'c2',title:'3년 전 주주서한 (예시)'},{card:'c3',title:'인수 주요사항보고서 (예시)'},{card:'d2',title:'독립위원회 검토서 (예시)'},{card:'e2',title:'첫 통합 분기보고서 (예시)'}]},
 };
 // the packs the app may play whole (both samples) are picked in content/daily/packs.ts; the level packs still to come
-// live on the server only (content/daily/server-packs.ts; feedback 2026-11-19)
+// live on the server only
 // the price helper, shared with the server-only packs
 export {series as seriesForPacks,LEN as PACK_LEN};

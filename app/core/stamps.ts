@@ -1,6 +1,7 @@
 // 도장첩: the player's achievements, all about the work of judging (never returns). Each stamp is earned once, on the
 // day it first holds, and shown in the observer's room (ui/MyPage.tsx) as a seal on its page; the ones not earned yet
-// stay as empty outlines with what it takes, so there is always a next one. Some unlock things to wear (core/wardrobe.ts).
+// stay as empty outlines with what it takes, so there is always a next one. Some unlock things to wear
+// (core/wardrobe.ts).
 export type StampId='observatory-first'|'expedition'|'expedition-sure'|'expedition-weeks'|'first-judgment'|'first-grade'|'sure-hit'|'humble'|'ten-judgments'|'streak7'|'rewind10'|'roots'|'capsule'|'case5'|'day-done'|'calibrated';
 export type StampCtx={judgments:number;graded:{hit:boolean;confidence:number}[];bestStreak:number;rewinds:number;cases:number;daysDone:number;
   seen:{cutaway:number;bury:number};calibration:number|null;

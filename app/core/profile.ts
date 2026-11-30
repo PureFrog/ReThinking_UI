@@ -1,7 +1,7 @@
 // The observer's page (ui/MyPage.tsx): what kind of judge I am, read from my own record (never from returns).
-//   choices: how often I held, reviewed or kept watching
-//   byConfidence: for each confidence I gave (1–5), how often I was right (so "5 but right 60%" shows over-confidence)
-//   habit: my judging style in plain numbers (docs/copy.md: no personality names)
+// choices: how often I held, reviewed or kept watching
+// byConfidence: for each confidence I gave (1–5), how often I was right (so "5 but right 60%" shows over-confidence)
+// habit: my judging style in plain numbers
 import type {Judgment,Graded,Choice} from './judgment';
 export function choiceShare(list:Judgment[]):Record<Choice,number>{
   const n=Math.max(1,list.length),c=(k:Choice)=>list.filter(j=>j.choice===k).length/n;

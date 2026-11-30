@@ -1,4 +1,4 @@
-// R3–R6 core: judgments and grading, cooldown, today's case, league, and the new-tone lines.
+// judgments and grading, cooldown, today's case, league, and the new-tone lines.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';
@@ -123,7 +123,7 @@ test('league weeks run Monday to Sunday and rank by points', () => {
   assert.equal(LG.tierOf(-7), 'rookie');
 });
 
-// redesign 2장: short, dry, no comfort, no buy/sell, no price calls
+// short, dry, no comfort, no buy/sell, no price calls
 const BANNED = /괜찮|천천히|마음|네 속도|옆에 있|~|팔아|사세요|매수하세요|매도하세요|오를 거|오를걸|떨어질 거/;
 test('every analyst line keeps the tone rules', () => {
   const all = [];
@@ -140,7 +140,7 @@ test('every analyst line keeps the tone rules', () => {
   assert.equal(line(UI.streak, {n: 3}), '연속 3일');
 });
 
-// redesign 2·3장: three voices, several lines per moment, and the game's own words kept out of their mouths
+// three voices, several lines per moment, and the game's own words kept out of their mouths
 test('each analyst speaks in their own lines, varied but steady for the same moment', () => {
   for (const k of ['greet', 'idle', 'signedOff']) {
     const [t, m] = [LINES[k].tori, LINES[k].moa].map(v => [v].flat());

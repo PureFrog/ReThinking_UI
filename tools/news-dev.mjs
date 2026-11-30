@@ -1,8 +1,8 @@
 // Local stand-in for the news-feed server function (db/functions/news-feed), to see real articles in the app before
-// deploying: same request and reply, same parsing (app/core/content/live/naver.ts), no sign-in, no cache.
-// The Naver keys stay in this process; they are read from an env file and never printed or sent to the browser.
-//   node tools/news-dev.mjs [path/to/.env] [port]      (default ../investment-evidence-system/.env, 8787)
-// then start the app with NEXT_PUBLIC_NEWS_FEED_URL=http://127.0.0.1:8787 (app/proto3d/supabase.ts liveNews).
+// deploying: same request and reply, same parsing (app/core/content/live/naver.ts), no sign-in, no cache. The Naver
+// keys stay in this process; they are read from an env file and never printed or sent to the browser. node
+// tools/news-dev.mjs [path/to/.env] [port] (default../investment-evidence-system/.env, 8787) then start the app with
+// NEXT_PUBLIC_NEWS_FEED_URL=http://127.0.0.1:8787 (app/garden/supabase.ts liveNews).
 import http from 'node:http';
 import fs from 'node:fs';
 import {load} from '../tests/load-app.mjs';

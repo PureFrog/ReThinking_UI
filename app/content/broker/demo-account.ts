@@ -1,9 +1,8 @@
-// The made-up brokerage of the MTS demo (app/mts/, 멘토링 2026-11-22). Not a real company: no real broker's name,
-// logo, app name, colours or screens. Every screen it draws says "가상 증권사 데모 화면".
-// The account is a seed, swapped as a whole. It keeps to KOSDAQ, the market the models read (멘토링 2026-11-22 1.6:
-// the demo screen's stocks and the models' market looked different). Every stock has mock bars (core/jigi/stocks.ts)
-// and mock books (content/books.ts); 현재가 and 전일 come from the bars on asOf, so the MTS, its sheet and the garden
-// show the same price.
+// The made-up brokerage of the MTS demo. Not a real company: no real broker's name, logo, app name, colours or
+// screens. Every screen it draws says "가상 증권사 데모 화면".
+// The account is a seed, swapped as a whole. It keeps to KOSDAQ, the market the models read. Every stock has mock
+// bars (core/jigi/stocks.ts) and mock books (content/books.ts); 현재가 and 전일 come from the bars on asOf, so the MTS,
+// its sheet and the garden show the same price.
 import type {StdHolding} from '../../core/holdings-in';
 import {bars} from '../../core/jigi/stocks';
 

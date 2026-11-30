@@ -1,4 +1,4 @@
-// Turning a read capture into trees (ux-spec 8장 onboarding, and every capture after it).
+// Turning a read capture into trees.
 // A company already in the garden takes the new rate; a new one becomes a tree once the player says roughly how long
 // they have held it (a capture rarely shows the buying day, and the holding time is the tree's size); a tree missing
 // from the capture is asked about ("정리했어?") and only goes when the player says so. Nothing is ever bought or sold.
@@ -7,8 +7,8 @@ import type {ReadHolding} from '../content/portfolio';
 export const HELD=[{id:'week',label:'1주 안',days:5},{id:'month',label:'1달쯤',days:30},{id:'quarter',label:'3달쯤',days:90},{id:'half',label:'반년 넘게',days:200}] as const;
 export type HeldId=typeof HELD[number]['id'];
 // one line of the confirm list: keep = plant it / take the new rate; held only for a new tree
-// date: the exact buying day (YYYY-MM-DD). 피드백 2026-11-25: the models (서서히 etc.) read from the buying day, so a new
-// tree needs it; held stays only as the old rough fallback
+// date: the exact buying day (YYYY-MM-DD).: the models (서서히 etc.) read from the buying day, so a new tree needs it;
+// held stays only as the old rough fallback
 export type Draft={name:string;rate:number;quantity:number;price:number;keep:boolean;held:HeldId;existing:number|null;date?:string};
 export const isDay=(d:string|undefined):d is string=>!!d&&/^\d{4}-\d{2}-\d{2}$/.test(d);
 export function drafts(read:ReadHolding[],holdings:Holding[]):{rows:Draft[];missing:Holding[]}{
@@ -27,14 +27,15 @@ export function applyDrafts(holdings:Holding[],rows:Draft[],gone:number[],free:n
   const days=HELD.find(x=>x.id===r.held)!.days;
   const h:Holding={id:now+i,name:r.name,kind:kind(r.name),price:r.price,quantity:r.quantity,date:isDay(r.date)?r.date:back(days),rate:r.rate,plot,lossDays:0};planted.push(h);next=[...next,h]}
  return {holdings:next,planted,updated,left,gone:holdings.filter(h=>gone.includes(h.id))}}
-// The garden's empty plots, in order (plots: how many the 3D garden has, or the open plot indices, core/land.ts openPlots)
+// The garden's empty plots, in order (plots: how many the 3D garden has, or the open plot indices, core/land.ts
+// openPlots)
 export const freePlots=(holdings:Holding[],plots:number|number[])=>(typeof plots==='number'?[...Array(plots).keys()]:plots).filter(i=>!holdings.some(h=>h.plot===i));
 // a blank line for typing a company in by hand
 export const blankDraft=():Draft=>({name:'',rate:0,quantity:1,price:0,keep:true,held:'month',existing:null});
 
-// A holding on real prices (core/real.ts, private test): the stock by its KRX code, the buying day and quantity; price
-// is that day's real close (or what the player typed when the stock's bars are not uploaded yet). The return is filled
-// in from the latest close when the bars are there.
+// A holding on real prices (core/real.ts, private test): the stock by its KRX code, the buying day and quantity;
+// price is that day's real close (or what the player typed when the stock's bars are not uploaded yet). The return is
+// filled in from the latest close when the bars are there.
 export type RealDraft={code:string;name:string;date:string;quantity:number;price:number};
 export const realDraftOk=(r:RealDraft,today:string)=>/^\d{6}$/.test(r.code)&&!!r.name&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&r.date<=today&&r.quantity>0&&r.price>0;
 export function plantReal(holdings:Holding[],rows:RealDraft[],free:number[],kind:(name:string)=>number,now=Date.now()){
@@ -57,10 +58,10 @@ export function matchName<T extends {code:string;name:string}>(name:string,hits:
  const n=norm(name);if(!n)return null;
  return hits.find(h=>norm(h.name)===n)??(hits.length===1&&norm(hits[0].name).includes(n)?hits[0]:null);
 }
-// QA 2026-11-26 "해외주식 이상하게 등록돼": the garden takes stocks listed in Korea only. Signed in, a name the KRX list
-// does not have is refused already (Onboarding found=null); signed out there is no list to ask, so a line that is
-// plainly a foreign stock is refused here: a ticker in Latin letters (TSLA, Apple) that is not a Korean one, or one of
-// the foreign names people hold most, written in Korean. known: the Korean names this device has (core/jigi/stocks).
+// the garden takes stocks listed in Korea only. Signed in, a name the KRX list does not have is refused already
+// (Onboarding found=null); signed out there is no list to ask, so a line that is plainly a foreign stock is refused
+// here: a ticker in Latin letters (TSLA, Apple) that is not a Korean one, or one of the foreign names people hold
+// most, written in Korean. known: the Korean names this device has (core/jigi/stocks).
 const FOREIGN=['테슬라','애플','엔비디아','마이크로소프트','아마존','알파벳','구글','메타','페이스북','넷플릭스','팔란티어','브로드컴',
   '코카콜라','버크셔','스타벅스','디즈니','인텔','퀄컴','코인베이스','아이온큐','일라이릴리','노보노디스크',
   '알리바바','텐센트','바이두','샤오미','비야디','소니','도요타','닌텐도','루시드','리비안','쿠팡','로블록스','쇼피파이'];

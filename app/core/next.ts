@@ -1,6 +1,6 @@
-// The home screen's one next step (docs/mockups/home.html): of everything waiting today, only the most important shows,
-// as one card above the tabs. Grades that came back first (the moment the game is built around), then a signal still
-// waiting for a judgment, then last month's letter, then today's case; when all of that is done, the day is done.
+// The home screen's one next step: of everything waiting today, only the most important shows, as one card above the
+// tabs. Grades that came back first (the moment the game is built around), then a signal still waiting for a
+// judgment, then last month's letter, then today's case; when all of that is done, the day is done.
 export type NextCtx={
   due:number;                                                     // grades come back and not yet opened
   signal:{id:string;name:string;analyst:string;headline:string}|null; // the first signal without today's judgment

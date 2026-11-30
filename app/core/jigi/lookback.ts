@@ -1,7 +1,7 @@
-// The first visit's 되돌아보기, the 지기 way (docs/jigi.md): an analyst's note from 30 days ago, and a one-page journal
-// written as of then — which way the stock would go over the month and why. Its stock-direction hypothesis is fixed
-// at the close of that day and graded at once against the last confirmed close, so the first "내 판단이 맞았나" comes
-// in the first minute. It is a practice page: marked practice, shown as such, and kept out of the statistics (J3).
+// The first visit's 되돌아보기, the 지기 way: an analyst's note from 30 days ago, and a one-page journal written as of then
+// — which way the stock would go over the month and why. Its stock-direction hypothesis is fixed at the close of that
+// day and graded at once against the last confirmed close, so the first "내 판단이 맞았나" comes in the first minute. It is
+// a practice page: marked practice, shown as such, and kept out of the statistics (J3).
 import {lastConfirmed} from './stocks';
 import {blankFields,type Journal} from './journal';
 import {verdict} from './hypothesis';

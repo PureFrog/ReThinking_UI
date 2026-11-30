@@ -1,5 +1,5 @@
-// Builds the 관측소 원정 packs (docs/game.md 6) from the model repo. Node only, no packages (node:sqlite is built in).
-//   GAME_SOURCE_DIR=../investment-evidence-system node tools/game/build-packs.mjs
+// Builds the 관측소 원정 packs from the model repo. Node only, no packages (node:sqlite is built in).
+// GAME_SOURCE_DIR=../investment-evidence-system node tools/game/build-packs.mjs
 // Writes public/game/packs/<id>.json, public/game/packs/index.json and tools/game/build-report.json.
 // Two sets: 2016~2019 (the 19-stock model sample: crashes + F-score reports) and 2023~2024 (the crash model's tuning
 // set: crashes only, any KRX stock; no F-score was computed for these years, so those packs have no report days).
@@ -45,7 +45,8 @@ async function loadSet(S){
   // crash events first: in the second set they decide which stocks' prices are worth reading out of the big file
   const dropRows=csv(S.drops).slice(1);
   const want=S.codesFromNames?null:new Set(dropRows.map(r=>r[1]));
-  // ---- prices (KRX daily, raw prices; a window keeps only stocks with no base-price change, sonjeol SCENARIO_RULES rule-2)
+  // prices (KRX daily, raw prices; a window keeps only stocks with no base-price change, sonjeol SCENARIO_RULES
+  // rule-2)
   const prices={},market={};
   const take=r=>{const code=r[1];if(want&&!want.has(code))return;const d=`${r[0].slice(0,4)}-${r[0].slice(4,6)}-${r[0].slice(6,8)}`;
     const c=num(r[5]),fluc=num(r[7]),cmp=num(r[6]);
@@ -60,18 +61,18 @@ async function loadSet(S){
   const idx={};for(const r of indexRows)(idx[r[1]]??=new Map()).set(r[0],+r[2]);
   const CAL=[...(idx.KOSDAQ??idx.KOSPI).keys()].sort().filter(d=>d>=S.range[0]&&d<=S.range[1]);
   const calPos=new Map(CAL.map((d,i)=>[d,i]));
-  // ---- names as they were on a day
+  // names as they were on a day
   const names=csv(S.names).slice(1).map(r=>({code:r[0],name:r[1],from:r[2],to:r[3]}));
   const nameOn=(code,d)=>names.find(n=>n.code===code&&n.from<=d&&n.to>=d)?.name??names.find(n=>n.code===code)?.name;
   const CODES=(S.codesFromNames?[...new Set(names.map(n=>n.code))]:[...want]).filter(c=>prices[c]);
-  // ---- crash events + the crash model's verdict and evidence labels (no quotes)
+  // crash events + the crash model's verdict and evidence labels (no quotes)
   const crashes=dropRows.map(r=>{
     const id=r[0];let verdict=null,evidence=[];
     try{const a=JSON.parse(fs.readFileSync(path.join(src(S.ach),id+'.json'),'utf8'));verdict=['가치훼손','비가치','판단보류'].includes(a.verdict)?a.verdict:null;
       const seen=new Set();for(const u of [...(a.units??[])].sort((x,y)=>(y.w??0)-(x.w??0))){const label=String(u.event??'').trim();if(!label||seen.has(label)||/^[A-Z]\d+\s/.test(label))continue;seen.add(label);evidence.push({label,dir:u.direction==='긍정'||u.direction==='부정'?u.direction:'중립'});if(evidence.length>=5)break}}catch{}
     return {kind:'crash',d:r[S.dropDate],code:r[1],ret:+r[5],idx:+r[6],ar:+r[7],z:+r[9],verdict,evidence};
   });
-  // ---- F-score (annual, with the real disclosure day) and the Ohlson ω state (only the days it changes)
+  // F-score (annual, with the real disclosure day) and the Ohlson ω state (only the days it changes)
   const fscore={},earnings=[],ohlsonAll={};
   if(S.fscore){
     for(const r of csv('models/seoseohi/output/fscore_annual.csv').slice(1))(fscore[r[0]]??=[]).push({disc:r[5],fy:+r[2],f:+r[16],items:r.slice(7,16).map(Number)});
@@ -82,7 +83,8 @@ async function loadSet(S){
     const rows=csv(file);const h=rows[0],iD=h.indexOf('trade_date'),iC=h.indexOf('stock_code'),iS=h.indexOf('omega_state');
     for(const r of rows.slice(1)){const s=r[iS];if(!s)continue;const list=(ohlsonAll[r[iC]]??=[]);if(!list.length||list[list.length-1][1]!==s)list.push([r[iD],s])}
   }
-  // ---- news (sonjeol fetch_feed rules: name in title or body ≥2 times; drop market-wide robot headlines; session by 15:30)
+  // news (sonjeol fetch_feed rules: name in title or body ≥2 times; drop market-wide robot headlines; session by
+  // 15:30)
   const sessionOf=at=>{const d=at.slice(0,10),late=at.slice(11,16)>'15:30';return CAL.find(x=>late?x>d:x>=d)};
   const newsBy={},newsDrop={};const drop=r=>newsDrop[r]=(newsDrop[r]??0)+1;
   {

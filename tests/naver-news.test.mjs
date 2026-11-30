@@ -1,6 +1,6 @@
-// 실제 기사 (NAVER API HUB, db/functions/news-feed): the search reply is kept only for headlines that name the company
-// as a word, cleaned to plain text, given a publisher and a theme; the 통신기 and the 뉴스 표지판 show real cards for
-// stocks that have them and keep 모의 기사 for the rest.
+// 실제 기사 (NAVER API HUB, db/functions/news-feed): the search reply is kept only for headlines that name the company as
+// a word, cleaned to plain text, given a publisher and a theme; the 통신기 and the 뉴스 표지판 show real cards for stocks
+// that have them and keep 모의 기사 for the rest.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';

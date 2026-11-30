@@ -1,14 +1,12 @@
-# The three analysts (redesign 3장), generated in Blender. Re-run to change them.
-#
-#   blender -b --factory-startup --python tools/blender/analysts.py -- public/models/analysts
-#
-# Writes tori.glb (auditor: glasses, clipboard), moa.glb (tracker: long ears, scarf, telescope),
-# luon.glb (rebutter: hood, one raised brow) and bori.glb (the guinea pig friend who comes over to talk: a squat loaf
-# of a body, small round ears, a patch over one eye, a white blaze, two front teeth, a mint scarf, a sprout leaf). Node names the scene animates (app/proto3d/Analyst3D.tsx):
-#   body          hips pivot, the whole figure bobs and turns on it
-#   head          neck pivot, looks around and nods
-#   arm_l, arm_r  shoulder pivots, swing and gesture
-#   eye_l, eye_r  blink (scaled flat)
+# The three analysts, generated in Blender. Re-run to change them.
+# blender -b --factory-startup --python tools/blender/analysts.py -- public/models/analysts
+# Writes tori.glb (auditor: glasses, clipboard), moa.glb (tracker: long ears, scarf, telescope), luon.glb (rebutter:
+# hood, one raised brow) and bori.glb (the guinea pig friend who comes over to talk: a squat loaf of a body, small
+# round ears, a patch over one eye, a white blaze, two front teeth, a mint scarf, a sprout leaf). Node names the scene
+# animates (app/proto3d/Analyst3D.tsx): body hips pivot, the whole figure bobs and turns on it
+# head neck pivot, looks around and nods
+# arm_l, arm_r shoulder pivots, swing and gesture
+# eye_l, eye_r blink (scaled flat)
 # Colours live in the materials; the scene reads them and swaps in the shared soft material. Faces look down -Y in
 # Blender, which is +Z in glTF (towards the camera).
 import bpy, math, os, sys
@@ -279,7 +277,7 @@ def bori():
 
 
 def naru():
-    """나루, the otter of the pond (feedback 11-17 "연못에 수달 추가, 낚시"): sleek dark-brown fur, a pale face and
+    """나루, the otter of the pond : sleek dark-brown fur, a pale face and
     chest, tiny low ears, a big dark nose with whiskers, a long thick tail, a straw hat and a little rod."""
     c = dict(fur='#7a4e32', belly='#efdcc0')
     p = base(c)
@@ -319,9 +317,9 @@ def naru():
     attach_new(p['arms']['r'], s | {p['arms']['r']})
 
 
-# 보리's faces (feedback 11-17, B): one set of pieces per emotion the talk server sends (persona_bori.json
-# allowed_emotions). Every piece is named x_<emotion>_<part>; the scene shows only the current emotion's pieces
-# (app/proto3d/Analyst3D.tsx), and an emotion with its own eyes (x_<emotion>_eye...) hides the round eyes meanwhile.
+# 보리's faces: one set of pieces per emotion the talk server sends (persona_bori.json allowed_emotions). Every piece is
+# named x_<emotion>_<part>; the scene shows only the current emotion's pieces (app/proto3d/Analyst3D.tsx), and an
+# emotion with its own eyes (x_<emotion>_eye...) hides the round eyes meanwhile.
 EMOTIONS = ('neutral', 'curious', 'concerned', 'happy', 'thinking', 'playful', 'tired')
 
 

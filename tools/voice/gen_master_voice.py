@@ -14,7 +14,7 @@ import json, os, sys, time, urllib.request, urllib.error, pathlib, argparse
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 LESSONS = ROOT / 'app/content/master/lessons.json'
 OUT = ROOT / 'public/audio/master'
-VOICE_ID = 'UUeYkdN1qaI7Ihjcb3zW'          # 백산 (ElevenLabs voice library), picked by the team 2026-11-26
+VOICE_ID = 'UUeYkdN1qaI7Ihjcb3zW'  # 백산 (ElevenLabs voice library), picked by the team
 MODEL = 'eleven_multilingual_v2'
 SETTINGS = {'stability': 0.55, 'similarity_boost': 0.8, 'style': 0.15, 'use_speaker_boost': True}
 

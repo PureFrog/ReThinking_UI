@@ -1,9 +1,9 @@
--- 010: 오늘의 관측소 rewards (daily_quest_design 6, app/core/game/daily/rewards.ts). Run once after 009.
--- One row per player and reward key: a key is granted once, whoever asks and however often (중복 지급은 보상 키로 차단).
---   first-clear            the first scored, ranked completion        → a stamp
---   weekly-5:<monday>      five scored, ranked completions in a week  → a decoration (the app puts it in the inventory)
---   top10-journal:<daily>  일지 점수 top 10% of a closed day, ties share → a title (withheld under 20 runs that day)
---   top10-market:<daily>   투자 성과 top 10% of a closed day            → a title
+-- 010: 오늘의 관측소 rewards (daily_quest_design 6, app/core/game/daily/rewards.ts). Run once after 009. One row per player
+-- and reward key: a key is granted once, whoever asks and however often (중복 지급은 보상 키로 차단). first-clear the first
+-- scored, ranked completion → a stamp
+-- weekly-5:<monday> five scored, ranked completions in a week → a decoration (the app puts it in the inventory)
+-- top10-journal:<daily> 일지 점수 top 10% of a closed day, ties share → a title (withheld under 20 runs that day)
+-- top10-market:<daily> 투자 성과 top 10% of a closed day → a title
 -- db/functions/quest-settle grants completion rewards when it scores a run, and the day's titles lazily when the
 -- player next asks for their progress after the day is over (no scheduled job needed).
 create table if not exists reward_grants (

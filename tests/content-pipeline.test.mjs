@@ -36,7 +36,7 @@ test('the publish checks catch a future source, an unsourced or wrong number, a 
   for(const c of ['number','period','real-name','estimate','unsourced-number','future'])assert.ok(codes.includes(c),`${c} not caught: ${codes}`);
 });
 
-test('the check on what a hypothesis is checked against (feedback F2): the given parts are listed, no year in the labels', async () => {
+test('the check on what a hypothesis is checked against: the given parts are listed, no year in the labels', async () => {
   const d=structuredClone(FX.SOLBIT_DRAFT);
   d.scenes[0].observe={...d.scenes[0].observe,given:{target:'zz',period:'r1'}};
   d.scenes[1].observe={...d.scenes[1].observe,periods:[...d.scenes[1].observe.periods,{id:'y',label:'2026년 실적 발표 때'}]};
@@ -46,7 +46,7 @@ test('the check on what a hypothesis is checked against (feedback F2): the given
   assert.ok(issues.some(i=>i.code==='period'&&i.where==='장면 2'));
 });
 
-test('the reveal reads at a glance (feedback F3): the event is two sentences at most', async () => {
+test('the reveal reads at a glance: the event is two sentences at most', async () => {
   const d=structuredClone(FX.SOLBIT_DRAFT);
   d.reveal.event='경영진이 밝힌 기준을 넘는 가격에 인수했다. 심사 서류는 공개됐다. 첫 통합 실적은 목표의 60%였다.';
   assert.ok((await build(d)).issues.some(i=>i.code==='reveal-length'&&i.level==='error'));
@@ -54,7 +54,7 @@ test('the reveal reads at a glance (feedback F3): the event is two sentences at 
   assert.ok(!(await build(d)).issues.some(i=>i.code==='reveal-length'));
 });
 
-test('the flow\'s headlines (feedback F4): on a trading day, known by its close, no name or year; the market rules come along', async () => {
+test('the flow\'s headlines: on a trading day, known by its close, no name or year; the market rules come along', async () => {
   const d=structuredClone(FX.SOLBIT_DRAFT),day=d.scenes[1].date,src=FX.SOLBIT_OBSERVATIONS.find(o=>Date.parse(o.ref.publishedAt)<=Date.parse(`${d.scenes[0].date}T${d.sessionClose}`)).ref.sourceId;
   d.news=[{date:d.scenes[0].date,title:'포장재 업계, 원지 값 부담',source:'업계 전문지',sourceId:src}];
   let {pack,issues}=await build(d);assert.ok(PL.publishable(issues),JSON.stringify(issues.filter(i=>i.level==='error')));

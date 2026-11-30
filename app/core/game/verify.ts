@@ -1,6 +1,6 @@
-// The server's check on a submitted run (docs/server.md 관측소 원정): replay the decisions and orders on the same pack
-// with the same engine, and accept only what replays. The client sends what it did, never its score; the server keeps
-// the score it computes. Pure, so it runs in an edge function as it runs in the tests.
+// The server's check on a submitted run: replay the decisions and orders on the same pack with the same engine, and
+// accept only what replays. The client sends what it did, never its score; the server keeps the score it computes.
+// Pure, so it runs in an edge function as it runs in the tests.
 import {CHIPS,MAX_STAKE,moments,heldAt,type RunRecord,type Swap} from './run';
 import {scoreRun} from './grade';
 import {simulate,returnOf,type Order} from './engine';

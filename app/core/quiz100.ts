@@ -1,7 +1,7 @@
-// 투자학습 퀴즈 100문항: eight kinds of question for the daily quiz papers. Since 2026-11-23 the day's quiz is dealt from
-// the 입문 set (팀 자료 "투자학습_입문_800선_100문항", content/quiz100-intro.json, Q101~Q200); the first set
-// (2026-11-21, content/quiz100.json, Q001~Q100) is kept so the quizzes already done still show in 지난 퀴즈.
-// The files are kept as given; this reads them, grades a response and writes a response out as words for the back of the paper.
+// 투자학습 퀴즈 100문항: eight kinds of question for the daily quiz papers. Since the day's quiz is dealt from the 입문 set (팀
+// 자료 "투자학습_입문_800선_100문항", content/quiz100-intro.json, Q101~Q200); the first set is kept so the quizzes already done
+// still show in 지난 퀴즈. The files are kept as given; this reads them, grades a response and writes a response out as
+// words for the back of the paper.
 // Pure: no screen here.
 import SET from '../content/quiz100-intro.json';
 import FIRST from '../content/quiz100.json';
@@ -11,7 +11,8 @@ export type QKind='true_false'|'matching'|'fill_blank'|'direction'|'ordering'|'m
 export type Q100={id:string;type:QKind;topic:string;difficulty:string;prompt:string;explanation:string;
   data:{options?:Opt[];left?:Opt[];right?:Opt[];items?:Opt[];targets?:Opt[];statement?:string;blanks?:{id:string;input_type:'number'|'text';unit?:string}[]};
   answer:unknown};
-// what the player gave: one option id, several ids (a set or an order), or a map (left → right, target → option, blank → text)
+// what the player gave: one option id, several ids (a set or an order), or a map (left → right, target → option,
+// blank → text)
 export type Resp=string|string[]|Record<string,string>;
 
 // "[빈칸]" in a fill-in prompt is shown as a blank line
@@ -30,7 +31,7 @@ export const ONE_TAP:QKind[]=['true_false','classification','scenario'];
 const strip=(s:string)=>s.replace(/\s+/g,'');
 const num=(s:string)=>{const t=s.replace(/[,\s%원배p]/g,'').replace(/^\+/,'');return t===''||isNaN(Number(t))?null:Number(t)};
 const sameSet=(a:string[],b:string[])=>a.length===b.length&&a.every(x=>b.includes(x));
-// is the response right (the file's scoring rules: types[].scoring, scoring_notes)
+// is the response right (the file's scoring rules: types.scoring, scoring_notes)
 export function grade(q:Q100,r:Resp|null):boolean{
   if(r===null||r===undefined)return false;
   const a=q.answer;

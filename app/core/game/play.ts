@@ -1,6 +1,6 @@
-// The run as a small state machine the screen drives (docs/game.md 3): brief → flow (a day at a time) → moment (time
-// stops on a crash or report day of a company held right then) → flow … → reveal. Pure: the screen keeps the state and
-// calls these; the same pack, seed and choices always give the same run.
+// The run as a small state machine the screen drives: brief → flow (a day at a time) → moment (time stops on a crash
+// or report day of a company held right then) → flow … → reveal. Pure: the screen keeps the state and calls these;
+// the same pack, seed and choices always give the same run.
 import {barAt,type GamePack,type GameEvent} from './pack';
 import {simulate,type Order} from './engine';
 import {canStake,chipsLeft,heldAt,moments,ordersFor,pickReplacement,type Swap} from './run';
@@ -14,7 +14,7 @@ export const startPlay=(pack:GamePack,seed:number):Play=>({pack:pack.id,seed,pha
 export const begin=(p:Play):Play=>p.phase==='brief'?{...p,phase:'flow',tick:0}:p;
 export const held=(pack:GamePack,p:Play,code:string,tick=p.tick)=>heldAt(pack,p.swaps,code,tick);
 export const heldCodes=(pack:GamePack,p:Play,tick=p.tick)=>pack.companies.filter(c=>held(pack,p,c.code,Math.max(0,tick))).map(c=>c.code);
-// the moment waiting on this tick (one at a time; a company already decided that day is not asked twice)
+// the moment waiting on this tick
 export function momentAt(pack:GamePack,p:Play,tick=p.tick):Moment|null{
   // a company sold down to nothing by my own trades has no moment left to ask about
   return moments(pack,(c,t)=>held(pack,p,c,t)).find(m=>m.tick===tick&&!p.decisions.some(d=>d.tick===tick&&d.code===m.code)&&simulate(pack,p.orders,tick).positions[m.code]!==undefined)??null;
@@ -44,8 +44,8 @@ export function decide(pack:GamePack,p:Play,choice:Choice,chips:number):Play{
   const again=momentAt(pack,next);// another company on the same day
   return again?{...next,phase:'moment',moment:again}:next;
 }
-// a trade of my own during the flow (docs/game.md 3): fills at the next open like any order; it moves the returns,
-// not the judgment score
+// a trade of my own during the flow: fills at the next open like any order; it moves the returns, not the judgment
+// score
 export function trade(pack:GamePack,p:Play,code:string,side:'buy'|'sell',qty:number):Play{
   if(p.phase!=='flow'||qty<=0||!held(pack,p,code))return p;
   return {...p,orders:[...p.orders,{seq:p.orders.length,tick:p.tick,code,side,qty:Math.floor(qty)}]};

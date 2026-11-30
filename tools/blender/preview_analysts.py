@@ -1,5 +1,5 @@
-# A front picture of the analysts and the guinea pig friend, to check them without opening the app.
-#   blender -b --factory-startup --python tools/blender/preview_analysts.py -- public/models/analysts out.png
+# A front picture of the analysts and the guinea pig friend, to check them without opening the app. blender -b
+# --factory-startup --python tools/blender/preview_analysts.py -- public/models/analysts out.png
 import bpy, math, os, sys
 
 args = sys.argv[sys.argv.index('--') + 1:]

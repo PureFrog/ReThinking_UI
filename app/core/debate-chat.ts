@@ -1,9 +1,10 @@
-// 토론 캐릭터 (루온, system prompt for the LLM: core/npc-persona.ts personaPrompt('luon'); 유저 워크플로우 2026-11-23 "토론 캐릭터 · 종목 토론"): I pick a stock and say why I hold it; 루온
-// listens and asks for the other side or the condition to check again. The one place the answer comes from: the LLM
-// when one is given (to attach later), these placeholder lines otherwise. Never advice, never a price call.
+// 토론 캐릭터 (루온, system prompt for the LLM: core/npc-persona.ts personaPrompt('luon'); "토론 캐릭터 · 종목 토론"): I pick a stock
+// and say why I hold it; 루온 listens and asks for the other side or the condition to check again. The one place the
+// answer comes from: the LLM when one is given (to attach later), these placeholder lines otherwise. Never advice,
+// never a price call.
 import type {ChatLine,ChatReply,BoriLLM} from './bori-chat';
 
-// 2026-11-24: in the debater's own voice (content/npc-personas/npc_debater.json): 짧고 정돈된 존댓말, dry, '흥미롭네요. 그런데—'
+// in the debater's own voice (content/npc-personas/npc_debater.json): 짧고 정돈된 존댓말, dry, '흥미롭네요. 그런데—'
 const RULES:[RegExp,ChatReply][]=[
   [/사|팔|매수|매도|살까|팔까/,{text:'제가 사라, 팔아라 하면 그건 제 투자죠. 당신 근거로 정하세요. 저는 빈틈만 찾아 드릴게요. 지금 이유가 깨지는 조건은 뭔가요?',emotion:'thinking'}],
   [/오를|오른|상승|좋아질|성장/,{text:'흥미롭네요. 그런데 그 성장이 이미 가격에 다 들어가 있다면요? 그걸 확인할 숫자 하나만 골라 보세요.',emotion:'thinking'}],

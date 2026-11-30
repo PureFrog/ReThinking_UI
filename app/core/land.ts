@@ -1,11 +1,11 @@
 import {WON} from './won';
-// 부지·건물·랜드마크 (decided 2026-11-16, docs/mockups/build.html B+C): the garden grows with coins earned by work.
+// 부지·건물·랜드마크: the garden grows with coins earned by work.
 // Land: plots laid out as a real farm and orchard (rows of beds) instead of scattered spots; the first 14 are free,
 // more come with each piece of land opened. Buildings: farm buildings built on their lots. Landmarks: world stock-
-// market cities (서울·도쿄·파리·런던·뉴욕), each standing at the garden's edge with its index named. Coins never come
-// from returns or hit rates (core/ledger.ts EARN). Words: 넓히기·짓기·열기, never "사다" (buy/sell filter).
-// Positions are garden x,z (app/proto3d/places.ts); the plot list is the one place tree spots come from.
-// Written in the compact layout and moved out by core/world.ts (each field's plots move with the field, rows kept).
+// market cities (서울·도쿄·파리·런던·뉴욕), each standing at the garden's edge with its index named. Coins never come from
+// returns or hit rates (core/ledger.ts EARN). Words: 넓히기·짓기·열기, never "사다" (buy/sell filter). Positions are garden
+// x,z (app/garden/places.ts); the plot list is the one place tree spots come from. Written in the compact layout and
+// moved out by core/world.ts (each field's plots move with the field, rows kept).
 import {SPREAD,spread} from './world';
 
 const grid=(xs:number[],zs:number[]):[number,number][]=>zs.flatMap(z=>xs.map(x=>[x,z] as [number,number]));
@@ -13,7 +13,7 @@ const FARM_GRID=grid([2.6,4.9,7.2],[-2.6,-0.2,2.2]),ORCH_GRID=grid([10.6,13,15.4
 export type Land={id:string;name:string;kind:'farm'|'orchard';plots:[number,number][];price:number;at:[number,number];desc:string};
 // in order: every plot index is fixed for good (a saved tree keeps its plot), base land first
 const LANDS0:Land[]=[
-  // 유저 워크플로우 3·4장 (PM 2026-11-21): each field starts with 9 plots (3×3) and opens 3 more with coins (9 → 12)
+  // each field starts with 9 plots (3×3) and opens 3 more with coins (9 → 12)
   {id:'farm',name:'밭',kind:'farm',plots:FARM_GRID,price:WON*0,at:[4.9,-0.2],desc:'처음부터 있는 밭'},
   {id:'orchard',name:'과수원',kind:'orchard',plots:ORCH_GRID,price:WON*0,at:[13,0.1],desc:'처음부터 있는 과수원'},
   {id:'farm2',name:'밭 넓히기',kind:'farm',plots:grid([2.6,4.9,7.2],[4.6]),price:WON*100,at:[4.9,4.6],desc:'밭 앞줄에 나무 자리 3칸 (9칸 → 12칸)'},
@@ -21,9 +21,9 @@ const LANDS0:Land[]=[
   {id:'north',name:'북쪽 밭',kind:'farm',plots:grid([3.6,6,8.4],[-5.8,-8.2]),price:WON*300,at:[6,-7],desc:'숲길 옆 새 밭, 나무 자리 6칸'},
   {id:'pondside',name:'개울가 과수원',kind:'orchard',plots:grid([6.4,8.8,11.2],[8.6,10.9]),price:WON*450,at:[8.8,9.75],desc:'개울 옆 새 과수원, 나무 자리 6칸'},
 ];
-// 피드백 2026-11-24 (스케치 "실제 / 농부 / 가상 / 상인"): the two fields side by side across the east, seen from the middle:
-// 실제 종목 밭 on the left (north), the farmer and his cart between, 가상 종목 밭 on the right (south), the merchant's shop
-// past it (then 2 further back, 피드백 "뒤로 보내고"). Each opens its 3 more plots as a front row (the side toward the middle). Spread coordinates, written directly.
+// the two fields side by side across the east, seen from the middle: 실제 종목 밭 on the left (north), the farmer and his
+// cart between, 가상 종목 밭 on the right (south), the merchant's shop past it. Each opens its 3 more plots as a front row
+// (the side toward the middle). Spread coordinates, written directly.
 const col=(x:number,zs:number[]):[number,number][]=>zs.map(z=>[x,z] as [number,number]);
 const FARM_Z=[-7.0,-4.7,-2.4],ORCH_Z=[2.6,5.0,7.4];
 const FIELD_AT:Record<string,{plots:[number,number][];at:[number,number]}>={
@@ -45,7 +45,7 @@ export const ALL_PLOTS:[number,number][]=LANDS.flatMap(l=>l.plots);
 const startOf=(id:string)=>{let n=0;for(const l of LANDS){if(l.id===id)return n;n+=l.plots.length}return -1};
 // the plot indices that are open with this land
 export function openPlots(land:string[]):number[]{const out:number[]=[];for(const l of LANDS)if(BASE_LAND.includes(l.id)||land.includes(l.id)){const s=startOf(l.id);l.plots.forEach((_,i)=>out.push(s+i))}return out}
-// 게임 구성 2026-11-20: the 밭 (farm) holds my real stocks, the 과수원 (orchard) holds virtual stocks bought with coins
+// the 밭 (farm) holds my real stocks, the 과수원 (orchard) holds virtual stocks bought with coins
 export const fieldPlots=(land:string[],kind:'farm'|'orchard')=>openPlots(land).filter(i=>plotLand(i)?.kind===kind);
 export const plotLand=(i:number)=>{let n=0;for(const l of LANDS){if(i<n+l.plots.length)return l;n+=l.plots.length}return null};
 
@@ -54,7 +54,7 @@ const BUILDINGS0:Building[]=[
   {id:'greenhouse',name:'유리 온실',price:WON*150,at:[-6.6,-7.2],rot:0.4,desc:'겨울에도 초록이 남는 온실'},
   {id:'silo',name:'곡물 창고',price:WON*200,at:[14.6,8.4],rot:-0.3,desc:'과수원 옆 둥근 창고'},
   {id:'windmill',name:'풍차',price:WON*300,at:[16.6,-6],rot:-0.6,desc:'언덕 위에서 도는 풍차'},
-  // 피드백 2026-11-26: 돈 주머니 (a model from the team, public/models/buildings/money_bag.glb), 500만 원
+  // 돈 주머니 (a model from the team, public/models/buildings/money_bag.glb), 500만 원
   {id:'moneybag',name:'돈 주머니',price:WON*5000,at:[-12.5,-9.5],rot:0.5,desc:'코인이 가득 담긴 커다란 돈 주머니'},
 ];
 export const BUILDINGS:Building[]=BUILDINGS0.map(b=>({...b,at:spread(b.at[0],b.at[1])}));
@@ -69,8 +69,7 @@ const CITIES0:City[]=[
 
 export const CITIES:City[]=CITIES0.map(c=>({...c,at:spread(c.at[0],c.at[1])}));
 
-// spots: where a bought building was set down (피드백 2026-11-24 "사고 나서 마을을 보여주면서 맘에 드는 곳 클릭"); one
-// without a spot stands on its lot
+// spots: where a bought building was set down; one without a spot stands on its lot
 export type Built={land:string[];buildings:string[];cities:string[];spots?:Record<string,[number,number]>};
 export const buildingAt=(b:Building,built:Built|null|undefined):[number,number]=>built?.spots?.[b.id]??b.at;
 export const BUILT0:Built={land:[],buildings:[],cities:[]};

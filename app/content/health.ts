@@ -1,8 +1,8 @@
-// What is under a holding's tree (W2 뿌리 단면, docs/brief-wow.md): the company's books in three numbers. Today a
+// What is under a holding's tree: the company's books in three numbers. Today a
 // mock: read off the research note when there is one (content/signals.ts), otherwise made from the holding's return
-// and a hash of its name. The server (R5) swaps healthProvider for the team's model output.
-//   fscore: Piotroski F-score 0–9 (재무 체력) · ohlson: Ohlson O-score bankruptcy probability % (부도 위험)
-//   debt: debt ratio % (빚 부담)
+// and a hash of its name. The server swaps healthProvider for the team's model output.
+// fscore: Piotroski F-score 0–9 (재무 체력) · ohlson: Ohlson O-score bankruptcy probability % (부도 위험)
+// debt: debt ratio % (빚 부담)
 import type {Holding} from '../core/model';
 import type {Signal} from './signals';
 export type Health={fscore:number;ohlson:number;debt:number};

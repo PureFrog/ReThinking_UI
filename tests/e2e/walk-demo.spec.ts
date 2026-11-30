@@ -1,10 +1,10 @@
-// 피드백 2026-11-22: "예시 정원으로 시작" on the first screen is a new player too: the room's first quiz, the
-// introductions outside (I walk to each by myself), and after that the house is the room seen from outside (3인칭).
+// "예시 정원으로 시작" on the first screen is a new player too: the room's first quiz, the introductions outside (I walk to
+// each by myself), and after that the house is the room seen from outside (3인칭).
 import { test, expect, type Page } from "./fixtures";
 import { answerPaper } from "./quiz-answer";
 test.describe.configure({ timeout: 600_000 });
 test.beforeEach(({}, info) => test.skip(info.project.name !== "desktop", "one screen is enough"));
-// 피드백 2026-11-22 (UI 피드백): this path runs with the talk shown one or two sentences a bubble (?pages): "계속" until the answer
+// this path runs with the talk shown one or two sentences a bubble (?pages): "계속" until the answer
 async function choose(page: Page, scope: string, name: string) {
   const box = page.locator(scope);
   for (let i = 0; i < 40; i++) {
@@ -38,8 +38,8 @@ test("the sample garden still has the first quiz, the walk-up introductions and 
   await expect.poll(async () => (await h(page)).house?.door).toBe(true);
   await choose(page, ".hs-talk", "밖으로 나가기");
   await expect(page.locator(".vl-villager")).toContainText("보리야", { timeout: 20_000 });
-  // 피드백 2026-11-22: no round of introductions at the start (each person introduces themselves when met on the walk):
-  // 보리's bubbles end with 가 보자; no bubble holds more than two sentences
+  // no round of introductions at the start (each person introduces themselves when met on the walk): 보리's bubbles end
+  // with 가 보자; no bubble holds more than two sentences
   const line = (await page.locator(".vl-villager .rt-talk-line").innerText()).trim();
   expect(line.split(/(?<=[.!?…~])\s+/).length).toBeLessThanOrEqual(2);
   await choose(page, ".vl-villager", "가 보자");

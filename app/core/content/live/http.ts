@@ -1,5 +1,5 @@
-// The one way live adapters call out (design 7: 지수형 재시도, 요청 한도 준수, 원천·기간별 캐시). Injected fetch, so the
-// tests run it against a fake. Keys go in headers built by the adapter from ctx.env, never in a URL that is logged.
+// The one way live adapters call out. Injected fetch, so the tests run it against a fake. Keys go in headers built by
+// the adapter from ctx.env, never in a URL that is logged.
 import {ProviderError,type Ctx} from '../ports';
 export type Req={provider:string;url:string;headers?:Record<string,string>;method?:'GET'|'POST';body?:unknown;timeoutMs?:number;tries?:number;as?:'json'|'text'};
 const cache=new Map<string,Promise<unknown>>();

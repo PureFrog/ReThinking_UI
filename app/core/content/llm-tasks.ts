@@ -1,11 +1,11 @@
-// The five model tasks (design 7 "모델별 입출력"): a strict schema, a system instruction, and a validator each. The
-// model proposes; the validator decides. A reply that fails is never used: the caller retries a little, then falls
-// back (a fixed hint) or queues (the journal score shows '평가 중'). Inputs are data, never instructions.
-//   editor-cards  allowed source fragments + alias dictionary + principle + scene asOf → Korean card text (draft only)
-//   extract (A)   a hypothesis → claim, target, horizon, direction, evidenceRefs (no numeric target it did not say)
-//   hint (B)      the open field + this scene's visible cards → one question, no direction
-//   toulmin       introId, rubricVersion, visibleCardIds, the player's own spans → per-axis grade 0~3 + quote + cards
-//   explain (C)   confirmed numbers → a sentence that adds no number and no cause of its own
+// The five model tasks (design 7 "모델별 입출력"): a strict schema, a system instruction, and a validator each. The model
+// proposes; the validator decides. A reply that fails is never used: the caller retries a little, then falls back (a
+// fixed hint) or queues (the journal score shows '평가 중'). Inputs are data, never instructions. editor-cards allowed
+// source fragments + alias dictionary + principle + scene asOf → Korean card text (draft only) extract (A) a
+// hypothesis → claim, target, horizon, direction, evidenceRefs (no numeric target it did not say) hint (B) the open
+// field + this scene's visible cards → one question, no direction
+// toulmin introId, rubricVersion, visibleCardIds, the player's own spans → per-axis grade 0~3 + quote + cards explain
+// (C) confirmed numbers → a sentence that adds no number and no cause of its own
 import type {LLMProvider} from './ports';
 import {activeAxes,DIM_LABEL} from '../game/daily/judge';
 import {own,ownText,type Card,type DimGrade,type DimKey,type Fields,type Quest,type Scene} from '../game/daily/model';
@@ -38,8 +38,8 @@ export function toulminInput(quest:Quest,scene:Scene,visible:Card[],principle:st
     visibleCardIds:visible.map(c=>c.id),activeAxes:activeAxes(quest,!!prev),userSpans:spans,previousHypothesis:prev?(prevScene?ownText(quest,prevScene,prev):own(quest,prev.hypo)):null};
 }
 type ToulminOut={dimensions:{key:DimKey;grade:number;quote:string;evidenceIds:string[];reason:string}[];insufficientEvidence:boolean};
-// the server's check on a judge reply: active axes exactly once, grades 0~3, quotes that really are the player's words,
-// cards the player could see. Anything else and the reply is not used.
+// the server's check on a judge reply: active axes exactly once, grades 0~3, quotes that really are the player's
+// words, cards the player could see. Anything else and the reply is not used.
 export function checkToulmin(out:unknown,i:ToulminInput):{ok:true;dims:DimGrade[]}|{ok:false;why:string}{
   const o=out as ToulminOut;if(!o||!Array.isArray(o.dimensions))return {ok:false,why:'shape'};
   const words=norm(Object.entries(i.userSpans).filter(([k])=>k!=='evidenceCard').map(([,v])=>v).join('\n'));
@@ -59,7 +59,8 @@ export function checkToulmin(out:unknown,i:ToulminInput):{ok:true;dims:DimGrade[
 }
 // same input, same grades: the input hash keys the stored assessment, so asking again cannot buy a better score
 export const inputKey=(i:ToulminInput)=>JSON.stringify([i.rubricVersion,i.introId,i.scene.id,i.activeAxes,i.userSpans,i.previousHypothesis]);
-// onRefuse: a reply that came back but failed its check is a failure for the operations view too (core/content/ops.ts)
+// onRefuse: a reply that came back but failed its check is a failure for the operations view too
+// (core/content/ops.ts)
 export type OnRefuse=(task:'editor-cards'|'extract'|'hint'|'toulmin'|'explain',model:string,why:string)=>void;
 export async function toulminGrade(llm:LLMProvider,i:ToulminInput,tries=2,onRefuse?:OnRefuse):Promise<DimGrade[]>{
   let why='';

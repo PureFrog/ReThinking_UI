@@ -1,6 +1,6 @@
-// W4 공유 카드 (docs/brief-wow.md): a grade turned into a portrait picture to show someone. What goes on it, and
-// how the lines wrap; drawing it is ui/Share.tsx. Only the move in %: never amounts, accounts or quantities. A small
-// line at the bottom says it is mock data and not advice.
+// a grade turned into a portrait picture to show someone. What goes on it, and how the lines wrap; drawing it is
+// ui/Share.tsx. Only the move in %: never amounts, accounts or quantities. A small line at the bottom says it is mock
+// data and not advice.
 import {CHOICE_LABEL,type Judgment,type Graded} from './judgment';
 export type ShareCard={name:string;mark:number;hit:boolean;stamp:string;move:number;then:string;memo:string;line:string;who:string;footer:string;size:{w:number;h:number}};
 export const SHARE={w:1080,h:1920,footer:'모의 데이터 · 투자 권유 아님 · ReThink Garden'};

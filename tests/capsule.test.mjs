@@ -11,7 +11,7 @@ test('one capsule per tree: the arrived grade first, otherwise the nearest one t
   const caps = capsulesOf(list, [], '2026-11-13', [1, 2]);
   assert.equal(caps.length, 2);
   const t1 = caps.find(c => c.holdingId === 1);
-  // a's 30-day grade (10-31) has arrived
+  // a's 30-day grade has arrived
   assert.deepEqual(t1, {holdingId: 1, judgmentId: 'a', mark: 30, day: '2026-10-31', due: true, inDays: -13});
   assert.equal(capsuleLabel(t1), '채점 완료');
   const t2 = caps.find(c => c.holdingId === 2);

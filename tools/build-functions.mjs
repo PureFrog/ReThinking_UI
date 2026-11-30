@@ -1,7 +1,7 @@
 // Bundles each Supabase edge function in db/functions/<name>/index.ts into one file, bundle.js, with the app code it
-// imports (app/core has no .ts suffixes, which Deno needs). Paste bundle.js into Supabase → Edge Functions → the
-// function's editor, or deploy it with the Supabase CLI. Run: node tools/build-functions.mjs [name]
-// esbuild comes with vite (no extra package)
+// imports (app/core has no.ts suffixes, which Deno needs). Paste bundle.js into Supabase → Edge Functions → the
+// function's editor, or deploy it with the Supabase CLI. Run: node tools/build-functions.mjs [name] esbuild comes
+// with vite (no extra package)
 import {createRequire} from 'node:module';
 const {build}=createRequire(createRequire(import.meta.url).resolve('vite'))('esbuild');
 import {readdirSync,existsSync} from 'node:fs';

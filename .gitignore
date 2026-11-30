@@ -68,3 +68,8 @@ INVEST_GAME/
 # Blender logo layers (tools/blender/logo.py renders them again; the cut WebP are in public/brand)
 /docs/mockups/landing/logo3d/layer-*.png
 tools/prices/logs/
+
+# built by tools/build-functions.mjs
+db/functions/*/bundle.js
+# written by tools/game/build-packs.mjs
+tools/game/build-report.json

@@ -1,9 +1,9 @@
-// 9-5 친구 대화: 토리·모아·루온 in the village, each in its own voice. Small talk from their dialogue books (stage-free
-// lines), and a line for when I pick one of my holdings (then that tree's notebook opens). No advice, no price calls.
+// 9-5 친구 대화: 토리·모아·루온 in the village, each in its own voice. Small talk from their dialogue books (stage-free lines),
+// and a line for when I pick one of my holdings (then that tree's notebook opens). No advice, no price calls.
 import tori from './dialogue/tori.json';
 import moa from './dialogue/moa.json';
 import luon from './dialogue/luon.json';
-import type {Speaker} from '../proto3d/ui/Friend';
+import type {Speaker} from '../garden/ui/Friend';
 type Book={lines:{greet:{text:string;minStage?:number;maxStage?:number}[];talk:{text:string;minStage?:number;maxStage?:number}[]}};
 const plain=(b:Book,k:'greet'|'talk')=>b.lines[k].filter(l=>!l.minStage&&!l.maxStage).map(l=>l.text).concat(b.lines[k].filter(l=>l.minStage===2).map(l=>l.text));
 export const VILLAGE_SPEAKERS:Record<'tori'|'moa'|'luon',Speaker&{greet:string[]}>={

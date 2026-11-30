@@ -1,10 +1,10 @@
 // The journal score (design 6). Four axes on the player's own words, each graded 0~3 with the words that earned it:
-//   philosophy 45  the day's principle applied to a fact      evidence 25  a card picked, its fact used, fact vs estimate
-//   logic 20       a counter/condition tied to the conclusion  review 10    what the new scene changed or kept (scene 2·3)
-// An axis counts only where the quest asks for it; nothing unasked loses points and length earns nothing.
-// TRIAL_JUDGE is a word-rule stand-in, labelled as such on screen: it cannot tell a sound argument from a lucky one.
-// The server's ToulminJudge (LLM, same output) replaces it through the Judge seam; the score is computed from the grades
-// here either way, never taken from a model.
+// philosophy 45 the day's principle applied to a fact evidence 25 a card picked, its fact used, fact vs estimate
+// logic 20 a counter/condition tied to the conclusion review 10 what the new scene changed or kept (scene 2·3) An
+// axis counts only where the quest asks for it; nothing unasked loses points and length earns nothing. TRIAL_JUDGE is
+// a word-rule stand-in, labelled as such on screen: it cannot tell a sound argument from a lucky one. The server's
+// ToulminJudge (LLM, same output) replaces it through the Judge seam; the score is computed from the grades here
+// either way, never taken from a model.
 import {ownText,type QuestDef,type Card,type DailyPack,type DimGrade,type DimKey,type Fields,type Quest,type Scene,type SceneGrade} from './model';
 export const WEIGHTS:Record<DimKey,number>={philosophy:45,evidence:25,logic:20,review:10};
 export const DIM_LABEL:Record<DimKey,string>={philosophy:'철학 적용',evidence:'근거 정확성',logic:'논리 정교함',review:'재검토'};
@@ -23,7 +23,7 @@ function quoteOf(t:string,needle:string|null){const ss=t.split(/(?<=[.!?。\n])(
 const g3=(n:number)=>Math.max(0,Math.min(3,n)) as 0|1|2|3;
 
 // which axes a scene is graded on: philosophy always; the rest only where the quest asks for them (design 6). 입문
-// (level 1) is the picked direction and its one line only (feedback F3), so no review axis there either
+// (level 1) is the picked direction and its one line only, so no review axis there either
 export function activeAxes(q:Quest,hasPrev:boolean):DimKey[]{
   return ['philosophy',...(q.fields.includes('reason')?['evidence' as const]:[]),...(q.fields.some(k=>k==='counter'||k==='recheck')?['logic' as const]:[]),...(hasPrev&&q.level!==1?['review' as const]:[])];
 }

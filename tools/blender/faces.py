@@ -1,6 +1,6 @@
-# Face cuts of the three analysts for the UI (docs/brief-design.md: the faces come from the 3D models, not initials).
-#   blender -b --factory-startup --python tools/blender/faces.py -- public/models/analysts public/models/analysts/faces
-# One square PNG per analyst, transparent background, head and shoulders, lit like the preview (workbench studio).
+# Face cuts of the three analysts for the UI. blender -b --factory-startup --python tools/blender/faces.py --
+# public/models/analysts public/models/analysts/faces One square PNG per analyst, transparent background, head and
+# shoulders, lit like the preview (workbench studio).
 import bpy, math, os, sys
 from mathutils import Vector
 

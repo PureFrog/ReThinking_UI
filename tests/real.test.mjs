@@ -1,5 +1,5 @@
-// A garden on real prices (app/core/real.ts, private test 2026-11-17): the buying price is that day's real close, the
-// return and loss days follow the latest close, moa's notes use only what the bars show.
+// A garden on real prices: the buying price is that day's real close, the return and loss days follow the latest
+// close, moa's notes use only what the bars show.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';
@@ -9,7 +9,7 @@ const M=await load('core/model');
 const S=await load('content/signals');
 const K=await load('core/jigi/stocks');
 
-// weekday bars from a list of closes, starting 2026-09-01
+// weekday bars from a list of closes, starting
 function series(closes,{vol=1000,lastVol}={}){const out=[];let t=Date.parse('2026-09-01T00:00:00Z');
   for(const [i,c] of closes.entries()){while([0,6].includes(new Date(t).getUTCDay()))t+=864e5;
     out.push({d:new Date(t).toISOString().slice(0,10),o:c,h:c,l:c,c,v:i===closes.length-1&&lastVol!=null?lastVol:vol});t+=864e5}
@@ -24,7 +24,7 @@ test('the buying price is the close on (or before) the buying day', () => {
 });
 
 test('return and loss days follow the latest close; a holding not on real prices is left alone', () => {
-  const b=series([100,105,98,97,95]);// last 2026-09-07 (Mon); last at/above 100 on 2026-09-02
+  const b=series([100,105,98,97,95]);  // last (Mon); last at/above 100 on
   const h=R.refreshed(holding(),b);
   assert.equal(h.rate,-5);assert.equal(h.asOf,'2026-09-07');assert.equal(h.lossDays,5);
   assert.equal(R.refreshed(holding({price:90}),b).lossDays,0);

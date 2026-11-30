@@ -2,7 +2,6 @@ import type {GiftBox,Decoration} from './model';
 export type ItemKind='clothes'|'furniture'|'consumable';
 export type Slot='hat'|'face'|'neck'|'hand';
 export type Slots=Record<Slot,string|null>;
-// id doubles as the art file name once GPT art lands (assets.ts ITEM_IMAGES).
 // eat: the player's thought after a consumable
 export type ItemDef={id:string;kind:ItemKind;slot?:Slot;desc:string;note?:string;starter?:boolean;eat?:string};
 export const ITEMS:Record<string,ItemDef>={
@@ -16,7 +15,7 @@ export const ITEMS:Record<string,ItemDef>={
  '작은 독서 의자':{id:'reading_chair',kind:'furniture',desc:'일지를 열 번 쓴 사람에게 어울리는 폭신한 의자.',note:'여기 앉아서 천천히 써.'},
  '금박 책받침':{id:'gold_bookend',kind:'furniture',desc:'금박 책 세 권을 지켜 주는 책받침.',note:'책장이 반짝반짝하네!'},
  '꽃 장식':{id:'flower_pin',kind:'clothes',slot:'hat',desc:'모자에 꽂는 분홍 꽃 장식.',starter:true},
- // ux-spec 3장: what friends bring as they get closer (app/core/gifts.ts GIFT_POOL)
+ // what friends bring as they get closer (app/core/gifts.ts GIFT_POOL)
  '산딸기 잼':{id:'berry_jam',kind:'consumable',desc:'새콤달콤한 산딸기 잼 한 병. 먹으면 오늘 하루 기분이 조금 좋아져.',note:'토리네 숲 산딸기로 만들었어. 같이 먹으면 더 맛있대.',eat:'새콤달콤하다. 잠깐 쉬어 가자.'},
  '털실 바구니':{id:'yarn_basket',kind:'furniture',desc:'알록달록한 털실 뭉치가 담긴 작은 바구니.',note:'뜨개질하다 남은 털실이야. 예쁘지?'},
  '말린 꽃 액자':{id:'pressed_flowers',kind:'furniture',desc:'정원 꽃을 눌러 말린 작은 액자.',note:'말린 꽃이야. 벽에 걸어 둬.'},

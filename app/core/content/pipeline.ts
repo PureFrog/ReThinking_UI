@@ -1,14 +1,14 @@
 // The editing pipeline (design 7 "편집·발행 파이프라인"): 수집 → 종목·시간대 정규화 → 원문 근거 묶기 → 명제·사건 연결 →
-// 한국어 팩 초안 → 검사 → 승인 → KST 날짜 배정. The editor writes a draft (scenes, cards, which sources each card
-// stands on, every number it states); gather() fetches through the ports; buildPack() turns both into a DailyPack and
-// a report. A pack with any error in its report cannot be published (db/functions/quest-content).
+// 한국어 팩 초안 → 검사 → 승인 → KST 날짜 배정. The editor writes a draft (scenes, cards, which sources each card stands on, every
+// number it states); gather fetches through the ports; buildPack turns both into a DailyPack and a report. A pack
+// with any error in its report cannot be published (db/functions/quest-content).
 import type {DailyPack,Card,Scene} from '../game/daily/model';
 import type {CorporateAction,Holding13F,LLMProvider,Mentor,PriceSeries,Principle,Providers,SourceRef} from './ports';
 import {checkEditorCard,EDITOR_SCHEMA,EDITOR_SYSTEM,type EditorInput} from './llm-tasks';
 
 export type Claim={text:string;sourceId:string;value:number;unit:string};
 // source: the label the player sees during play (a document type, never a title or a link: those wait for the result)
-// llm: the editor bound the sources and asks the editing model for the first draft of the text (checked, then reviewed)
+// llm: the editor bound the sources and asks the editing model for the first draft of the text
 export type DraftCard=Card&{sourceIds:string[];claims:Claim[];llm?:boolean;
   // the model's first draft as it came, kept so the editor screen can count what a person changed (the revision rate)
   llmText?:string};
@@ -21,7 +21,7 @@ export type EditorDraft={packId:string;version:number;sample:boolean;mentorId:st
   others?:{slot:'B'|'C';instrumentId:string;exchange:string;alias:string;realNames:string[];business:string;qty:number}[];
   // the exchange's close in its own zone: a scene knows what was published by then (after-close news waits a day)
   sessionClose:string;portfolio:{qty:number;cash:number};preDays:number;scenes:DraftScene[];evalDate:string;
-  // the flow's headlines (feedback F4), each bound to a source published by that day's close; fee: the pack's own rule
+  // the flow's headlines, each bound to a source published by that day's close; fee: the pack's own rule
   // summary: the feed's excerpt under the headline (NewsItem.summary), masked as the headline is
   news?:{date:string;title:string;summary?:string;source:string;sourceId:string;about?:'A'|'B'|'C'}[];fee?:number;
   holdings:{managerCik:string;managerName:string;quarters:string[];note:string}|null;
@@ -96,8 +96,8 @@ export function buildPack(d:EditorDraft,g:Gathered):{pack:DailyPack|null;issues:
     const ob=s.observe;
     const inPlay=[s.title,s.situation,s.ask,s.check??'',s.hints.tori,s.hints.moa,s.hints.luon,...s.cards.flatMap(c=>[c.fact,c.compare??'',c.when,c.term?.meaning??'']),
       ...(ob?[ob.base,...ob.targets.map(t=>t.label),...ob.periods.map(p=>p.label)]:[])].join('\n');
-    // what a hypothesis can be checked against (feedback F2): the editor sets it beforehand; the given parts are on the
-    // lists, and every announced value names a listed target and period
+    // what a hypothesis can be checked against: the editor sets it beforehand; the given parts are on the lists, and
+    // every announced value names a listed target and period
     if(ob){if(!ob.targets.length||!ob.periods.length||!(ob.flat>=0))err('observe',where,'확인할 대상·시점 목록과 비슷 범위가 있어야 해요.');
       if(!ob.targets.some(t=>t.id===ob.given.target)||!ob.periods.some(p=>p.id===ob.given.period))err('observe',where,'제공하는 대상·시점이 목록에 없어요.');
       for(const t of ob.targets)if(t.about&&!slots.includes(t.about))err('observe',where,`확인 대상 ${t.label}의 종목이 포트폴리오에 없어요.`);
@@ -161,7 +161,7 @@ export function buildPack(d:EditorDraft,g:Gathered):{pack:DailyPack|null;issues:
     const o=g.observations.find(x=>x.ref.sourceId===n.sourceId);
     if(!o)err('source',where,'뉴스 출처가 묶여 있지 않아요.');else if(!(Date.parse(o.ref.publishedAt)<=Date.parse(`${n.date}T${d.sessionClose}`)))err('future',where,`출처 ${o.ref.sourceId}는 그날 장 마감 뒤에 공개돼요.`);
     return {tick:t,title:n.title,...(n.summary?{summary:n.summary}:{}),source:n.source,...(n.about?{about:n.about}:{})}}).sort((a,b)=>a.tick-b.tick);
-  // the result's first page reads the event at a glance (feedback F3): two sentences at most, the rest behind 원문 보기
+  // the result's first page reads the event at a glance: two sentences at most, the rest behind 원문 보기
   if(d.reveal.event.split(/(?<=[.!?。])(?!\d)\s+/).filter(x=>x.trim()).length>2)err('reveal-length','사례 공개','사건 설명은 두 문장 이내로 줄여요. 자세한 내용은 요약과 원문에 둬요.');
   const refOf=(card:string)=>{const c=d.scenes.flatMap(s=>s.cards).find(x=>x.id===card);return c?g.observations.find(o=>o.ref.sourceId===c.sourceIds[0])?.ref:undefined};
   const pack:DailyPack={id:d.packId,version:d.version,sample:d.sample,
@@ -178,9 +178,10 @@ export function buildPack(d:EditorDraft,g:Gathered):{pack:DailyPack|null;issues:
 const quarterLabel=(q:string)=>`${['1','2','3','4'][Number(q.slice(5))-1]}분기 말`;
 export const publishable=(issues:Issue[])=>!issues.some(i=>i.level==='error');
 
-// the editing model's first drafts (design 7 편집 LLM): for each card marked llm, the allowed fragments of its own sources
-// go in with the alias dictionary and the scene's asOf; a reply that fails checkEditorCard is dropped and the card
-// stays for the editor to write. A drafted card always carries a review warning: nothing it wrote is shown unreviewed.
+// the editing model's first drafts (design 7 편집 LLM): for each card marked llm, the allowed fragments of its own
+// sources go in with the alias dictionary and the scene's asOf; a reply that fails checkEditorCard is dropped and the
+// card stays for the editor to write. A drafted card always carries a review warning: nothing it wrote is shown
+// unreviewed.
 export async function draftCards(llm:LLMProvider,d:EditorDraft,observations:Observation[],principle:string):Promise<{draft:EditorDraft;issues:Issue[]}>{
   const issues:Issue[]=[],aliases=Object.fromEntries(d.instrument.realNames.map(n=>[n,d.instrument.alias]));
   const scenes=[];
@@ -200,7 +201,7 @@ export async function draftCards(llm:LLMProvider,d:EditorDraft,observations:Obse
   return {draft:{...d,scenes},issues};
 }
 
-// the editor screen's file (tools/content/build-pack.mjs writes it): the draft, the evidence bundle and what the sources
-// returned, so checks re-run in the browser with no key; and the revision count for the operations view
+// the editor screen's file (tools/content/build-pack.mjs writes it): the draft, the evidence bundle and what the
+// sources returned, so checks re-run in the browser with no key; and the revision count for the operations view
 export type EditBundle={draft:EditorDraft;observations:Observation[];gathered:Gathered};
 export const llmRevision=(d:EditorDraft)=>{const cs=d.scenes.flatMap(s=>s.cards).filter(c=>c.llmText!==undefined);return {drafted:cs.length,edited:cs.filter(c=>c.fact!==c.llmText).length}};

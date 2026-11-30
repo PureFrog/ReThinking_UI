@@ -1,4 +1,4 @@
-// 한 달 편지 (the monthly letter, ported from the 2D app's idea): when a new month opens, the analysts send a page on
+// 한 달 편지 (the monthly letter): when a new month opens, the analysts send a page on
 // the month before: how much I judged, how it came out, my best and my roughest call, what I got stamped for, and a
 // line from each of them. All about the judging, never returns; amounts never appear.
 import {CHOICE_LABEL,type Judgment,type Graded} from './judgment';
@@ -7,7 +7,7 @@ import type {Journal} from './jigi/journal';
 export type Call={name:string;choice:string;mark:number;after:number;points:number};
 export type Letter={month:string;judged:number;graded:number;hits:number;hitRate:number|null;calibration:number|null;best:Call|null;roughest:Call|null;
   cases:number;rewinds:number;stamps:string[];sure:number/* judgments at confidence 4–5 */;kept:number/* luon's counter met with "그래도 유지" */;changed:number/* reasons rewritten after luon */;expeditions:number;bestRun:number|null;
-  // 지기 (docs/jigi.md J3): my journals this month, the verdicts that came in, the reviews (demo and practice pages left out)
+  // 지기: my journals this month, the verdicts that came in, the reviews (demo and practice pages left out)
   jigi?:{journals:number;verdicts:number;hits:number;reviews:number}};
 export const monthOf=(day:string)=>day.slice(0,7);
 export function prevMonth(month:string){const [y,m]=month.split('-').map(Number);const d=new Date(Date.UTC(y,m-2,1));return d.toISOString().slice(0,7)}

@@ -1,9 +1,9 @@
-// The village's people walk round things (app/proto3d/places.ts npcStep, 피드백 2026-11-26 "NPC가 나무·바위 통과"):
-// a walk to a point behind a rock gets there without ever going into it, and lamps line the paths without blocking them.
+// The village's people walk round things: a walk to a point behind a rock gets there without ever going into it, and
+// lamps line the paths without blocking them.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';
-const P=await load('proto3d/places');
+const P=await load('garden/places');
 
 test('a walk past a rock goes round it and arrives', () => {
   const rock={x:0,z:0,r:1},p={x:-4,z:0.05};let inside=false;

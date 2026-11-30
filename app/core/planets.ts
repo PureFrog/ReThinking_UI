@@ -1,13 +1,14 @@
-// 다른 정원들 (docs/planets.md): each player's garden as a small planet in the sky. A planet carries only what its owner
-// lets out (share): never amounts, quantities, returns, judgment notes or captures. 'hide' (the default) shows tree
-// states, sectors and the judging numbers; 'open' adds the company names; 'off' keeps the planet out of the sky.
+// 다른 정원들: each player's garden as a small planet in the sky. A planet carries only what its owner lets out (share):
+// never amounts, quantities, returns, judgment notes or captures. 'hide' (the default) shows tree states, sectors and
+// the judging numbers; 'open' adds the company names; 'off' keeps the planet out of the sky.
 import {conditionOf,type Holding,type Rules,type Condition} from './model';
 export type Share='off'|'hide'|'open';
 export const SHARE_LABEL:Record<Share,string>={off:'비공개',hide:'이름 가림',open:'종목 공개'};
 // the tree on a planet: its look (condition), its sector, and its name only when the owner opened them
 export type PlanetTree={condition:Condition;sector:string;name?:string};
 export type Planet={id:string;name:string;rank:string;habit:string;color:string;hit:number|null;calibration:number|null;best:number|null;stamps:number;trees:PlanetTree[];share:Share;me?:boolean;sample?:boolean;
-  // real players (db/migrations/018_presence.sql): when their app last checked in; closed = a planet with no garden shown
+  // real players (db/migrations/018_presence.sql): when their app last checked in; closed = a planet with no garden
+  // shown
   seenAt?:string|null;closed?:boolean;
   // ?skydemo: example players drawn the way real ones are (status, closed planet, notes), always labelled 예시
   demo?:boolean};

@@ -1,4 +1,4 @@
-// 거장의 집 · 버핏의 서재 (설계도 buffett_house_ui.md, 2026-11-24): the 16 books on the shelf and each one's quiz.
+// 거장의 집 · 버핏의 서재: the 16 books on the shelf and each one's quiz.
 // 임시 원고: the team's book texts and quizzes have not come in yet, so these are short stand-ins written from ideas
 // Buffett is widely known for (not quotes). Swap a book in by its book_id and raise its revision; a quiz only opens
 // for the book whose id AND revision match (core/master-study.ts quizOf).
@@ -167,10 +167,9 @@ export function teamQuiz(q:TeamQuiz,bookId:string):BookQuiz{
     ?{kind:'mc',q:x.prompt,options:(x.options??[]).map(o=>o.text) as [string,string,string,string],answer:Math.max(0,(x.options??[]).findIndex(o=>o.id===x.correct_id)),why:x.explanation,sec:sec(x)}
     :{kind:'word',q:x.prompt,answer:x.answer??'',why:x.explanation,sec:sec(x)})}}
 
-// 피드백 2026-11-26 "책 내용 싹 다 손봐주고, interactive 한 교육": every book is now a short lesson (content/master/
-// lessons.json, played by proto3d/ui/Lesson.tsx) and its questions ask what Buffett would think in a situation. The
-// old stand-in texts above (RAW) and the team's first manuscript (book01, quiz01) stay for reference; revision 3 starts
-// every quiz afresh.
+// every book is now a short lesson (content/master/ lessons.json, played by garden/ui/Lesson.tsx) and its questions
+// ask what Buffett would think in a situation. The old stand-in texts above (RAW) and the team's first manuscript
+// (book01, quiz01) stay for reference; revision 3 starts every quiz afresh.
 export type LessonStep={say:string;w?:string;p?:Record<string,unknown>;t?:string;ok?:string};
 export type Lesson={no:number;title:string;icon:string;steps:LessonStep[];questions:BookQuestion[]};
 export const LESSONS:Lesson[]=lessons as Lesson[];

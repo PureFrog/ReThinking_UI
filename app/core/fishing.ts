@@ -1,7 +1,7 @@
 import {WON} from './won';
-// Fishing with 나루 at the pond (feedback 11-17, docs/mockups/otter-fishing.html). A cast waits a while, the float
-// dips, a tap inside the dip's window lands the fish; too early scares it off, too late it has gone. Three casts a day
-// (the master account: no limit). Coins are small and only for catching. All the numbers live here.
+// Fishing with 나루 at the pond. A cast waits a while, the float dips, a tap inside the dip's window lands the fish;
+// too early scares it off, too late it has gone. Three casts a day (the master account: no limit). Coins are small
+// and only for catching. All the numbers live here.
 import {FISH,fishById,type Fish,type Rarity} from '../content/fish';
 
 export const FISHING={perDay:3,biteMin:1500,biteMax:5200/* ms after the cast before the dip */,window:650/* ms the dip lasts */,

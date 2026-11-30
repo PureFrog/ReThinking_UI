@@ -1,6 +1,6 @@
-// What the MTS sheet says about one stock (멘토링 2026-11-22): the books and the price path side by side
-// (core/views.ts), one line on whether they agree, and what the models cannot see. Shown inside the MTS so the answer
-// comes in place, without going into the garden. It names what the models read; the judgment stays with the player.
+// What the MTS sheet says about one stock: the books and the price path side by side (core/views.ts), one line on
+// whether they agree, and what the models cannot see. Shown inside the MTS so the answer comes in place, without
+// going into the garden. It names what the models read; the judgment stays with the player.
 import {readBooks,readPath,together,disagree,type BookRead,type PathRead,type Together} from '../../core/views';
 import {bars,isReal} from '../../core/jigi/stocks';
 import {booksOf} from '../books';

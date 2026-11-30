@@ -1,5 +1,5 @@
-// 통신기 (2026-11-23, app/content/comm.ts · app/proto3d/ui/Comm.tsx): the practice-account MTS in the garden holds the
-// recorded stocks and the coin stocks in one balance; coins are the deposit, nothing reaches a real account.
+// 통신기: the practice-account MTS in the garden holds the recorded stocks and the coin stocks in one balance; coins are
+// the deposit, nothing reaches a real account.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';
@@ -12,7 +12,8 @@ test('one balance: recorded stocks at their return, coin stocks at today\'s pric
   const a=C.commAccount(D.DEMO_HOLDINGS,[lot],50000,DAY,id=>V.VIRTUAL_ID+id);
   assert.equal(a.lines.length,D.DEMO_HOLDINGS.length+1);
   const real=a.lines.filter(l=>l.kind==='real'),v=a.lines.find(l=>l.kind==='virtual');
-  // a recorded line is worth what the garden says it is worth (core/walk.ts worthOf), so the tree and the balance agree
+  // a recorded line is worth what the garden says it is worth (core/walk.ts worthOf), so the tree and the balance
+  // agree
   for(const l of real){const h=D.DEMO_HOLDINGS.find(x=>x.id===l.id);assert.ok(Math.abs(l.lastPrice*l.quantity-W.worthOf(h))<=l.quantity)}
   assert.equal(v.id,V.VIRTUAL_ID+1);assert.equal(v.lastPrice,q.price);assert.equal(v.avgPrice,40000);assert.equal(v.lotId,1);
   assert.equal(a.coins,50000);assert.equal(a.total,a.worth+50000);

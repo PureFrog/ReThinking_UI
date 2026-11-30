@@ -1,7 +1,7 @@
 import {WON} from '../core/won';
-// The 꽃집 (feedback B step 2 and 11-17 "상점/꽃집 없음", docs/mockups/garden-b/shop.png direction B): decor flowers
-// and trees bought with coins and planted anywhere on open grass. They are not holdings: no signals, no fruit-as-signal,
-// they only make the garden mine. Models: public/models/decor (tools/blender/kind_trees.py), swappable in models.ts.
+// The 꽃집: decor flowers and trees bought with coins and planted anywhere on open grass. They are not holdings: no
+// signals, no fruit-as-signal, they only make the garden mine. Models: public/models/decor
+// (tools/blender/kind_trees.py), swappable in models.ts.
 export type FlowerKind='tree'|'flower';
 export type ShopPlant={id:string;name:string;kind:FlowerKind;price:number;desc:string;scale:number};
 export const FLOWER_SHOP:ShopPlant[]=[

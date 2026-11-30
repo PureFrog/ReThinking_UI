@@ -1,6 +1,6 @@
-// 오늘의 관측소 (app/core/game/daily, daily_quest_design v1 + feedback F1·F2): the course (server only) and one request a
-// day, the structured hypothesis and its tiers, a run through three scenes with a new journal each, exact partial sales,
-// the two scores, XP policy v1, titles, investor_progress, and the sample packs' numbers.
+// 오늘의 관측소: the course (server only) and one request a day, the structured hypothesis and its tiers, a run through
+// three scenes with a new journal each, exact partial sales, the two scores, XP policy v1, titles, investor_progress,
+// and the sample packs' numbers.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';
@@ -26,7 +26,8 @@ test('the course (server only): tiers, one new practice a day; today\'s request 
   const basic=Q.COURSE.filter(q=>q.tier==='기초');
   assert.deepEqual(basic.map(q=>[q.fields.join('+'),q.evFrom??'',q.aid.target,q.aid.period]),
     [['hypo+reason','','given','given'],['hypo+reason','focus','given','given'],['hypo','','given','choose'],['hypo+shift','','given','given']]);
-  // 입문 gives target and period; 중급 picks the target, and its first counterexample day gives both again; 상급 writes freely
+  // 입문 gives target and period; 중급 picks the target, and its first counterexample day gives both again; 상급 writes
+  // freely
   assert.deepEqual(Q.COURSE[0].aid,{target:'given',period:'given'});
   assert.equal(Q.questById('q6').aid.target,'choose');
   const firstCounter=Q.COURSE.find(q=>q.fields.includes('counter'));assert.equal(firstCounter.tier,'중급');assert.deepEqual(firstCounter.aid,{target:'given',period:'given'});
@@ -42,7 +43,7 @@ test('the course (server only): tiers, one new practice a day; today\'s request 
   assert.equal(M.COURSE,undefined);assert.equal(M.questById,undefined);
 });
 
-test('the app never imports the course or the server-only packs (feedback: 미래 과제는 백엔드에만)', async () => {
+test('the app never imports the course or the server-only packs', async () => {
   const fs=await import('node:fs'),path=await import('node:path');
   const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
   const app=(await import('node:url')).fileURLToPath(new URL('../app/',import.meta.url));
@@ -64,7 +65,7 @@ test('a decision needs its fields and a choice together, and scenes go in order'
   assert.equal(M.decide(P,r,'s1',NOW).error,'choice');
   r=M.setPick(r,'s1','1/4');
   const o=M.decide(P,r,'s1',NOW);assert.equal(o.run.scene,1);assert.equal(o.run.stage,'scene');
-  // every scene is a new journal (feedback F2): the next one opens blank; the confirmed one stays in decisions
+  // every scene is a new journal: the next one opens blank; the confirmed one stays in decisions
   assert.deepEqual(o.run.drafts.s2,M.blankFields());assert.equal(o.run.decisions[0].fields.hypo,'가설');
   // a structured day: the reason alone is not a hypothesis — the direction is picked too
   const q1=M.setStage(M.startRun(P,Q.questById('q1'),DAY,NOW,[],'b'),'scene');
@@ -229,8 +230,8 @@ test('예측력: only a price, a direction and a deadline make a prediction; che
   assert.equal(F.forecastOf('주가가 오를 것 같다',60),null);// no deadline
   assert.equal(F.forecastOf('주가가 3주 안에 오르거나 내릴 것',60),null);// both ways
   assert.equal(F.horizonOf('2주',60),10);assert.equal(F.horizonOf('7일',60),5);
-  // the sample: scene 1 close 48,400 → scene 1 + 15 = 47,100 (down); scene 3 49,000 → evaluation 48,300 (down)
-  // (a hypothesis written freely: 상급, no aid)
+  // the sample: scene 1 close 48,400 → scene 1 + 15 = 47,100 (down); scene 3 49,000 → evaluation 48,300 (down) (a
+  // hypothesis written freely: 상급, no aid)
   const mk=(h1,h3)=>({...M.startRun(P,Q.questById('q9'),DAY,NOW,[],'f'),decisions:[{scene:'s1',fields:{...M.blankFields(),hypo:h1},fraction:'0',at:0},{scene:'s2',fields:{...M.blankFields(),hypo:'신뢰를 유지한다'},fraction:'0',at:0},{scene:'s3',fields:{...M.blankFields(),hypo:h3},fraction:'0',at:0}]});
   const j=F.judgeForecasts(P,mk('주가가 15거래일 안에 오를 것','평가일까지 주가가 하락할 것'));
   assert.deepEqual(j.items.map(i=>i.status),['miss','void','hit']);assert.deepEqual([j.n,j.k,j.void],[2,1,1]);
@@ -254,7 +255,8 @@ test('the one-sentence summary states only the settled facts (call C may only re
   assert.equal(LT.checkExplain({text:'보유했을 때보다 0.44%p 앞섰고 다음엔 3% 더 벌 거예요.'},s).ok,false);
 });
 
-// ── feedback F2 ──────────────────────────────────────────────────────────────────────────────────────────────────────
+// ── hypothesis checks
+// ──────────────────────────────────────────────────────────────────────────────────────────────────────
 const intro=Q.questById('q1');
 function playD(q,parts,picks=['0','0','0']){let r=M.setStage(M.startRun(DP,q,DAY,NOW,[],'d'+q.id),'scene');
   DP.scenes.forEach((s,i)=>{r=M.setPick(M.setDraft(r,s.id,parts(i,s)),s.id,picks[i]);const o=M.decide(DP,r,s.id,NOW+i);assert.ok('run' in o,JSON.stringify(o));r=o.run});return r}
@@ -326,13 +328,14 @@ test('단풍식품: cards agree with the prices and with each other; the announc
   assert.ok(O.sceneDto(DP,3).scenes[0].observe.actual);
 });
 
-// ── feedback F4 ──────────────────────────────────────────────────────────────────────────────────────────────────────
+// ── flow headlines
+// ──────────────────────────────────────────────────────────────────────────────────────────────────────
 test('the choices are 보유 · 1/8 · 1/4 · 1/2; 3/4 is only read back from old runs; the server takes the offered ones only', async () => {
   assert.deepEqual(M.FRACTIONS.map(f=>f.id),['0','1/8','1/4','1/2']);
   assert.equal(M.fractionLabel('3/4'),'3/4 매도');assert.equal(M.fractionLabel('1/8'),'1/8 매도');
   assert.equal(M.fval(M.leftAfter(DP,[],'1/8')),87.5);// 100 → 87.5, kept exact
   const q=M.fillsOf(DP,[{scene:'p1',fraction:'1/8'},{scene:'p2',fraction:'1/8'},{scene:'p3',fraction:'1/8'}]).qty;
-  assert.deepEqual(q,{n:8575,d:128});// (7/8)³ of 100 = 34300/512
+  assert.deepEqual(q,{n:8575,d:128});  // ³ of 100 = 34300/512
   const V=await load('core/game/daily/server');
   const sub={run:'r',quest:'q1',pack:DP.id,version:1,day:DAY,decisions:DP.scenes.map(s=>({scene:s.id,fraction:'3/4',fields:{dir:'비슷',hypo:'이유'}}))};
   assert.equal(V.verifySubmission(DP,sub,{finishedQuests:[],awards:[]},DAY,NOW).error,'fraction:p1');

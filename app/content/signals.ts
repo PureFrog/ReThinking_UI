@@ -1,9 +1,9 @@
-// What the models flagged today, as research notes (redesign 4-1 briefing). Only this file knows where signals come
+// What the models flagged today, as research notes. Only this file knows where signals come
 // from: today a mock. The demo companies (app/content/demo-garden.ts) have hand-written notes; any other company the
-// player planted gets one made from its loss and a hash of its name (made-up numbers). The server (R5) replaces
+// player planted gets one made from its loss and a hash of its name (made-up numbers). The server replaces
 // signalProvider with the team's model output without touching the scene or the UI.
 // say: the analyst's own words on the note (tori: the books, plainly; moa: the chart, quick to react).
-// counter: luon's argument against each choice the player might make, asked as a question (redesign 3장 반박).
+// counter: luon's argument against each choice the player might make, asked as a question.
 import type {AnalystId,ModelId} from './analysts';
 import type {Choice} from '../core/judgment';
 import type {Holding} from '../core/model';
@@ -63,8 +63,8 @@ export function madeSignal(h:Holding):Omit<Signal,'id'>|null{
     counter:{hold:'빚으로 올린 ROE는 금리에 약해. 그것도 봤어?',review:'설비 투자 빚이면 내년 매출로 돌아올 수도 있잖아.',watch:'좋아. 다음 분기 순이익률, 그게 진짜 답이야.'}};
   return null;
 }
-// a tree on real prices (core/real.ts): only moa, only what the real bars show (as of the latest close)
-// (a code whose real bars are not loaded gets nothing: the mock walk is never read as a real holding's chart)
+// a tree on real prices (core/real.ts): only moa, only what the real bars show (as of the latest close) (a code whose
+// real bars are not loaded gets nothing: the mock walk is never read as a real holding's chart)
 export function realSignal(h:Holding):Omit<Signal,'id'>|null{return h.code&&isReal(h.code)?priceSignal(h,bars(h.code)):null}
 // moa's note from the bars alone (real ones, or the mock ones cut at today for a stock with books)
 function priceSignal(h:Holding,bs:Bar[]):Omit<Signal,'id'>|null{
@@ -103,8 +103,8 @@ export function mockSignals(holdings:Holding[],day:string):Signal[]{
     return s?[{...s,id:`${s.model}:${h.id}:${day}`}]:[]});
 }
 // a real holding the team's models cover (core/model-signals.ts, loaded from holding_signals): the three friends'
-// notes from the 서서히 verdict, plus moa's price note when the chart flags something too. Anything else: as before.
-// A finished 반박 analysis on the holding's company adds luon's note (참고, not a loss signal).
+// notes from the 서서히 verdict, plus moa's price note when the chart flags something too. Anything else: as before. A
+// finished 반박 analysis on the holding's company adds luon's note (참고, not a loss signal).
 export function modelSignals(holdings:Holding[],day:string):Signal[]{
   const rows=verdicts();
   return holdings.flatMap(h=>{
@@ -124,10 +124,10 @@ function rebuttal(h:Holding):Signal[]{
 export type SignalProvider={today(holdings:Holding[],day:string):Signal[]};
 export const signalProvider:SignalProvider={today:modelSignals};
 
-// 되돌아보기 needs a note even when nothing in the garden is flagged (stocks typed in that are up, or barely down):
-// moa's plain chart note on the tree that moved most, not a loss signal. Only the first visit uses it.
-// A tree on real prices gets only what its real bars show (core/real.ts readBars), or no note when they are not loaded;
-// a made-up tree keeps the name-hash numbers.
+// 되돌아보기 needs a note even when nothing in the garden is flagged (stocks typed in that are up, or barely down): moa's
+// plain chart note on the tree that moved most, not a loss signal. Only the first visit uses it. A tree on real
+// prices gets only what its real bars show (core/real.ts readBars), or no note when they are not loaded; a made-up
+// tree keeps the name-hash numbers.
 const LOOK_SAY={up:'차트는 조용히 위쪽이야. 이럴 때 뭘 근거로 들고 있었는지 적어 두면 좋아.',side:'방향이 아직 안 정해졌어. 그때 너라면 어느 쪽으로 봤을까?'};
 const LOOK_COUNTER={hold:'계속 들고 있을 이유, 한 줄로 말할 수 있어?',review:'흔들리는 구간에서 정리하면 나중에 아쉽지 않을까?',watch:'언제까지 볼지 날짜는 정했어?'};
 function realLook(h:Holding):Signal|null{

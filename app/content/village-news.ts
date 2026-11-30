@@ -1,9 +1,8 @@
-// 유저 워크플로우 6장 (뉴스 표지판) and 4장 (상인의 전날 뉴스): example articles until the news feed is connected (every
-// one is marked 예시 기사 on screen). Deterministic by stock and day, so the same day shows the same board. No advice and no
-// price calls in the titles (CLAUDE.md 대사 규칙): what happened, not what to do.
-// The company overviews are short plain facts for the 종목 상태 창 (3장).
-// summary: the feed's excerpt under the headline (사용자 2026-11-22: RSS has no body but has a short excerpt; the live
-// feed's comes from core/content/live/rss.ts). The examples carry one in the same plain voice.
+// example articles until the news feed is connected (every one is marked 예시 기사 on screen). Deterministic by stock and
+// day, so the same day shows the same board. No advice and no price calls in the titles: what happened, not what to
+// do.
+// The company overviews are short plain facts for the 종목 상태 창.
+// summary: the feed's excerpt under the headline. The examples carry one in the same plain voice.
 import {kstWhen,type LiveNews} from '../core/content/live/naver';
 export type Article={id:string;theme:Theme;title:string;summary:string|null;code:string;name:string;day:string};
 export const THEMES=['실적','업황','정책','공시'] as const;
@@ -23,8 +22,8 @@ const TITLES:Record<Theme,Ex[]>={
     n=>[`${n} 대표이사 변경 공시`,`이사회가 새 대표이사를 선임했다고 공시했다. 취임일은 공시에 적힌 날짜부터다.`],
     n=>[`${n}, 신규 시설 투자 공시`,`회사가 새 생산 시설에 투자한다고 공시했다. 투자 금액과 완공 예정 시기가 함께 나왔다.`]],
 };
-// The example articles never name the real company (2026-11-24): a made-up "NAVER 대표이사 변경 공시" dated today reads
-// as a claim about a listed company even under 예시 기사. The board still files each under the stock it was drawn for.
+// The example articles never name the real company: a made-up "NAVER 대표이사 변경 공시" dated today reads as a claim about a
+// listed company even under 예시 기사. The board still files each under the stock it was drawn for.
 const EXAMPLE_CO='예시 회사';
 const hash=(s:string)=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 // today's articles on these stocks: zero to two each, each with a theme
@@ -58,10 +57,11 @@ export const OVERVIEW:Record<string,string>={
 };
 export const overviewOf=(code:string|undefined,name:string)=>code&&OVERVIEW[code]?OVERVIEW[code]:`${name}의 기업 개요는 아직 준비 중이에요.`;
 
-// 통신기 뉴스 탭 (피드백 2026-11-26 "통신기가 주된 교육 컨텐츠, 기사도 기능도 설명도 현실과 비슷하게"): the app's news list
-// reads like a broker app's — a publisher, a time, the headline, a body, the related stock — and every article carries
-// "이 기사에서 볼 것", what a careful reader checks. The live feed (core/content/live/rss.ts) has a headline, a link and an
-// excerpt; until it is connected these are 모의 기사 (fictional publishers, no figures, no calls) and say so on screen.
+// 통신기 뉴스 탭: the app's news list
+// reads like a broker app's — a publisher, a time, the headline, a body, the related stock — and every article
+// carries "이 기사에서 볼 것", what a careful reader checks. The live feed (core/content/live/rss.ts) has a headline, a link
+// and an excerpt; until it is connected these are 모의 기사 (fictional publishers, no figures, no calls) and say so on
+// screen.
 export type NewsCard=Article&{press:string;time:string;body:string[];look:string;live:boolean;url?:string};
 const PRESS=['마을경제','정원일보','리씽크뉴스','나루통신','광장비즈'];
 const MORE:Record<Theme,string[]>={
@@ -87,9 +87,9 @@ export function newsCards(stocks:{code:string;name:string}[],day:string):NewsCar
 }
 
 // 실제 기사 (db/functions/news-feed, NAVER API HUB): a stock with real articles shows those, newest first; a stock the
-// feed could not reach (signed out, no invite, no key, nothing found) keeps its 모의 기사, so the list is never empty
-// and every card still says which it is. The real card's body is the publisher's own short description, and "원문 보기"
-// opens the article; no body is kept (core/content/live/naver.ts).
+// feed could not reach (signed out, no invite, no key, nothing found) keeps its 모의 기사, so the list is never empty and
+// every card still says which it is. The real card's body is the publisher's own short description, and "원문 보기" opens
+// the article; no body is kept (core/content/live/naver.ts).
 export function liveCard(n:LiveNews,name:string,today:string):NewsCard{
   const {day,time}=kstWhen(n.publishedAt,today);
   return {id:n.id,theme:n.theme,title:n.title,summary:n.summary,code:n.code,name,day,press:n.press,time,

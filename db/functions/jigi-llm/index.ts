@@ -1,9 +1,9 @@
-// Supabase edge function (Deno): the 지기 LLM calls (app/core/jigi/llm.ts) — mode "extract" (A 가설 구조화),
-// "assist" (B 작성 도움), "explain" (C 분석 설명). The player's own sign-in names them; each player gets
-// LLM_LIMIT.perDay calls a day (llm_take in db/migrations/003_jigi.sql). Whatever comes back is checked by the app's
-// own rules before it is returned; if it fails, the reply is {fallback:true} and the app keeps its rule-based text.
-// Build one pasteable file: node tools/build-functions.mjs jigi-llm  →  db/functions/jigi-llm/bundle.js
-// Secrets (Supabase → Edge Functions → Secrets): OPENAI_API_KEY, optional OPENAI_MODEL. Never in the repo.
+// Supabase edge function (Deno): the 지기 LLM calls (app/core/jigi/llm.ts) — mode "extract" (A 가설 구조화), "assist" (B 작성
+// 도움), "explain" (C 분석 설명). The player's own sign-in names them; each player gets LLM_LIMIT.perDay calls a day
+// (llm_take in db/migrations/003_jigi.sql). Whatever comes back is checked by the app's own rules before it is
+// returned; if it fails, the reply is {fallback:true} and the app keeps its rule-based text.
+// Build one pasteable file: node tools/build-functions.mjs jigi-llm → db/functions/jigi-llm/bundle.js Secrets
+// (Supabase → Edge Functions → Secrets): OPENAI_API_KEY, optional OPENAI_MODEL. Never in the repo.
 // deno-lint-ignore-file no-explicit-any
 import {chatBody,LLM_DEFAULT} from '../../../app/core/llmModel';
 import {extractPrompt,parseExtract,assistPrompt,parseAssist,explainPrompt,checkExplain,LLM_LIMIT} from '../../../app/core/jigi/llm';

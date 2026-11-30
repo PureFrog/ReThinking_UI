@@ -1,7 +1,7 @@
 // LLMProvider, live (design 7: LLM_BASE_URL, LLM_API_KEY, MODEL_*). Any OpenAI-compatible chat.completions endpoint,
-// strict JSON schema per task, one model per task so each can be swapped alone:
-//   MODEL_EDITOR (editor-cards) · MODEL_EXTRACT (extract, call A) · MODEL_HINT (hint, call B) · MODEL_JUDGE (toulmin)
-//   · MODEL_EXPLAIN (explain, call C); unset → LLM_DEFAULT (core/llmModel.ts). A timeout or a malformed reply is retried
+// strict JSON schema per task, one model per task so each can be swapped alone
+// MODEL_EDITOR (editor-cards) · MODEL_EXTRACT (extract, call A) · MODEL_HINT (hint, call B) · MODEL_JUDGE (toulmin) ·
+// MODEL_EXPLAIN (explain, call C); unset → LLM_DEFAULT (core/llmModel.ts). A timeout or a malformed reply is retried
 // a limited number of times by http.ts; the caller then queues or falls back (llm-tasks.ts). Usage is returned so the
 // operations screen can show cost, latency and failure rate per model.
 import {ProviderError,type Ctx,type LLMProvider,type LlmTask} from '../ports';

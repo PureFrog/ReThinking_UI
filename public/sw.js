@@ -1,11 +1,10 @@
-// rethinking! 앱 서비스 워커 (PWA, 2026-11-26). Registered only in a production build (app/pwa.tsx).
-// What it does, and nothing more:
-//   - the page itself (a navigation): network first, so a new deploy shows at once; offline, the last copy of "/"
-//   - /_next/static/ (file names carry a content hash): cache first, a changed file has a new name
-//   - this site's other files (/assets/, /models/, /brand/, /game/, /arcade/: 3D models, art, sounds): the cached
-//     copy at once, refreshed in the background, so the next visit has any change
-//   - everything else, and every other site (Supabase, OpenAI, our server functions): straight to the network,
-//     never cached, so sign-in, saves and live data are always fresh
+// rethinking! 앱 서비스 워커. Registered only in a production build (app/pwa.tsx). What it does, and nothing more
+// the page itself (a navigation): network first, so a new deploy shows at once; offline, the last copy of "/" -
+// /_next/static/ (file names carry a content hash): cache first, a changed file has a new name - this site's other
+// files (/assets/, /models/, /brand/, /game/, /arcade/: 3D models, art, sounds): the cached copy at once, refreshed
+// in the background, so the next visit has any change
+// everything else, and every other site (Supabase, OpenAI, our server functions): straight to the network, never
+// cached, so sign-in, saves and live data are always fresh
 const CACHE = 'rethinking-v1';
 const SHELL = ['/', '/manifest.webmanifest', '/brand/icon-192.png', '/brand/icon-512.png'];
 const HASHED = /^\/_next\/static\//;

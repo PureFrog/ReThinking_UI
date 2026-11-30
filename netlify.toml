@@ -1,4 +1,4 @@
-# Netlify: the site only (decided 2026-11-16, docs/deploy.md). Supabase keeps sign-in, the DB, Realtime and the AI
+# Netlify: the site only. Supabase keeps sign-in, the DB, Realtime and the AI
 # functions; a real-time game server will live elsewhere. The build is vinext's static export (STATIC_EXPORT=1 turns
 # on output:'export' in next.config.ts); the old Cloudflare worker build (`pnpm build` without it) stays as it was.
 [build]

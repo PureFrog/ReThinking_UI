@@ -1,7 +1,7 @@
-// where a journal's time capsule stands, and its stars (ui/JigiFun.tsx shows them; 피드백 C)
-//   sealed till its hypotheses' end date (D-n), arrived (a verdict is in and not yet looked back on), opened (looked
-//   back on), or just a record (nothing to grade). Stars: the share of graded hypotheses that came true (all 3, half or
-//   more 2, any 1, none 0). The verdicts are core/jigi/hypothesis.ts verdict: nothing new is graded here.
+// where a journal's time capsule stands, and its stars
+// sealed till its hypotheses' end date (D-n), arrived (a verdict is in and not yet looked back on), opened (looked
+// back on), or just a record (nothing to grade). Stars: the share of graded hypotheses that came true (all 3, half or
+// more 2, any 1, none 0). The verdicts are core/jigi/hypothesis.ts verdict: nothing new is graded here.
 import {verdict} from './hypothesis';
 import type {Journal} from './journal';
 const DAY=864e5;

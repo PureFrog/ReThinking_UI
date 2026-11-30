@@ -1,5 +1,5 @@
 # A side-by-side picture of the generated trees, to check shapes without opening the app.
-#   blender -b --factory-startup --python tools/blender/preview_trees.py -- public/models/trees out.png
+# blender -b --factory-startup --python tools/blender/preview_trees.py -- public/models/trees out.png
 import bpy, math, os, sys
 
 args = sys.argv[sys.argv.index('--') + 1:]

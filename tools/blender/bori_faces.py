@@ -1,8 +1,8 @@
 # 보리's seven faces (tools/blender/analysts.py bori_faces), one picture each, for checking them side by side and for
-# the talk box (docs/mockups/bori-faces.html).
-#   blender -b --factory-startup --python tools/blender/bori_faces.py -- <folder with bori.glb> <output folder>
-# The same rule as the scene (app/proto3d/Analyst3D.tsx): only the emotion's x_<emotion>_ pieces show, and an emotion
-# with its own eyes hides the round ones.
+# the talk box.
+# blender -b --factory-startup --python tools/blender/bori_faces.py -- <folder with bori.glb> <output folder> The same
+# rule as the scene (app/proto3d/Analyst3D.tsx): only the emotion's x_<emotion>_ pieces show, and an emotion with its
+# own eyes hides the round ones.
 import bpy, os, sys
 from mathutils import Vector
 

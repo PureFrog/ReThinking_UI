@@ -1,13 +1,13 @@
 import {WON,won} from './won';
-// What the player's observer can wear (models from tools/blender/explorer.py, drawn by app/proto3d/Explorer3D.tsx).
+// What the player's observer can wear (models from tools/blender/explorer.py, drawn by app/garden/Explorer3D.tsx).
 // Four places to dress: coat, hat, bag, held tool, plus a colour set. A few things are there from the start; the rest
-// come from playing: a new title (core/rank.ts), a stamp (core/stamps.ts), an analyst's trust, or the cart's currency.
-// Nothing here is about returns. A look that names something not unlocked falls back to what is.
+// come from playing: a new title (core/rank.ts), a stamp (core/stamps.ts), an analyst's trust, or the cart's
+// currency. Nothing here is about returns. A look that names something not unlocked falls back to what is.
 import type {StampId} from './stamps';
 export type Slot='coat'|'hat'|'bag'|'tool';
 export type Who='tori'|'moa'|'luon';
 export type Unlock={kind:'start'}|{kind:'rank';index:number}|{kind:'stamp';id:StampId}|{kind:'trust';who:Who;stage:number}|{kind:'buy';price:number};
-// icon: the tile's picture; kit: drawn from plain shapes in code (app/proto3d/WearKit.tsx), not a Blender model;
+// icon: the tile's picture; kit: drawn from plain shapes in code (app/garden/WearKit.tsx), not a Blender model
 // tint: a coat's own colour (the sleeves follow it) instead of the colour set's
 export type Wear={id:string;slot:Slot;name:string;unlock:Unlock;icon?:string;kit?:true;tint?:string};
 export const SLOTS:{id:Slot;label:string}[]=[{id:'coat',label:'겉옷'},{id:'hat',label:'모자'},{id:'bag',label:'가방'},{id:'tool',label:'손'}];
@@ -27,7 +27,7 @@ export const WEAR:Wear[]=[
   {id:'tool_notebook',slot:'tool',name:'관찰 노트',unlock:{kind:'stamp',id:'ten-judgments'},icon:'📓'},
   {id:'tool_staff',slot:'tool',name:'측량 막대',unlock:{kind:'trust',who:'luon',stage:2},icon:'📏'},
   {id:'tool_trowel',slot:'tool',name:'꽃삽',unlock:{kind:'stamp',id:'roots'},icon:'🌱'},
-  // 피드백 2026-11-26 "옷·모자·가방 더 많이": made in code (WearKit.tsx); most can be bought at the 옷 가게 prices
+  // made in code (WearKit.tsx); most can be bought at the 옷 가게 prices
   {id:'coat_hoodie',slot:'coat',name:'오렌지 후드티',unlock:{kind:'buy',price:WON*20},icon:'🧡',kit:true,tint:'#e8875a'},
   {id:'coat_denim',slot:'coat',name:'데님 재킷',unlock:{kind:'buy',price:WON*30},icon:'👖',kit:true,tint:'#5b7fa8'},
   {id:'coat_trench',slot:'coat',name:'트렌치코트',unlock:{kind:'buy',price:WON*45},icon:'🧥',kit:true,tint:'#c8a26a'},

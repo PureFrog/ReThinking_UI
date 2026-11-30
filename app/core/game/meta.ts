@@ -1,14 +1,14 @@
-// 관측소 원정 around the run (docs/game.md 5): which way each analyst's note leaned (kept only for the after-count, never
-// shown as advice in the moment), the trust tally, the scene in my own garden that looks like a decision, the sample
-// ranking until the server lands, and the headlines that came after a decision (그때 몰랐던 것).
+// 관측소 원정 around the run: which way each analyst's note leaned (kept only for the after-count, never shown as advice
+// in the moment), the trust tally, the scene in my own garden that looks like a decision, the sample ranking until
+// the server lands, and the headlines that came after a decision (그때 몰랐던 것).
 import {fscoreOn,type GamePack,type NewsItem,type GameEvent} from './pack';
 import type {Decision,Graded,Result} from './grade';
 export type Who='tori'|'moa'|'luon';
 export type Lean='cut'|'keep'|null;
 const way=(c:Decision['choice']):Exclude<Lean,null>=>c==='지킴'?'keep':'cut';
 
-// moa: the crash evidence by count; tori: the F-score direction; luon argues the other side of moa, or, with nothing to
-// argue, points at the market (a market-wide fall leans to keeping)
+// moa: the crash evidence by count; tori: the F-score direction; luon argues the other side of moa, or, with nothing
+// to argue, points at the market (a market-wide fall leans to keeping)
 export function leansOf(pack:GamePack,d:Decision):Record<Who,Lean>{
   const day=pack.days[d.tick];
   const e=pack.events.find(x=>x.d===day&&x.code===d.code&&x.kind===d.kind);
@@ -42,7 +42,7 @@ export function similarOf(pack:GamePack,decisions:Decision[],garden:GardenSignal
   return null;
 }
 
-// the ranking until the server (docs/game.md 5-5): steady example rows for the week's 판, always labelled as examples
+// the ranking until the server: steady example rows for the week's 판, always labelled as examples
 const NAMES=['솔잎','이끼','자갈','개울','들꽃','부엉','도토리','물푸레','억새','반딧불','너구리','갈대','청솔','모래','안개','바위','오리','버들','노을','여울'];
 export type RankRow={name:string;score:number;ret:number;me?:boolean};
 export function sampleRanking(packId:string,week:string,me:{score:number;ret:number}){

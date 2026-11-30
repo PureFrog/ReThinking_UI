@@ -1,6 +1,6 @@
 // Today's case (app/core/cases.ts): real past cases, company name hidden until answered. Facts are kept qualitative
-// and limited to what was widely reported at the time; check each against its source before a public demo, and
-// swap in the team's verified case data (R5 server) when it is ready.
+// and limited to what was widely reported at the time; check each against its source before a public demo, and swap
+// in the team's verified case data when it is ready.
 import type {PastCase} from '../core/cases';
 const C3=(collapse:string,flat:string,recover:string)=>[{id:'collapse',label:collapse},{id:'flat',label:flat},{id:'recover',label:recover}];
 export const CASES:PastCase[]=[

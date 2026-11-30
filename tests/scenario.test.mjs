@@ -1,5 +1,5 @@
-// 시나리오 퀘스트 (core/scenario.ts, content/scenario-practice.ts; PM 설계 2026-11-22): the practice file is in time order,
-// orders fill at the next day's open with the fee, the scores follow 12장, the notebook stand-in grader and a bookmark.
+// 시나리오 퀘스트: the practice file is in time order, orders fill at the next day's open with the fee, the scores follow,
+// the notebook stand-in grader and a bookmark.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';
@@ -26,7 +26,7 @@ test('12장: holding on everywhere scores R 50; J is the scenes\' mean; total 0.
   assert.ok(Math.abs(r.me-r.hold)<1e-9);assert.equal(r.R,50);
   const g=notes.map((n,i)=>S.gradeNote(P,i,n).score);assert.equal(r.J,Math.round((g[0]+g[1]+g[2])/3));
   assert.equal(r.total,Math.round((0.7*(g[0]+g[1]+g[2])/3+0.3*50)*10)/10);
-  // the worked example of 12장: J 84, me −2%, hold −6% → R 70, total 79.8
+  // the worked example of: J 84, me −2%, hold −6% → R 70, total 79.8
   assert.equal(Math.round((0.7*84+0.3*Math.max(0,Math.min(100,50+5*4)))*10)/10,79.8);
 });
 test('the stand-in grader: a fact and a reason score full, a bare word little, a turned-around sentence is flagged', () => {

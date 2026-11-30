@@ -1,5 +1,5 @@
-// /signal 종목명 and 루온's stock pick (2026-11-24; app/core/llm1/signal.ts, engine.ts signalStock): a stock name typed or
-// picked resolves to the garden's own code, then the talk turns to detection mode on that stock.
+// signal 종목명 and 루온's stock pick: a stock name typed or picked resolves to the garden's own code, then the talk turns
+// to detection mode on that stock.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

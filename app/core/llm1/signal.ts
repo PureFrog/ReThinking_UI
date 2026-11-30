@@ -1,11 +1,11 @@
-// /signal 종목명 (정균 원본 chat.py의 명령, 2026-11-24): 평상시 대화를 그 종목의 탐지 모드로 바꾼다. 루온에게 종목을 고를 때도
+// signal 종목명: 평상시 대화를 그 종목의 탐지 모드로 바꾼다. 루온에게 종목을 고를 때도
 // 같은 길로 간다. 이름 → 종목 코드는 먼저 플레이어의 정원 종목(앱이 매 호출에 보내는 holdings)에서, 없으면 상장 목록
 // (core/jigi/stocks.ts: 대형주 + 코스닥120)에서 찾는다. 상장 목록에만 있으면 "정원에 없는 종목"이다(탐지는 보유 종목만).
 export type SignalHolding={company_id:string;name:string|null};
 export type Listed={code:string;name:string};
 export type Resolved={status:'held';company_id:string;name:string}|{status:'not-held';company_id:string;name:string}|{status:'unknown';query:string};
 
-// "/signal 삼성전자", "/signal 005930", "/SIGNAL  에코프로 " → the name; anything else → null
+// "/signal 삼성전자", "/signal 005930", "/SIGNAL 에코프로 " → the name; anything else → null
 export function parseSignal(text:string):string|null{
   const m=/^\s*\/signal(?:\s+([\s\S]*))?$/i.exec(text);if(!m)return null;
   return (m[1]??'').trim();

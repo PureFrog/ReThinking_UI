@@ -1,6 +1,6 @@
-// redesign 4-2 the cooldown (borrowed from Forest): pressing "팔고 싶어" does not record anything yet. A seed goes into a
-// pot beside the tree; come back after COOLDOWN.hours and decide, and the pot flowers. Deciding early is allowed (it is
-// the player's call), but the pot stays bare and the impulse-control stat counts it as not waited.
+// pressing "팔고 싶어" does not record anything yet. A seed goes into a pot beside the tree; come back after
+// COOLDOWN.hours and decide, and the pot flowers. Deciding early is allowed (it is the player's call), but the pot
+// stays bare and the impulse-control stat counts it as not waited.
 export const COOLDOWN={hours:24};
 export type Cooldown={id:string;holdingId:number;started:number;done?:{at:number;waited:boolean}};
 export const readyAt=(c:Cooldown)=>c.started+COOLDOWN.hours*3600000;

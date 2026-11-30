@@ -1,5 +1,5 @@
-// Grading on real closes (app/content/outcomes.ts, 2026-11-23): a judgment on a stock with real prices is graded on its
-// real closes once the mark day's close is in; until then the grade is not due. Mock stocks keep the mock outcome.
+// Grading on real closes: a judgment on a stock with real prices is graded on its real closes once the mark day's
+// close is in; until then the grade is not due. Mock stocks keep the mock outcome.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';
@@ -7,19 +7,19 @@ const O=await load('content/outcomes');
 const J=await load('core/judgment');
 const K=await load('core/jigi/stocks');
 
-// weekday bars from 2026-09-01 with the given closes
+// weekday bars from with the given closes
 function series(closes){const out=[];let t=Date.parse('2026-09-01T00:00:00Z');
   for(const c of closes){while([0,6].includes(new Date(t).getUTCDay()))t+=864e5;out.push({d:new Date(t).toISOString().slice(0,10),o:c,h:c,l:c,c});t+=864e5}
   return out}
 
 test('the move is from the close on or before the judgment day to the close on or before the mark day', () => {
-  const bs=series(Array.from({length:40},(_,i)=>10000+i*100));      // 2026-09-01 .. 2026-10-26
-  // 2026-09-05 is a Saturday: base = Friday 09-04 (10300); +30 days = 10-05 (Monday, 10000+24*100=12400)
+  const bs=series(Array.from({length:40},(_,i)=>10000+i*100));
+  // base = Friday 09-04 (10300); +30 days = (Monday, 10000+24*100=12400)
   assert.equal(O.realAfter(bs,'2026-09-05',30),Math.round((12400/10300-1)*1000)/10);
 });
 
 test('no grade until a close on or after the mark day is in', () => {
-  const bs=series(Array.from({length:20},()=>10000));               // ends 2026-09-28
+  const bs=series(Array.from({length:20},()=>10000));  // ends
   assert.equal(O.realAfter(bs,'2026-09-01',30),null);
   assert.equal(O.realAfter([],'2026-09-01',30),null);
 });

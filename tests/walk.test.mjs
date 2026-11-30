@@ -1,4 +1,4 @@
-// 유저 워크플로우 (PM 2026-11-21): the first walk's order, the merchant's hours and candidates, the farmer's cart, tree size
+// the first walk's order, the merchant's hours and candidates, the farmer's cart, tree size
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';

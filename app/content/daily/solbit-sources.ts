@@ -1,18 +1,18 @@
-// Fixture data for the sample case (daily_quest_design 7: "fixture / live 구현을 같은 계약으로 교체"). Every port answers
-// with made-up data in the live shape, so the whole content pipeline runs without a key, and the sample pack in
-// solbit.ts can be rebuilt from raw sources (tests/content-pipeline.test.mjs). Nothing here is a real company, person,
-// filing, holding or article: the trading days are a plain weekday calendar from 2025-03-03 and every title says 예시.
+// Fixture data for the sample case (daily_quest_design 7: "fixture / live 구현을 같은 계약으로 교체"). Every port answers with
+// made-up data in the live shape, so the whole content pipeline runs without a key, and the sample pack in solbit.ts
+// can be rebuilt from raw sources. Nothing here is a real company, person
+// filing, holding or article: the trading days are a plain weekday calendar from and every title says 예시.
 import type {Ctx,DayBar,Holding13F,LLMProvider,Mentor,NewsItem,Principle,Providers,SourceRef} from '../../core/content/ports';
 import type {EditorDraft,Observation} from '../../core/content/pipeline';
 import {SOLBIT} from './solbit';
 import {TRIAL_JUDGE} from '../../core/game/daily/judge';
 import {blankFields,type Bar,type FieldKey,type QuestDef} from '../../core/game/daily/model';
 
-// trading days: weekdays from 2025-03-03 (five extra days before the pack's first day, to exercise the slicing)
+// trading days: weekdays from (five extra days before the pack's first day, to exercise the slicing)
 const EXTRA=5;
 const WEEKDAYS=(()=>{const out:string[]=[];for(let d=Date.parse('2025-02-17T00:00:00Z');out.length<200;d+=864e5)if(![0,6].includes(new Date(d).getUTCDay()))out.push(new Date(d).toISOString().slice(0,10));return out})();
 const ZERO=WEEKDAYS.indexOf('2025-03-03');
-// tick 0 of the sample pack is 2025-03-03; negative ticks are the days before it
+// tick 0 of the sample pack is; negative ticks are the days before it
 export const dayOf=(t:number)=>WEEKDAYS[ZERO+t];
 const tickDates=Array.from({length:SOLBIT.prices.length+EXTRA+3},(_,k)=>dayOf(k-EXTRA));
 const at=(t:number,hm:string)=>`${dayOf(t)}T${hm}:00+09:00`;
@@ -84,8 +84,8 @@ const NEWS:NewsItem[]=[
   {id:'n1',title:'[업계] 경쟁사도 같은 공급사와 가격 협상 중 (예시)',publisher:'업계 전문지',publishedAt:at(55,'08:00'),updatedAt:null,url:'https://example.invalid/n1',usage:'metadata-only',entities:['SAMPLE-SLBT'],dupOf:null},
   {id:'n2',title:'경쟁사도 같은 공급사와 가격 협상 중 (예시)',publisher:'전재 매체',publishedAt:at(55,'11:00'),updatedAt:null,url:'https://example.invalid/n2',usage:'metadata-only',entities:['SAMPLE-SLBT'],dupOf:null}];
 
-// the fixture model: deterministic, schema-shaped answers (the judge reuses the trial word rules), so the pipeline and
-// the server can run end to end without a key
+// the fixture model: deterministic, schema-shaped answers (the judge reuses the trial word rules), so the pipeline
+// and the server can run end to end without a key
 export const fixtureLLM:LLMProvider={id:'fixture-llm',async run(task,_v,payload){const p=payload as Record<string,unknown>;
   const reply=(json:unknown)=>({json:json as never,model:'fixture',usage:{input:0,output:0},ms:0});
   if(task==='hint'){const field=String(p.activeField);return reply({question:field==='counter'?'이 가설이 틀렸다면 어떤 자료가 그걸 보여 줄까?':'이 자료에서 확정된 사실과 회사의 추정은 각각 무엇일까?'})}
@@ -115,5 +115,5 @@ export function fixtureProviders():Providers{
     llm:fixtureLLM,
   };
 }
-// the live set, chosen per source by what the content server has configured (fixtures fill in for anything missing)
+// the live set, chosen per source by what the content server has configured
 export const usesLive=(ctx:Ctx,key:string)=>!!ctx.env(key);

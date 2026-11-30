@@ -7,6 +7,7 @@ export const metadata: Metadata={title:'rethinking!',description:'산 이유, �
   // 앱으로 설치 (PWA): public/manifest.webmanifest + public/sw.js (app/pwa.tsx registers it in a production build)
   manifest:'/manifest.webmanifest',applicationName:'rethinking!',
   appleWebApp:{capable:true,title:'rethinking!',statusBarStyle:'default'},formatDetection:{telephone:false}};
-// viewportFit cover: the 3D garden fills the whole phone screen and keeps its own controls clear of notches (rethink.css)
+// viewportFit cover: the 3D garden fills the whole phone screen and keeps its own controls clear of notches
+// (rethink.css)
 export const viewport={width:"device-width",initialScale:1,viewportFit:"cover" as const,themeColor:"#fff7e2"};
 export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="ko"><body>{children}<PwaSetup/></body></html>}

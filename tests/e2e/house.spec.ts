@@ -1,5 +1,5 @@
-// 집과 마을 (PM 설계 2026-11-19 8장 플레이 검수): the house desk first, the quiz and the Lv.5 lock, the door, the case file
-// (time stops until a judgment and the order are confirmed; no paper from after the day) and the village's name-only trees.
+// 집과 마을: the house desk first, the quiz and the Lv.5 lock, the door, the case file (time stops until a judgment and
+// the order are confirmed; no paper from after the day) and the village's name-only trees.
 import { test, expect, type Page } from "./fixtures";
 import { answerPaper } from "./quiz-answer";
 const btn = (p: Page, n: string) => p.getByRole("button", { name: n }).first();
@@ -35,9 +35,9 @@ test("a new account sits at the desk: 보리, the sheet and the locked drawer wi
   await expect(page.getByTestId("proto3d")).toHaveAttribute("data-place", "village");
 });
 
-// 시나리오 퀘스트 (PM 설계 2026-11-22): it starts at 오늘의 거장 as the file is picked; the portfolio only with 넘기기;
-// nothing on the desk before 시작하기; reading does not move the turn on; the notebook opens only when tapped and the
-// device only after 작성 완료; the results come before the reveal; a bookmark brings back the notebook draft.
+// 시나리오 퀘스트: it starts at 오늘의 거장 as the file is picked; the portfolio only with 넘기기; nothing on the desk before 시작하기;
+// reading does not move the turn on; the notebook opens only when tapped and the device only after 작성 완료; the results
+// come before the reveal; a bookmark brings back the notebook draft.
 const sq = (p: Page) => p.evaluate(() => (window as unknown as { __proto3d?: { scenario?: { step: string; turn: number; sub: string; notes: number; orders: number; beat: string; qty: number } | null } }).__proto3d?.scenario ?? null);
 test("Lv.5: the scenario quest — 거장, portfolio, three turns of paper · notebook · device, results, then the reveal", async ({ page }) => {
   test.setTimeout(480000);
@@ -103,8 +103,8 @@ test("Lv.5: the scenario quest — 거장, portfolio, three turns of paper · no
   await expect(page.locator(".sq")).toHaveCount(0);
 });
 
-// 시나리오 튜토리얼 (30장): reaching Lv.5 goes straight into the scenario, and the first run is walked through — one lit
-// thing at a time, the rest dimmed and not pressable; the first scene fully, the other two alone, then the results.
+// 시나리오 튜토리얼: reaching Lv.5 goes straight into the scenario, and the first run is walked through — one lit thing at a
+// time, the rest dimmed and not pressable; the first scene fully, the other two alone, then the results.
 test("Lv.5 first time: straight into the scenario with the spotlight tutorial, once", async ({ page }) => {
   test.setTimeout(300000);
   // the first-visit lesson of the house was long done by Lv.5
@@ -116,7 +116,8 @@ test("Lv.5 first time: straight into the scenario with the spotlight tutorial, o
   const target = () => page.locator(".sc").getAttribute("data-target");
   const lit = async (sel: string) => { await expect.poll(target).toBe(sel); await page.locator(sel).first().click() };
   // what lies under the dim is not pressable
-  // (the press lands on the dim or on the light's own bubble, never on the thing: on a phone the bubble can sit over it)
+  // (the press lands on the dim or on the light's own bubble, never on the thing: on a phone the bubble can sit over
+  // it)
   const blocked = (sel: string) => page.evaluate((s) => { const n = document.querySelector(s)!, b = n.getBoundingClientRect(); const e = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !!e && !n.contains(e) && !!e.closest(".sc") }, sel);
   await expect.poll(target).toBe(".sq-philo");
   await expect.poll(() => blocked(".sq-close")).toBe(true);// the dim comes up a frame after the light moves
@@ -203,8 +204,8 @@ test("토리·모아·루온 are back in the village and talk in their own voice
   await expect(page.locator(".rt-talk")).toHaveCount(0, { timeout: 10000 });
   await page.evaluate(() => (window as unknown as { __proto3d: { talkTo: (id: string) => void } }).__proto3d.talkTo("luon"));
   await expect(page.locator(".rt-talk-name")).toContainText("루온", { timeout: 20_000 });
-  // (2026-11-24) 루온 is the debate partner: through its lines to 종목 골라 토론하기, then my stocks; a pick starts the
-  // talk about that stock (without the server, the placeholder line)
+  // 루온 is the debate partner: through its lines to 종목 골라 토론하기, then my stocks; a pick starts the talk about that
+  // stock (without the server, the placeholder line)
   for (let i = 0; i < 3 && await btn(page, "계속").isVisible().catch(() => false); i++) await btn(page, "계속").click();
   await btn(page, "종목 골라 토론하기").click({ timeout: 15000, force: true });
   const pick = page.locator(".rt-talk-choice").first();
@@ -235,7 +236,7 @@ test("the village: trees carry their names only, no tab dock; a tree opens its s
   await expect(page.locator(".rt-sheet h2").first()).toHaveText(name);
 });
 
-// 게임 구성 2026-11-20의 보리 마을 안내는 PM 유저 워크플로우(2026-11-21)의 첫 산책으로 바뀌었다: tests/e2e/walk.spec.ts
+// tests/e2e/walk.spec.ts
 
 test("hovering a thing in the village shows what it is", async ({ page }) => {
   await page.goto("/?demo");
@@ -256,7 +257,7 @@ test("today's quests sit under the weather and fold up with a tap on their title
   await expect(page.locator(".rt-talk")).toHaveCount(0, { timeout: 10000 });
   await expect(page.locator(".rt-weather")).toBeVisible();
   const box = page.getByRole("group", { name: "오늘 퀘스트" });
-  // folded to one line at first (피드백 2026-11-25); the title opens and closes it
+  // folded to one line at first; the title opens and closes it
   await expect(box.locator(".rt-quest")).toHaveCount(0);
   await box.locator(".rt-quests-h").click();
   await expect(box.locator(".rt-quest")).toHaveCount(3);

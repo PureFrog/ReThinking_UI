@@ -1,11 +1,10 @@
-// redesign 3장 the analysts = our models, and every line they say in the 3D garden (redesign 2장 tone: three different
-// people, each in their own voice; no comfort, no buy/sell, no price calls). What the game itself says (rules, counts,
-// status) is plain UI text in UI below, never put in a character's mouth.
+// The analysts = our models, and every line they say in the 3D garden. What the game itself says (rules,
+// counts, status) is plain UI text in UI below, never put in a character's mouth.
 // Renaming a character or the currency is one line here.
 export const CURRENCY='코인';
 export type AnalystId='tori'|'moa'|'luon';
 export type ModelId='ohlson'|'fscore'|'dupont'|'gradual'|'crash'|'rebuttal';
-// 게임 구성 2026-11-20: each friend keeps one model and one place in the village (보리 is the guide, not a model)
+// each friend keeps one model and one place in the village (보리 is the guide, not a model)
 export const ANALYSTS:{id:AnalystId;name:string;role:string;models:ModelId[];color:string;tagline:string}[]=[
   {id:'tori',name:'토리',role:'듀퐁 분석',models:['dupont'],color:'#36557e',tagline:'이익이 어디서 나오는지 쪼개 보는 게 내 일이야.'},
   {id:'moa',name:'모아',role:'올슨 모델',models:['ohlson'],color:'#d06a2f',tagline:'회사가 버틸 힘이 있는지, 부실 위험부터 봐.'},
@@ -21,13 +20,13 @@ export const MODEL_INFO:Record<ModelId,{name:string;what:string;analyst:AnalystI
   rebuttal:{name:'반박',what:'매수 이유의 반대 근거',analyst:'luon'},
 };
 
-// Voices (redesign 3장):
-//   토리  감사관. 꼼꼼하고 조금 깐깐해. 장부와 숫자로 말하고, 자기가 틀리면 바로 인정해. "~더라", "~거든".
-//   모아  추적자. 말이 빠르고 감이 좋아. "어,", "잠깐만" 같은 말로 먼저 반응하고 차트 얘기를 해.
-//   루온  반박자. 능글맞게 딴지를 걸어. 단정하지 않고 질문으로 찔러.
-// A line can be one string or a few: say() picks one by a seed (the day and the holding), so the same moment reads
-// the same on a reload but a different day can say it differently. Every line stays within 40 characters
-// (tests/rethink.test.mjs); {x} are filled in by line().
+// Voices
+// 토리 감사관. 꼼꼼하고 조금 깐깐해. 장부와 숫자로 말하고, 자기가 틀리면 바로 인정해. "~더라", "~거든".
+// 모아 추적자. 말이 빠르고 감이 좋아. "어,", "잠깐만" 같은 말로 먼저 반응하고 차트 얘기를 해.
+// 루온 반박자. 능글맞게 딴지를 걸어. 단정하지 않고 질문으로 찔러.
+// A line can be one string or a few: say picks one by a seed (the day and the holding), so the same moment reads the
+// same on a reload but a different day can say it differently. Every line stays within 40 characters; {x} are filled
+// in by line.
 export type Lines=string|string[];
 type ByAnalyst=Record<AnalystId,Lines>;
 export const LINES={
@@ -59,8 +58,8 @@ export const LINES={
     moa:['봤지? 차트가 먼저 알았어.','이번엔 내 감이 맞았다.'],luon:['반박이 맞았네. 기분은 별로지만.']} as ByAnalyst,
   signalWrong:{tori:['이번엔 내 신호가 틀렸어. 왜인지 적어 둘게.','틀렸어. 장부에 안 잡히는 게 있었나 봐.'],
     moa:['내가 헛짚었어. 차트도 가끔 이래.','이건 내가 틀렸다. 노이즈였나 봐.'],luon:['내 반박이 빗나갔네. 인정.']} as ByAnalyst,
-  // what an analyst remembers of the player's last call on one of their signals (core/recall.ts):
-  // {name} company, {choice} 홀드·손절 검토·더 지켜봄, {mark} 30·90, {days} days left
+  // what an analyst remembers of the player's last call on one of their signals (core/recall.ts): {name} company,
+  // {choice} 홀드·손절 검토·더 지켜봄, {mark} 30·90, {days} days left
   remember:{
     tori:{hit:['{name} 기억나? 저번 {choice}, 맞았잖아.','{name} 지난번엔 네 판단이 맞았더라. 이번 숫자도 보자.'],
       miss:['{name} 저번 판단은 {mark}일 채점에서 빗나갔어.','{name} 지난번엔 틀렸지. 같은 항목부터 다시 보자.'],
@@ -74,8 +73,8 @@ export const LINES={
   // the first visit's look-back ({n}: days back), from the analyst whose note it is
   lookbackIntro:{tori:'{n}일 전에 이 숫자가 나왔었어. 그때 너라면?',moa:'{n}일 전에 이 차트가 떴어. 그때 너라면 어땠을까?',
     luon:'{n}일 전 얘기야. 그때 너라면 어떻게 했을까?'} as ByAnalyst,
-  // W2 the root cut-away (core/roots.ts rootsSay): tori reads what is under the tree, with the number.
-  // {name} company · {f} F-score · {o} Ohlson % · {d} debt ratio %. What it means stays the player's call.
+  // tori reads what is under the tree, with the number. {name} company · {f} F-score · {o} Ohlson % · {d} debt ratio
+  // %. What it means stays the player's call.
   roots:{
     good:['{name}, 체력 9점 중 {f}점. 탄탄하지.','{name} 밑은 튼튼해. 체력 {f}점이야.'],
     mid:['{name}, 체력 9점 중 {f}점. 좋은 것도 약한 것도 있어.','{name}는 반반이야. 체력 {f}점.'],
@@ -103,9 +102,9 @@ export const UI={
   planted:'{n}종목을 정원에 넣었어요',
   replanted:'반영했어요 · {n}종목',
   marketClosed:'오늘은 휴장일이에요',
-  // W2 the first time a tree card opens: how to see under it
+  // how to see under it
   deepHint:'나무를 길게 누르면 재무 체력을 볼 수 있어요',
-  // W3 the time capsule (core/capsule.ts)
+  // the time capsule (core/capsule.ts)
   buried:'저장했어요. {mark}일 뒤에 채점돼요',
   capsuleWait:'{name} · {mark}일 채점까지 {d}일',
   capsuleMemo:'{when}에 쓴 메모',

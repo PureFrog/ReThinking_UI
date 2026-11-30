@@ -1,6 +1,6 @@
-// What two analysts say when their day brings them together (core/routine.ts meets). Short, in their own voices
-// (redesign 2장: tori plain and booky, moa quick, luon asks back). Never a buy or sell call, never a price guess.
-// Keyed by who speaks first and to whom; each is the opener and the reply.
+// What two analysts say when their day brings them together (core/routine.ts meets). Short, in their own voices.
+// Never a buy or sell call, never a price guess. Keyed by who speaks first and to whom; each is the opener and the
+// reply.
 import type {Who} from '../core/routine';
 export const CHATS:Partial<Record<`${Who}-${Who}`,[string,string][]>>={
   'moa-luon':[['어, 오늘 거래량 봤어?','그게 뭐 어쨌는데.'],['저거 3주째 저점 낮아진다?','그럼 바닥은 언제라고 볼 건데?']],

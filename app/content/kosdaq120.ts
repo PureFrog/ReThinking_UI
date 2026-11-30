@@ -1,10 +1,9 @@
-// 피드백 2026-11-22: our target market is KOSDAQ. The KOSDAQ120 list (project files, KOSDAQ120_2020_2026_결측점검/
-// 120종목_결측요약.csv): code, name, and whether it is still listed (the last trading day is 2026-11-11). The real field's
-// suggestions and the merchant's candidates come from the listed ones. Prices stay the mock walk (core/jigi/stocks.ts,
-// 모의 시세) until the KRX collector is connected.
-// 2026-11-23: aligned with the models' universe (investment-evidence-system ops/live/stock_coverage.csv, the data
-// team's 12_기업개황_KSIC.csv): the three foreign issuers 900110 이스트아시아홀딩스, 900250 크리스탈신소재,
-// 900310 컬러레이 are not in it (no comparable DART statements), 042600 새로닉스, 123410 코리아에프티,
+// our target market is KOSDAQ. The KOSDAQ120 list (project files, KOSDAQ120_2020_2026_결측점검/ 120종목_결측요약.csv): code,
+// name, and whether it is still listed. The real field's suggestions and the merchant's candidates come from the
+// listed ones. Prices stay the mock walk (core/jigi/stocks.ts, 모의 시세) until the KRX collector is connected.
+// aligned with the models' universe (investment-evidence-system ops/live/stock_coverage.csv, the data team's
+// 12_기업개황_KSIC.csv): the three foreign issuers 900110 이스트아시아홀딩스, 900250 크리스탈신소재
+// 900310 컬러레이 are not in it (no comparable DART statements), 042600 새로닉스, 123410 코리아에프티
 // 126600 BGF에코머티리얼즈 are. Every stock here can get a 서서히 verdict and 급락 events.
 export type K120={code:string;name:string;listed:boolean};
 export const KOSDAQ120:K120[]=[

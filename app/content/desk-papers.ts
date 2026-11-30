@@ -1,5 +1,5 @@
-// 오늘의 퀴즈 서류 (설계 9-2): new papers for the stamp desk, added to the 12 questions of the quiz books
-// (core/quiz-books.ts BOOKS). Concepts only: no buy/sell advice, no price calls. Ids never change; new papers are appended.
+// 오늘의 퀴즈 서류: new papers for the stamp desk, added to the 12 questions of the quiz books (core/quiz-books.ts BOOKS).
+// Concepts only: no buy/sell advice, no price calls. Ids never change; new papers are appended.
 import type {Paper} from '../core/desk';
 const Y:[string,string]=['맞다','아니다'];
 const p=(id:string,topic:Paper['topic'],q:string,answer:0|1,why:string):Paper=>({id,topic,q,options:Y,answer,why});

@@ -1,6 +1,6 @@
-// 통신기 (B2C 기본, 2026-11-23): the merchant's communicator becomes the player's practice-account MTS inside the
-// garden (app/proto3d/ui/Comm.tsx). One balance for both fields: the real stocks I keep a record of (기록만, no trading)
-// and the virtual stocks bought with game coins (core/virtual.ts). Coins are the deposit; nothing reaches a real account.
+// 통신기: the merchant's communicator becomes the player's practice-account MTS inside the garden
+// (app/garden/ui/Comm.tsx). One balance for both fields: the real stocks I keep a record of (기록만, no trading) and
+// the virtual stocks bought with game coins (core/virtual.ts). Coins are the deposit; nothing reaches a real account.
 import type {Holding} from '../core/model';
 import {lotQuote,valueOf,type VirtualLot} from '../core/virtual';
 import {stockOf} from '../core/jigi/stocks';

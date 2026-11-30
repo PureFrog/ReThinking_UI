@@ -1,12 +1,13 @@
 'use client';
-// The MTS (멘토링 2026-11-22), two ways (mode):
-//   practice (/mts): ReThink's own practice account for people who have not invested yet (B2C, 10대·사회 초년생).
-//   broker (/mts?demo=broker): ReThink embedded in a made-up brokerage app, for showing the tie-in.
-// The balance shows a seeded KOSDAQ account (content/broker/demo-account.ts) with our model badges beside each stock
-// (content/broker/badges.ts). Tapping a stock or its badge answers in place: a sheet with the books and the price path
-// side by side (StockSheet.tsx). The garden is one step further: "보유종목 점검" or the sheet's button opens ReThink in a
-// full-screen web view (/?embed=mts) and hands it the balance over postMessage (core/embed.ts), nothing captured or typed. Only the layout every MTS shares is used (the five
-// bottom tabs, the balance columns, red up / blue down); no real broker's name, logo, colours or icons. There is no
+// The MTS, two ways (mode)
+// practice (/mts): ReThink's own practice account for people who have not invested yet (B2C, 10대·사회 초년생). broker
+// (/mts?demo=broker): ReThink embedded in a made-up brokerage app, for showing the tie-in. The balance shows a seeded
+// KOSDAQ account (content/broker/demo-account.ts) with our model badges beside each stock (content/broker/badges.ts).
+// Tapping a stock or its badge answers in place: a sheet with the books and the price path side by side
+// (StockSheet.tsx). The garden is one step further: "보유종목 점검" or the sheet's button opens ReThink in a full-screen
+// web view (/?embed=mts) and hands it the balance over postMessage (core/embed.ts), nothing captured or typed. Only
+// the layout every MTS shares is used (the five bottom tabs, the balance columns, red up / blue down); no real
+// broker's name, logo, colours or icons. There is no
 // order function: the 주문 tab is a disabled place-holder. Every screen says "가상 증권사 데모 화면".
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {BROKER,DEMO_ACCOUNT,toStd,type DemoLine} from '../content/broker/demo-account';

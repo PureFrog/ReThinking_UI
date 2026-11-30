@@ -1,15 +1,16 @@
-// 사건철 (PM 설계 2026-11-19 4장): the desk as an investigation table on top of the 관측소 판 (core/game). The run is the
-// same state machine (core/game/play.ts); what changes is the decision: read the papers that had arrived by then, put
-// two side by side, write a direction and a reason (with the lines picked as evidence), choose how much of the holding
-// to keep (보유 · 1/8 · 1/4 · 1/2 매도), and only then does the clock run on. Earlier pages are read only.
-// No future: the papers are only what was out by the moment's day (pack.seen), the next report comes when time gets there.
+// 사건철: the desk as an investigation table on top of the 관측소 판 (core/game). The run is the same state machine
+// (core/game/play.ts); what changes is the decision: read the papers that had arrived by then, put two side by side,
+// write a direction and a reason (with the lines picked as evidence), choose how much of the holding to keep, and
+// only then does the clock run on. Earlier pages are read only.
+// No future: the papers are only what was out by the moment's day (pack.seen), the next report comes when time gets
+// there.
 import {barAt,company,fscoreOn,maskTitle,seen,F_ITEMS,type GamePack,type GameEvent} from './game/pack';
 import {simulate,returnOf} from './game/engine';
 import {momentAt,qtyHeld,type Play} from './game/play';
 import {HORIZON} from './game/grade';
 
-// 거장 수업: the principle practised in this file and when it applies. Paraphrased principles only; a master's own
-// trade is named only where a source is given (none here yet)
+// 거장 수업: the principle practised in this file and when it applies. Paraphrased principles only; a master's own trade
+// is named only where a source is given (none here yet)
 export type Master={id:string;name:string;principle:string;when:string;ask:string};
 export const MASTERS:Master[]=[
   {id:'lynch',name:'피터 린치',principle:'왜 이 회사를 갖고 있는지 두 문장으로 말할 수 있어야 한다.',when:'가격이 크게 움직인 날, 처음 산 이유가 아직 맞는지 볼 때',ask:'가진 이유를 두 문장으로 적어 봐.'},
@@ -58,11 +59,11 @@ export type Draft={direction:Direction|null;reason:string;evidence:Evidence[];co
 export const DRAFT0:Draft={direction:null,reason:'',evidence:[],counter:'',sell:null,days:HORIZON};
 export const PERIODS=[5,10,20,40];
 
-// mastery: how much 보리 leaves to the player (설계 4장 처음 해금한 사용자)
-//   0 first file: 보리 puts a paper on the compare spot, target and period printed; direction and one line of reason
-//   1+  the player picks the evidence (at least one line)
-//   2+  also a counter-example
-//   3+  also the period to check the guess over
+// mastery: how much 보리 leaves to the player
+// 0 first file: 보리 puts a paper on the compare spot, target and period printed; direction and one line of reason 1+
+// the player picks the evidence (at least one line)
+// 2+ also a counter-example
+// 3+ also the period to check the guess over
 export type Mastery={guided:boolean;needEvidence:boolean;needCounter:boolean;choosePeriod:boolean};
 export const masteryOf=(solved:number):Mastery=>({guided:solved===0,needEvidence:solved>=1,needCounter:solved>=2,choosePeriod:solved>=3});
 export function missing(d:Draft,m:Mastery):string[]{
@@ -70,8 +71,8 @@ export function missing(d:Draft,m:Mastery):string[]{
   if(m.needEvidence&&!d.evidence.length)out.push('근거');if(m.needCounter&&!d.counter.trim())out.push('반례');if(d.sell===null)out.push('보유 수량');return out;
 }
 
-// the judgment and the order together: the moment is closed (as 지킴 or 절반 in the 판's record, chips 0: this desk
-// grades the reasoning, not chips) and the sell, if any, fills at the next open like any order of the 판
+// the judgment and the order together: the moment is closed (as 지킴 or 절반 in the 판's record, chips 0: this desk grades
+// the reasoning, not chips) and the sell, if any, fills at the next open like any order of the 판
 export function confirmPage(pack:GamePack,p:Play,page:Omit<Page,'tick'|'code'|'kind'>):{play:Play;page:Page}|null{
   const m=p.moment;if(p.phase!=='moment'||!m)return null;
   const qty=qtyHeld(pack,p,m.code),sellQty=Math.floor(qty*page.sell);

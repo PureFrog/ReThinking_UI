@@ -1,6 +1,6 @@
-// W3 타임캡슐 (docs/brief-wow.md): a judgment is buried under its tree as a capsule (the choice, the confidence, the
-// one-line reason) and dug up when its grade comes due. One marker per tree: a capsule whose grade has arrived
-// (oldest first), otherwise the nearest one still to come, with how many days are left (D-n).
+// a judgment is buried under its tree as a capsule (the choice, the confidence, the one-line reason) and dug up when
+// its grade comes due. One marker per tree: a capsule whose grade has arrived (oldest first), otherwise the nearest
+// one still to come, with how many days are left (D-n).
 // Cooldown seeds (core/cooldown.ts) are pots above the ground; capsules are metal and glass under it.
 import {MARKS,shiftDay,daysBetween,dueGrades,type Judgment,type Graded,type Mark} from './judgment';
 export type Capsule={holdingId:number;judgmentId:string;mark:Mark;day:string;due:boolean;inDays:number};

@@ -1,6 +1,7 @@
-// Deterministic fills for a 판, carried over from sonjeol-game packages/engine (v0.2.0): an order placed on a tick fills at
-// the next trading day's open, 0.1% fee each way, a tiny daily rate on cash, no buying into an upper-limit open and no
-// selling into a lower-limit open. Same pack + same orders → same result, so a run can be replayed and re-checked.
+// Deterministic fills for a 판, carried over from sonjeol-game packages/engine (v0.2.0): an order placed on a tick
+// fills at the next trading day's open, 0.1% fee each way, a tiny daily rate on cash, no buying into an upper-limit
+// open and no selling into a lower-limit open. Same pack + same orders → same result, so a run can be replayed and
+// re-checked.
 import {barAt,closeBefore,limits,type GamePack} from './pack';
 export const ENGINE={fee:.001,cashDaily:.000034};
 export type Side='buy'|'sell';

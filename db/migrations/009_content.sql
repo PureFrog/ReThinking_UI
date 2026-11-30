@@ -1,8 +1,8 @@
 -- 009: 오늘의 관측소 content and official play (daily_quest_design 7·8). Run once in Supabase → SQL Editor after 008.
--- Content is made on the content machine (tools/content/build-pack.mjs, live sources behind app/core/content/ports.ts)
--- and goes through db/functions/quest-content: upload (draft, with its check report) → approve (a second editor, with a
--- 보유 journal and a 부분매도 journal that both play through) → publish onto a KST day. A published version never
--- changes; a fix is a new version, and a run keeps the version it started on.
+-- Content is made on the content machine (tools/content/build-pack.mjs, live sources behind
+-- app/core/content/ports.ts) and goes through db/functions/quest-content: upload (draft, with its check report) →
+-- approve (a second editor, with a 보유 journal and a 부분매도 journal that both play through) → publish onto a KST day. A
+-- published version never changes; a fix is a new version, and a run keeps the version it started on.
 -- Official play goes through db/functions/quest-play: the app only ever gets the pack cut at its current scene
 -- (app/core/game/daily/official.ts), and quest-settle accepts exactly the decisions committed scene by scene.
 -- Everything here is read and written by the functions (service role) only.
@@ -32,8 +32,8 @@ create table if not exists instruments (
   body        jsonb not null,
   updated_at  timestamptz not null default now()
 );
--- every source the editor bound to a case: when it happened, when it could be known, when we fetched it, its hash;
--- a corrected article or an amended filing is a new version, the old one kept
+-- every source the editor bound to a case: when it happened, when it could be known, when we fetched it, its hash; a
+-- corrected article or an amended filing is a new version, the old one kept
 create table if not exists observations (
   source_id    text not null,
   version      smallint not null default 1,

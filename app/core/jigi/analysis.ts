@@ -1,11 +1,10 @@
-// 지기 J3 분석 (docs/jigi.md, prototype "분석"): what my graded hypotheses say, counted by code — never by the LLM.
-// Hit rates come with a 95% Wilson interval and a "추가 관찰 필요" mark under 3 verdicts, so a small sample never
-// reads like skill. 유형 (2026-11-19 사용자: "유형은 그 투자자가 어떤 스타일로 판단하는지") is the style of judging, read from
-// what the journals say — what is looked at, how far ahead, how much conviction, what is done, whether the other side
-// is written down, how often the view moves — never from hits. What the numbers say to work on (up to three) are
-// 보완할 점 (findings), each with one study task, shown under 과제.
-// Demo pages never mix with mine (they count only while I have none of my own); practice pages never count.
-// The explaining sentences here are the rule-based fallback; LLM call C (server) may reword them from these facts.
+// 지기 J3 분석: what my graded hypotheses say, counted by code — never by the LLM. Hit rates come with a 95% Wilson
+// interval and a "추가 관찰 필요" mark under 3 verdicts, so a small sample never reads like skill. 유형 is the style of
+// judging, read from what the journals say — what is looked at, how far ahead, how much conviction, what is done,
+// whether the other side is written down, how often the view moves — never from hits. What the numbers say to work on
+// (up to three) are 보완할 점 (findings), each with one study task, shown under 과제.
+// Demo pages never mix with mine (they count only while I have none of my own); practice pages never count. The
+// explaining sentences here are the rule-based fallback; LLM call C (server) may reword them from these facts.
 import {live,type Journal,type Hypo} from './journal';
 import {verdict,type Verdict} from './hypothesis';
 

@@ -6,7 +6,7 @@ const {STREAK,blankStreak,checkStreak,answerStreak,bonusAt,rescueLeft,shownCount
 const play=(s,...days)=>days.reduce((v,d)=>answerStreak(v,d).streak,s);
 const run=n=>play(blankStreak(),...Array.from({length:n},(_,i)=>'2026-11-'+String(1+i).padStart(2,'0')));
 
-// 13.7-11 a day counts once, whatever quiz and whether right or wrong
+// a day counts once, whatever quiz and whether right or wrong
 test('a day counts once; the next day carries the run on',()=>{
  let r=answerStreak(blankStreak(),'2026-11-01');assert.equal(r.counted,true);assert.equal(r.streak.count,1);
  r=answerStreak(r.streak,'2026-11-01');assert.equal(r.counted,false);assert.equal(r.streak.count,1,'a second quiz the same day adds nothing');
@@ -23,7 +23,7 @@ test('bonuses grow with the run and repeat after the last one',()=>{
 
 // one missed day: the friend's last chance, once per run
 test('one missed day offers the rescue; enough quizzes keep the run',()=>{
- const s=run(5)/* last 11-05 */;assert.equal(missedDays(s,'2026-11-07'),1);
+ const s=run(5)/* last */;assert.equal(missedDays(s,'2026-11-07'),1);
  let c=checkStreak(s,'2026-11-07');assert.deepEqual(c.notice,{kind:'rescue',run:5,day:'2026-11-07'});assert.equal(rescueLeft(c),STREAK.rescueQuizzes);
  assert.equal(shownCount(c,'2026-11-07'),5,'the run at stake still shows');
  assert.deepEqual(checkStreak(c,'2026-11-07'),c,'checking again the same day changes nothing');

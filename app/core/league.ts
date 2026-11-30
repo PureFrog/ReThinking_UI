@@ -1,6 +1,6 @@
-// redesign 4-3 the weekly league: ranked by judgment score, never by returns. A week runs Monday to Sunday; points are
-// grades revealed that week (app/core/judgment.ts) plus today's-case points. The server (R5) holds everyone's rows;
-// until then app/proto3d/server.ts serves a local mock.
+// ranked by judgment score, never by returns. A week runs Monday to Sunday; points are grades revealed that week
+// (app/core/judgment.ts) plus today's-case points. The server holds everyone's rows; until then app/garden/server.ts
+// serves a local mock.
 import type {Graded} from './judgment';
 import type {CaseAnswer} from './cases';
 export const TIERS=[{id:'rookie',label:'루키',min:0},{id:'analyst',label:'애널리스트',min:40},{id:'senior',label:'시니어',min:90},{id:'head',label:'헤드',min:160}] as const;

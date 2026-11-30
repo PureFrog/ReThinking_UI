@@ -1,10 +1,10 @@
 // Rewards for 오늘의 관측소 (daily_quest_design 6): completion first, then standing.
-//   first-clear   the first scored, ranked completion ever → a stamp
-//   weekly-5      five scored, ranked completions in one KST week (Mon–Sun) → a decoration into the inventory (the
-//                 player places it in the garden)
-//   top10-*       per measure (일지 점수, 투자 성과), the top 10% of the day's scored ranked runs, ties sharing the place
-//                 and the reward → a title for that day. Only after the day is over, and withheld for a cohort under
-//                 MIN_COHORT (small groups get completion rewards first)
+// first-clear the first scored, ranked completion ever → a stamp
+// weekly-5 five scored, ranked completions in one KST week (Mon–Sun) → a decoration into the inventory (the player
+// places it in the garden)
+// top10-* per measure (일지 점수, 투자 성과), the top 10% of the day's scored ranked runs, ties sharing the place and the
+// reward → a title for that day. Only after the day is over, and withheld for a cohort under MIN_COHORT (small groups
+// get completion rewards first)
 // Every grant has a key; a key is granted once (reward_grants primary key on the server, the save's list here).
 export const MIN_COHORT=20,TOP_SHARE=.1,WEEK_GOAL=5,WEEK_ITEM='obs-week-lamp';
 export type RewardRule='first-clear'|'weekly-5'|'top10-journal'|'top10-market';

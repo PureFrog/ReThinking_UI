@@ -1,16 +1,17 @@
 // Official packs, scene by scene (daily_quest_design 8: "공개 전 팩 전체를 내려 보내면 익명화·미래 정보 통제가 깨진다.
-// 신규 공식 판은 서버가 현재 장면 DTO만 생성한다"). The app only ever holds a pack cut at the scene it is on:
-//   later scenes are blank stubs (their place, no title, no card), prices and the market stop at this scene's close,
-//   the evaluation day and the whole reveal are absent. The next scene is cut only after this one's decision is
-//   committed on the server (quest-play), and settle checks the submitted decisions against the committed ones.
-// The sample pack is public already and keeps being played whole on the device.
+// 신규 공식 판은 서버가 현재 장면 DTO만 생성한다"). The app only ever holds a pack cut at the scene it is on
+// later scenes are blank stubs (their place, no title, no card), prices and the market stop at this scene's close,
+// the evaluation day and the whole reveal are absent. The next scene is cut only after this one's decision is
+// committed on the server (quest-play), and settle checks the submitted decisions against the committed ones. The
+// sample pack is public already and keeps being played whole on the device.
 import {type DailyPack,type Scene} from './model';
 import {replaySteps,type ServerState,type SubDecision,type Submission} from './server';
 
 // what was announced later is future at every scene: it reaches the app only with the whole pack, at the end
 const noActual=(s:Scene):Scene=>s.observe?{...s,observe:{...s.observe,actual:undefined}}:s;
 const stub=(s:Scene):Scene=>({id:s.id,no:s.no,title:'',tick:-1,situation:'',cards:[],focus:['',''],ask:'',check:null,hints:{tori:'',moa:'',luon:''}});
-// the pack as the app may see it at scene k (0-based); k = scenes.length means finished: the whole pack, reveal included
+// the pack as the app may see it at scene k (0-based); k = scenes.length means finished: the whole pack, reveal
+// included
 export function sceneDto(pack:DailyPack,k:number):DailyPack{
   if(k>=pack.scenes.length)return pack;
   const t=pack.scenes[k].tick;
@@ -19,8 +20,8 @@ export function sceneDto(pack:DailyPack,k:number):DailyPack{
     ...(pack.dividends?{dividends:pack.dividends.filter(d=>d.tick<=t)}:{}),...(pack.news?{news:pack.news.filter(n=>n.tick<=t)}:{}),
     reveal:{company:'',period:'',event:'',summary:'',manager:'',holdings:[],holdingsNote:'',sources:[]}};
 }
-// the fill of the decision just made needs the next day's open: it is shown only after the decision is committed,
-// as part of the next cut (or the full pack at the end)
+// the fill of the decision just made needs the next day's open: it is shown only after the decision is committed, as
+// part of the next cut (or the full pack at the end)
 export type PlayState={run:string;quest:Submission['quest'];pack:string;version:number;day:string;decisions:SubDecision[]};
 export function playDecide(pack:DailyPack,st:PlayState,d:SubDecision,server:ServerState,now:number):{ok:true;state:PlayState;dto:DailyPack;done:boolean}|{ok:false;error:string}{
   const k=st.decisions.length;
@@ -59,8 +60,8 @@ export function checkPackShape(p:DailyPack,report:{level:string}[]):string[]{
   if(!Array.isArray(report)||report.some(r=>r.level==='error'))e.push('report');
   return e;
 }
-// the approver's two journals (design 7: 운영자가 합리적인 보유와 부분매도 일지를 각각 작성해 자료 충분성을 검증): each plays
-// through every scene with every field of the hardest quest; one keeps everything, the other sells some
+// the approver's two journals (design 7: 운영자가 합리적인 보유와 부분매도 일지를 각각 작성해 자료 충분성을 검증): each plays through every scene
+// with every field of the hardest quest; one keeps everything, the other sells some
 export function checkReview(p:DailyPack,review:{hold:SubDecision[];sell:SubDecision[]},now:number):string[]{
   const e:string[]=[],play=(ds:SubDecision[])=>replaySteps(p,{run:'review',quest:'q5',pack:p.id,version:p.version,day:'2000-01-01',decisions:ds},{finishedQuests:['q4'],awards:[]},now);
   for(const [k,ds] of [['hold',review?.hold],['sell',review?.sell]] as const){

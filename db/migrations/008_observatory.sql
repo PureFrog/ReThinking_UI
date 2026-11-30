@@ -1,11 +1,12 @@
--- 008: 오늘의 관측소 (daily_quest_design v1, app/core/game/daily). Run once in Supabase → SQL Editor after 007.
--- The client sends what it wrote and chose; db/functions/quest-settle replays it with app/core/game/daily/server.ts and
--- writes only what it computes. Two tables:
---   quest_runs    every settled run (ranked and practice), the player's own words and choices with the server's result
---   quest_awards  the XP ledger: at most one award per player and daily id (day:pack:quest) and per run. The profile's
---                 investor_progress (llm1_docs 'profile', profile v5.0) is recomputed from this ledger, never the other
---                 way round, so a lost profile write can always be rebuilt.
--- Only the function (service role) writes; players read their own rows; the day's ranking shows handles and scores only.
+-- 008: 오늘의 관측소 (daily_quest_design v1, app/core/game/daily). Run once in Supabase → SQL Editor after 007. The client
+-- sends what it wrote and chose; db/functions/quest-settle replays it with app/core/game/daily/server.ts and writes
+-- only what it computes. Two tables
+-- quest_runs every settled run (ranked and practice), the player's own words and choices with the server's result
+-- quest_awards the XP ledger: at most one award per player and daily id (day:pack:quest) and per run. The profile's
+-- investor_progress (llm1_docs 'profile', profile v5.0) is recomputed from this ledger, never the other way round, so
+-- a lost profile write can always be rebuilt.
+-- Only the function (service role) writes; players read their own rows; the day's ranking shows handles and scores
+-- only.
 create table if not exists quest_runs (
   player_id     uuid not null references players(id) on delete cascade,
   run_id        text not null,
