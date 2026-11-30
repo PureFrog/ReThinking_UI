@@ -1,13 +1,12 @@
 // 예측력 (daily_quest_design 6): only a hypothesis that said, before the fact, what (a price), which way and by when is
 // checked against what happened; the rest are not predictions and are counted apart. It never enters the journal
 // score or XP — reading the principle well and guessing the price are different things.
-//   hit / miss  the judged company's close at the deadline against its close at the scene
-//   hold        the deadline is past the evaluation day (the pack has no later prices)
-//   void        no target, no direction or no deadline in the player's words (not a prediction)
-// A structured hypothesis (feedback F2: a target such as 판매량, an announcement date, 증가·비슷·감소) is checked against
-// the value announced then, from the pack's observe list: beyond ±flat % of the base is 증가/감소, inside it 비슷.
-// The structure comes from the player's own words: a word rule here, or the server's extract call (A) — which may not
-// add a number or a deadline the player did not write (core/content/llm-tasks.ts checkExtract).
+// hit / miss the judged company's close at the deadline against its close at the scene
+// hold the deadline is past the evaluation day (the pack has no later prices)
+// void no target, no direction or no deadline in the player's words (not a prediction) A structured hypothesis is
+// checked against the value announced then, from the pack's observe list: beyond ±flat % of the base is 증가/감소, inside
+// it 비슷. The structure comes from the player's own words: a word rule here, or the server's extract call (A) — which
+// may not add a number or a deadline the player did not write (core/content/llm-tasks.ts checkExtract).
 import {closeOf,defOf,fval,own,partsOf,splitFactor,targetOf,type DailyPack,type DailyRun,type Dir} from './model';
 export type Forecast={direction:'상승'|'하락';horizon:number}|null;
 export type ForecastItem={scene:string;status:'hit'|'miss'|'hold'|'void';direction?:'상승'|'하락';horizon?:number;from?:number;to?:number;change?:number;

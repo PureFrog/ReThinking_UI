@@ -1,6 +1,6 @@
-// The team's model output in the garden (app/core/model-signals.ts, 2026-11-23): 서서히 verdicts per real holding
-// (holding_signals) become the friends' notes only where a model crossed its line, with the row's own numbers; 반박
-// results (analysis_results, toulmin.1) come back as luon's 참고 note; stocks outside the 120 keep the price path.
+// The team's model output in the garden: 서서히 verdicts per real holding (holding_signals) become the friends' notes
+// only where a model crossed its line, with the row's own numbers; 반박 results (analysis_results, toulmin.1) come back
+// as luon's 참고 note; stocks outside the 120 keep the price path.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';
@@ -97,7 +97,7 @@ test('the deep sheet rows read the verdict', () => {
 });
 
 test('a point with no tag of its own takes the tag of the link the data went against from it', () => {
-  // shaped like the first real run (2026-11-23, 095270 → mixed, D-3): 매출 has no evaluation, its path P2 was undercut
+  // shaped like the first real run: 매출 has no evaluation, its path P2 was undercut
   const t={decision:'mixed',as_of:'2026-09-01',
     claim:[{mid:'m2',span:'영업이익률이 다시 올라갈 거라고 봐',evaluation:{tag:'supported'}},{mid:'m4',span:'매출이 좋아질 것 같아',evaluation:null},
       {mid:'m6',span:'버틸 수 있다고 생각해',evaluation:null}],
@@ -110,7 +110,7 @@ test('a point with no tag of its own takes the tag of the link the data went aga
   assert.ok(n.evidence.some(e=>e.k==='숫자로 못 가린 조건'&&e.v==='2개'));
 });
 
-// ── 급락 (drop_events, 2026-11-23): the model's drop event replaces the app's own crash read for a covered stock
+// ── 급락: the model's drop event replaces the app's own crash read for a covered stock
 const drop=(p)=>({code:'344820',drop_date:'2026-11-10',last_hit_date:'2026-11-10',n_hit_days:1,ret_pct:-12.4,index_ret_pct:-0.8,
   ar_pct:-11.6,sigma_ar_pct:3.1,z:-3.74,market_adjusted:true,...p});
 
@@ -162,7 +162,7 @@ test('the KOSDAQ120 list is the models\' universe (stock_coverage.csv, 2026-11-2
   for(const c of ['042600','123410','126600'])assert.ok(codes.has(c),c);
 });
 
-// ── S10 (analysis_results.dialogue, db/migrations/020): 루온 says the pipeline's own line
+// ── (analysis_results.dialogue, db/migrations/020): 루온 says the pipeline's own line
 const LINE='매출액을 보면 2025년 4분기 약 246억 원에서 2026년 2분기 약 220억 원으로 감소했어. 원자재가 안정되면 이익률이 회복된다는 건 가능한 이야기지만, 아직 실제로 그렇게 됐는지는 확인하지 못했어.';
 const said=(p)=>result({dialogue:{character_message:LINE,emotion_code:'concerned',asked_cc_id:null,fallback:false},...p});
 
@@ -188,5 +188,5 @@ test("luon opens the debate with the newest line about a stock still held, for t
   assert.equal(V.luonOpener([holding({real:false})],now,rows),null);                        // a mock tree never
   assert.equal(V.luonOpener([holding({virtual:true})],now,rows),null);
   assert.equal(V.luonOpener([holding({code:'000660'})],now,rows),null);                     // sold: nothing about it
-  assert.equal(V.luonOpener(held,now,V.latestByCompany([result()])),null);                 // no S10 line yet
+  assert.equal(V.luonOpener(held,now,V.latestByCompany([result()])),null);  // no line yet
 });

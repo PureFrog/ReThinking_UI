@@ -1,8 +1,9 @@
 // Supabase edge function (Deno), not deployed: checks a submitted 관측소 원정 run and stores the server's score.
-// Build: bundle app/core/game/verify.ts into ./verify.js first (the app's imports have no .ts suffix, which Deno needs),
-//   npx esbuild app/core/game/verify.ts --bundle --format=esm --outfile=db/functions/expedition-submit/verify.js
-// Packs are read from the deployed site (public/game/packs/<id>.json). Env: PACKS_URL, SUPABASE_URL,
-// SUPABASE_SERVICE_ROLE_KEY (set in the Supabase dashboard, never in the repo).
+// Build: bundle app/core/game/verify.ts into./verify.js first (the app's imports have no.ts suffix, which Deno
+// needs), npx esbuild app/core/game/verify.ts --bundle --format=esm
+// --outfile=db/functions/expedition-submit/verify.js Packs are read from the deployed site
+// (public/game/packs/<id>.json). Env: PACKS_URL, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (set in the Supabase
+// dashboard, never in the repo).
 // deno-lint-ignore-file no-explicit-any
 import {verifyRun} from './verify.js';
 declare const Deno:any;

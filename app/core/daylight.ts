@@ -1,8 +1,8 @@
 // The garden's time of day, from the same clock as the analysts' day (core/routine.ts). The weather (the market) sets
-// the kind of sky; this sets how light it is: a dawn from 5 to 7, full day until 17, a warm dusk to 20, night after 21.
-//   day   0 at night … 1 in full day (sun and sky brightness)
-//   warm  how much of the low-sun colour is in it (peaks at dawn and dusk)
-//   night 0 by day … 1 at night (stars, lit windows)
+// the kind of sky; this sets how light it is: a dawn from 5 to 7, full day until 17, a warm dusk to 20, night after
+// 21. day 0 at night … 1 in full day (sun and sky brightness)
+// warm how much of the low-sun colour is in it (peaks at dawn and dusk)
+// night 0 by day … 1 at night (stars, lit windows)
 export type Daylight={day:number;warm:number;night:number};
 const ramp=(x:number,a:number,b:number)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
 export function daylightOf(minutes:number):Daylight{

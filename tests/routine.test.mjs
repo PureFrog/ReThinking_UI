@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';
 const {routineOf, partOf, SPOTS, ROUTINE, MEET} = await load('core/routine');
 const {CHATS, chatOf} = await load('content/routine-lines');
-const {route} = await load('proto3d/places');
+const {route} = await load('garden/places');
 const none = {tori: [], moa: [], luon: []};
 
 test('a signal comes first, then luon waits at an arrived grade, then the day', () => {

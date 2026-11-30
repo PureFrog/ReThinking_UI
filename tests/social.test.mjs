@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {load} from './load-app.mjs';
-const S=await load('proto3d/social'),SV=await load('proto3d/server');
+const S=await load('garden/social'),SV=await load('garden/server');
 
 test('no server or no sign-in: the examples, said to be examples', async () => {
   assert.equal(await S.socialOn(), false);

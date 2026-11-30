@@ -1,7 +1,8 @@
 // code: the KRX code when known (지기 journal charts and grading, app/core/jigi/stocks.ts)
-// real: on real prices (core/real.ts): price is the real close on `date`, rate and lossDays follow the latest close (asOf)
+// real: on real prices (core/real.ts): price is the real close on `date`, rate and lossDays follow the latest close
+// (asOf)
 export type Holding={id:number;name:string;code?:string;kind:number;price:number;quantity:number;date:string;rate:number;plot:number;lossDays:number;real?:boolean;asOf?:string;virtual?:boolean/* a virtual stock bought with coins (core/virtual.ts) */};
-// vitalityDays: no journal for this long switches a tree's vitality off (ux-spec 2장, app/core/vitality.ts)
+// vitalityDays: no journal for this long switches a tree's vitality off
 export type Rules={oldDays:number;damageDays:number;vitalityDays?:number};
 // flip: turned the other way (11.9, the picture mirrored) · on: a lamp switched on
 export type Decoration={id:number;name:string;color:number;x:number;y:number;flip?:boolean;on?:boolean};
@@ -12,8 +13,8 @@ export const defaultRules:Rules={oldDays:180,damageDays:60,vitalityDays:30};
 // held days count to the demo's fixed day, or to today for a holding on real prices
 export const realToday=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
 export function heldDays(date:string,asOf=demoDate){return Math.max(0,Math.floor((Date.parse(asOf)-Date.parse(date))/86400000))}
-// Growth follows holding time; condition follows the mock return (and how long a deep loss lasted).
-// The thresholds stay the old ones: +10% inclusive glows, below -10% wilts, -20% or worse for damageDays is dead.
+// Growth follows holding time; condition follows the mock return (and how long a deep loss lasted). The thresholds
+// stay the old ones: +10% inclusive glows, below -10% wilts, -20% or worse for damageDays is dead.
 export const GROWTH=['seed','sprout','sapling','young','grand'] as const;
 export const GROWTH_NAMES={seed:'씨앗',sprout:'새싹',sapling:'어린 나무',young:'자란 나무',grand:'큰 나무'};
 export const GROWTH_DAYS=[0,7,30,90];// grand from rules.oldDays
@@ -32,7 +33,7 @@ export const initial:Holding[]=[
 {id:4,name:'현대차',kind:2,price:24000,quantity:10,date:'2025-12-01',rate:-24,plot:5,lossDays:90}];
 export const initialGifts:GiftBox[]=[{id:'welcome-parcel',sender:'luon',anonymous:true,item:'포근한 담요',x:5,y:6}];
 // Friends live in app/content/friends.ts (registry by id).
-// wall(a,b): true when the step from a to its neighbour b goes through a wall (the house walls, 13.7-5).
+// wall(a,b): true when the step from a to its neighbour b goes through a wall.
 export function route(start:{x:number;y:number},goal:{x:number;y:number},blocked:Set<string>,near=false,inMap:(x:number,y:number)=>boolean=(x,y)=>x>=0&&x<=16&&y>=0&&y<=14,wall:(a:{x:number;y:number},b:{x:number;y:number})=>boolean=()=>false){
  const key=(x:number,y:number)=>`${x},${y}`;const valid=(x:number,y:number)=>inMap(x,y)&&!blocked.has(key(x,y));
  let goals=near?[[goal.x-1,goal.y],[goal.x+1,goal.y],[goal.x,goal.y-1],[goal.x,goal.y+1]]:[[goal.x,goal.y]];goals=goals.filter(([x,y])=>valid(x,y)&&!wall({x,y},goal));if(!goals.length)return null;

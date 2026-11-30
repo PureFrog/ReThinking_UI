@@ -1,5 +1,5 @@
-// The market weather from the real KOSDAQ index (app/content/market.ts, 2026-11-23): the day's move and range from the
-// last bar on or before the day; a mock day (no bars, or before the first one) has no asOf.
+// The market weather from the real KOSDAQ index: the day's move and range from the last bar on or before the day; a
+// mock day (no bars, or before the first one) has no asOf.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';
@@ -8,7 +8,7 @@ const W=await load('core/weather');
 
 const bars=[
   {d:'2026-11-19',o:900,h:905,l:895,c:900},
-  {d:'2026-11-20',o:900,h:902,l:870,c:877.5},   // -2.5%, range 32/900 = 3.56%
+  {d:'2026-11-20',o:900,h:902,l:870,c:877.5},  // 2.5%, range 32/900 = 3.56%
 ];
 
 test('the move and range come from the last bar on or before the day', () => {

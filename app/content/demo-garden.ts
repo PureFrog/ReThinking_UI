@@ -1,8 +1,9 @@
-// The 3D garden's demo portfolio: every growth stage and every condition shows at least once (R2).
-// Real KRX names (지기 prototype list, app/core/jigi/stocks.ts) with mock numbers and mock prices. The capture onboarding (app/core/portfolio.ts) replaces these with the player's own.
+// The 3D garden's demo portfolio: every growth stage and every condition shows at least once. Real KRX names (지기
+// prototype list, app/core/jigi/stocks.ts) with mock numbers and mock prices. The capture onboarding
+// (app/core/portfolio.ts) replaces these with the player's own.
 import type {Holding,Condition,Growth} from '../core/model';
 import {stockOf} from '../core/jigi/stocks';
-// how many plots the 3D garden has (app/proto3d/Scene3D.tsx FARM)
+// how many plots the 3D garden has (app/garden/Scene3D.tsx FARM)
 export const GARDEN_PLOTS=18;// open at first: the farm's nine and the orchard's nine; more with land (app/core/land.ts openPlots)
 export const DEMO_HOLDINGS:Holding[]=[
   {id:1,name:'SK하이닉스',code:'000660',kind:0,price:165900,quantity:12,date:'2026-08-01',rate:12.4,plot:0,lossDays:0},
@@ -13,9 +14,9 @@ export const DEMO_HOLDINGS:Holding[]=[
   {id:6,name:'삼성전자',code:'005930',kind:1,price:74300,quantity:5,date:'2026-10-10',rate:-4.2,plot:5,lossDays:6},
   {id:7,name:'POSCO홀딩스',code:'005490',kind:0,price:410500,quantity:9,date:'2026-06-15',rate:-22.5,plot:6,lossDays:40},
 ];
-// 피드백 2026-11-22 "실제 종목 칸에는 코스닥 종목": the example garden a new player starts from (예시 정원으로 시작) holds
-// KOSDAQ120 names with the same shapes (dates, returns, plots) as above; the average price is set so today's mock
-// close shows the return. The ?demo garden above stays for the tests and the signals written for it.
+// the example garden a new player starts from (예시 정원으로 시작) holds KOSDAQ120 names with the same shapes (dates,
+// returns, plots) as above; the average price is set so today's mock close shows the return. The ?demo garden above
+// stays for the tests and the signals written for it.
 const K_NAMES=['136480','214150','095660','028300','319660','267980','095700'];
 export const DEMO_KOSDAQ:Holding[]=DEMO_HOLDINGS.map((h,i)=>{const k=stockOf(K_NAMES[i])!;
   return {...h,name:k.name,code:k.code,price:Math.max(50,Math.round(k.anchor/(1+h.rate/100)/50)*50)}});

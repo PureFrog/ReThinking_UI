@@ -1,9 +1,9 @@
-// 1번 LLM engine (port of 정균 fds_llm1/engine.py). One player has one conversation with 보리 and a small store:
-//   conv     recent messages, temporary state, visit count, the active detection talk and the queue of signals
-//   profile  the user JSON 보리 learns from the player's own words (design 5)
-//   events   stop-loss signals received (detection_events) · sessions: evidence-collection sessions · jobs: delivery jobs
-// Pure: the caller loads the store, passes the model call (and the receiver for delivery) in, and saves what comes back
-// (db/functions/bori-talk does that; tests pass a scripted model).
+// 1번 LLM engine (port of 정균 fds_llm1/engine.py). One player has one conversation with 보리 and a small store: conv
+// recent messages, temporary state, visit count, the active detection talk and the queue of signals profile the user
+// JSON 보리 learns from the player's own words (design 5)
+// events stop-loss signals received (detection_events) · sessions: evidence-collection sessions · jobs: delivery jobs
+// Pure: the caller loads the store, passes the model call (and the receiver for delivery) in, and saves what comes
+// back (db/functions/bori-talk does that; tests pass a scripted model).
 // Flow: receiveStopLossSignal → startNextPendingDetection (보리 opens the talk) → runTurn in elicitation mode until
 // finish (checked by rules) → a delivery job with the packet → runDeliveryWorker hands it to the analysis receiver,
 // and only its "persisted" receipt lets the raw quotes go.
@@ -40,23 +40,25 @@ export type TurnResult={session_id:string;mode:Mode;reply:({message_id:string}&R
   evidence_applied?:EvApplied[];evidence_rejected?:EvApplied[];elicitation_status?:string|null;finish_check?:string|null;delivery_request_id?:string|null;
   // for the ops log (source _log_turn): how long the model took and how many format/network errors there were
   llm_ms?:number;errors?:number;
-  // 탐지 모드(elicitation) 출력에만: 서버가 이 턴을 처리한 시각 (KST, 2026-11-23T14:05:12+09:00). 평상시 모드에는 없음
+  // 탐지 모드(elicitation) 출력에만: 서버가 이 턴을 처리한 시각. 평상시 모드에는 없음
   at?:string};
 export type Model=(messages:{role:'system'|'user'|'assistant';content:string}[],mode:Mode)=>Promise<string>;
 export type World={persona:Persona;registry:RegistryData;strategyTemplate:Record<string,unknown>;userTemplate:Record<string,unknown>;
   holdings:Holding[];news:News[];examples:Example[];now:()=>number;
-  // company files (app/content/llm1/companies.json, source data/seed/companies): COMPANY_CONTEXT for the talk about one stock
+  // company files (app/content/llm1/companies.json, source data/seed/companies): COMPANY_CONTEXT for the talk about
+  // one stock
   companies?:Record<string,Company>;
   // which model answers (ops log)
   modelName?:string};
 export type Company={company_id:string;name:string;industry:string;context_version:string|null}&Record<string,unknown>;
 
 const iso=(ms:number)=>new Date(ms+9*3600e3).toISOString().replace(/\.\d{3}Z$/,'+09:00');
-// 탐지 모드 출력에 찍는 시각 (사용자 요청 2026-11-23): elicitation 턴 결과에만 at
+// 탐지 모드 출력에 찍는 시각: elicitation 턴 결과에만 at
 const stamp=(mode:Mode,ms:number):{at?:string}=>mode==='elicitation'?{at:iso(ms)}:{};
 const plus=(ms:number,h:number)=>iso(ms+h*3600e3);
 const clone=<T,>(x:T):T=>JSON.parse(JSON.stringify(x));
-// id_prefix: a second character's conversation (루온, 'lu-') keeps its ids apart from 보리's (the analysis inbox keys on request_id)
+// id_prefix: a second character's conversation (루온, 'lu-') keeps its ids apart from 보리's (the analysis inbox keys on
+// request_id)
 const nextId=(conv:Conv,kind:string,prefix:string)=>{const c=(conv.counters??={});c[kind]=(c[kind]??0)+1;return (conv.id_prefix??'')+prefix+String(c[kind]).padStart(3,'0')};
 
 export function openSession(userId:string,persona:Persona,now:number,o:{sessionId?:string;idPrefix?:string}={}):Conv{
@@ -251,7 +253,8 @@ function remember(conv:Conv,cid:string|null|undefined,r:TurnResult){
 }
 
 // ============================================================ 탐지 모델 → 서버 입구 (손절 신호)
-// stocks: company ids (or {company_id, detail}). Held stocks only; one open signal per stock; queued, never cut into a talk
+// stocks: company ids (or {company_id, detail}). Held stocks only; one open signal per stock; queued, never cut into
+// a talk
 export function receiveStopLossSignal(storeIn:Store,w:World,stocks:(string|{company_id:string;detail?:unknown})[],o:{signalId?:string|null;signaledAt?:string;sourceModel?:string}={}){
   const store=clone(storeIn),accepted:string[]=[],rejected:{stock:string|null;reason:string}[]=[];
   const held=new Set(w.holdings.filter(h=>(h.status??'holding')==='holding').map(h=>h.company_id));
@@ -283,7 +286,7 @@ function openElicitation(store:Store,w:World,model:Model,ev:DetectionEvent,super
   c.pending_detection_events=(c.pending_detection_events??[]).filter(x=>x!==ev.event_id);ev.status='in_progress';
   return turn(store,w,model,'elicitation',null,store.sessions.at(-1)!,{spontaneous:true,notes:[`탐지 이벤트 ${ev.event_id} → 수집 세션 ${id} 시작`]});
 }
-// 사용자가 고른 종목으로 탐지 모드 열기 (/signal 종목명, 루온에게 종목 고르기; 2026-11-24). companyId는 보유 종목 코드여야 한다.
+// 사용자가 고른 종목으로 탐지 모드 열기. companyId는 보유 종목 코드여야 한다.
 // 같은 종목 대화가 이미 열려 있으면 그 대화를 이어 가고(멈춰 있으면 재개), 다른 종목 대화가 열려 있으면 그건 멈춰 두고 새로 연다.
 // 대기열에 같은 종목 신호가 있으면 그 신호로 연다. null: 보유 종목이 아님
 export async function signalStock(storeIn:Store,w:World,model:Model,companyId:string,o:{sourceModel?:string}={}):Promise<{store:Store;result:TurnResult}|null>{
@@ -310,9 +313,9 @@ export async function reopenForCorrection(storeIn:Store,w:World,model:Model,prio
   if(!ev)throw new Error('기존 요청의 탐지 이벤트 없음');
   return openElicitation(store,w,model,ev,priorRequestId);
 }
-// 보존기간 만료 (source expire_stale, design 9.1 expired, 10.3-5): a talk left unanswered for maxPendingDays closes
-// (its raw quotes go, an undelivered job expires, the signal is marked expired, 보리 goes back to daily talk); delivery
-// job records past their retention are dropped. Returns the ids it touched.
+// 보존기간 만료: a talk left unanswered for maxPendingDays closes (its raw quotes go, an undelivered job expires, the
+// signal is marked expired, 보리 goes back to daily talk); delivery job records past their retention are dropped.
+// Returns the ids it touched.
 export function expireStale(storeIn:Store,now:number):{store:Store;expired:string[]}{
   const store=clone(storeIn),out:string[]=[];
   for(const es of store.sessions){
@@ -351,9 +354,9 @@ export async function resumeElicitation(storeIn:Store,w:World,model:Model){
   return turn(store,w,model,'elicitation',null,es,{spontaneous:true,notes:['사용자 재개 의사 확인 → collecting']});
 }
 
-// ============================================================ 분석 단계 전달 (design 9.1, 9.3, 10.1, 10.3)
-// the receiver answers {request_id, payload_hash, status:'persisted'|'conflict'|...}; only a matching persisted receipt
-// lets the sender drop its copy of the quotes; failures retry 5s→30s→2m→10m→30m
+// ============================================================ 분석 단계 전달 (design 9.1, 9.3, 10.1, 10.3) the receiver
+// answers {request_id, payload_hash, status:'persisted'|'conflict'|...}; only a matching persisted receipt lets the
+// sender drop its copy of the quotes; failures retry 5s→30s→2m→10m→30m
 export type Receiver=(job:{request_id:string;payload_hash:string;payload:Packet;route:Job['route']})=>Promise<{request_id:string;payload_hash:string;status:string}>;
 const canon=(o:unknown):string=>Array.isArray(o)?'['+o.map(canon).join(',')+']':o&&typeof o==='object'?'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canon((o as Record<string,unknown>)[k])).join(',')+'}':JSON.stringify(o);
 export async function sha256Json(o:unknown){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canon(o)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}

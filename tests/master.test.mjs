@@ -1,5 +1,5 @@
-// The master account (core/master.ts, db/migrations/008_master.sql): every wardrobe piece and trust stage open for this
-// visit only; coins are topped up to MASTER.coins (the app does it after every spend).
+// The master account (core/master.ts, db/migrations/008_master.sql): every wardrobe piece and trust stage open for
+// this visit only; coins are topped up to MASTER.coins (the app does it after every spend).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';

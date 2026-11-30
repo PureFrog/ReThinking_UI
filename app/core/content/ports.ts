@@ -1,7 +1,7 @@
-// The content side of 오늘의 관측소 (daily_quest_design v1, 7장): every outside source sits behind one port, and each
-// port has a fixture and a live implementation with the same contract. Daily play never calls these — it reads checked,
-// version-fixed packs. Only the content tools (tools/content) and the editor call them, on the server, with keys from
-// the server's secrets; the browser never sees a provider key or a raw response.
+// The content side of 오늘의 관측소: every outside source sits behind one port, and each port has a fixture and a live
+// implementation with the same contract. Daily play never calls these — it reads checked, version-fixed packs. Only
+// the content tools (tools/content) and the editor call them, on the server, with keys from the server's secrets; the
+// browser never sees a provider key or a raw response.
 // Times: eventAt (when it happened), publishedAt (when anyone could know it), fetchedAt (when we got it) stay apart;
 // a scene may show only what was published by its asOf (pipeline.ts).
 
@@ -12,7 +12,8 @@ export type SourceRef={sourceId:string;kind:'filing'|'holding'|'price'|'action'|
   title:string;publisher:string|null;url:string|null;eventAt:string|null;publishedAt:string;fetchedAt:string;version:number;license:License;hash:string};
 
 // ── filings (SEC submissions + companyfacts; FilingsProvider · SEC_USER_AGENT) ─────────────────────────────────────
-// a fact as reported in one filing: later restatements are other facts with a later filedAt, never overwriting this one
+// a fact as reported in one filing: later restatements are other facts with a later filedAt, never overwriting this
+// one
 export type FilingFact={concept:string;label:string;unit:string;value:number;start:string|null;end:string;fy:number|null;fp:string|null;
   form:string;accession:string;filedAt:string;kind:'actual'|'estimate'};
 export type Filing={accession:string;form:string;filedAt:string;acceptedAt:string|null;periodEnd:string|null;issuerCik:string;url:string;amendment:boolean};
@@ -34,11 +35,12 @@ export type CorporateAction={instrumentId:string;kind:'split'|'dividend';exDate:
 export interface PricesProvider{readonly id:string;series(q:{instrumentId:string;exchange:string;from:string;to:string}):Promise<PriceSeries>}
 export interface ActionsProvider{readonly id:string;actions(q:{instrumentId:string;from:string;to:string}):Promise<CorporateAction[]>}
 
-// ── news, macro, policy (NewsProvider · NEWS_API_KEY, MacroProvider · MACRO_API_KEY, PolicyProvider · POLICY_SOURCE_URL)
-// news without a body licence keeps title and metadata only; reprints of one story point at it (dupOf)
-// summary: the publisher's own excerpt from its feed (RSS <description>, an API's summary field), plain text, cut short
-// (core/content/live/rss.ts excerpt). Shown under the headline (사용자 결정 2026-11-22); the body is never kept without
-// a licence. null when the feed gives none.
+// ── news, macro, policy (NewsProvider · NEWS_API_KEY, MacroProvider · MACRO_API_KEY, PolicyProvider ·
+// POLICY_SOURCE_URL) news without a body licence keeps title and metadata only; reprints of one story point at it
+// (dupOf)
+// summary: the publisher's own excerpt from its feed (RSS <description>, an API's summary field), plain text, cut
+// short (core/content/live/rss.ts excerpt). Shown under the headline; the body is never kept without a licence. null
+// when the feed gives none.
 export type NewsItem={id:string;title:string;publisher:string;publishedAt:string;updatedAt:string|null;url:string;usage:'metadata-only'|'full';entities:string[];dupOf:string|null;summary?:string|null};
 // a value as first released (vintage): later revisions are other points, never written over it
 export type MacroPoint={series:string;period:string;value:number;unit:string;vintage:string;releasedAt:string};

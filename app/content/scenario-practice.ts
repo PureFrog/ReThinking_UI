@@ -1,4 +1,4 @@
-// 시나리오 퀘스트 · 가상 연습판 01 (PM 설계 "시나리오 퀘스트 상세 설계" 2026-11-22, 1장 가상 판 예시와 13장 첫 발행 목표).
+// 시나리오 퀘스트 · 가상 연습판 01.
 // 거장 한 명, 원칙 하나, 종목 하나인 레벨 1 판. 회사·신문·숫자는 모두 지어낸 연습용이며, 거장 본문은 편집 해설 시안이지
 // 직접 인용이 아니다. 실제 판(13F 쌍·당시 기사·동결 시세)은 같은 모양으로 이 자리에 들어온다.
 
@@ -12,7 +12,7 @@ export type SqTurn={
   printed:{target:string;when:string;base:string}; // L1: target and time are printed for the player
   facts:string[];          // words of this turn's facts (the stand-in grader looks for them)
   numbers:string[];        // the numbers in this turn's papers
-  applies:string;          // where the principle meets this turn (for the feedback page)
+  applies:string;  // where the principle meets this turn
   actual:{value:number|null;note:string}; // the target's measured change vs the base (%), null = 판정 보류
 };
 export type SqPack={

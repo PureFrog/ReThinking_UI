@@ -1,6 +1,6 @@
 # A whole-figure picture of one character model, for mockups and the UI (transparent background, workbench like
 # tools/blender/faces.py).
-#   blender -b --factory-startup --python tools/blender/portrait.py -- <model.glb> <out.png> [size]
+# blender -b --factory-startup --python tools/blender/portrait.py -- <model.glb> <out.png> [size]
 import bpy, os, sys
 from mathutils import Vector
 

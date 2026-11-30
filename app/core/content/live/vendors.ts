@@ -1,13 +1,13 @@
-// Live adapters for the sources whose vendor is not chosen yet (design 7: "나머지 공급사는 계약 전 교체 가능한 후보").
-// Each reads ITS_BASE_URL (+ its key) and expects our normalized JSON below; when a vendor is signed, give the adapter
-// a `map` that turns that vendor's reply into this shape — nothing downstream changes. Replies are checked field by
-// field; a wrong shape is refused, never half-used.
-//   prices   GET {MARKET_DATA_URL}/bars?instrument=&exchange=&from=&to=        → PriceSeries        (MARKET_DATA_KEY)
-//   actions  GET {CORPORATE_ACTIONS_URL}/actions?instrument=&from=&to=         → CorporateAction[]  (CORPORATE_ACTIONS_KEY)
-//   news     GET {NEWS_API_URL}/search?entity=&since=&until=&cursor=           → {items,cursor}     (NEWS_API_KEY)
-//   macro    GET {MACRO_API_URL}/series/<id>?asOf=                             → MacroPoint[]       (MACRO_API_KEY)
-//   policy   GET {POLICY_SOURCE_URL}?jurisdiction=&from=&to=                   → PolicyEvent[]
-//   mentors  GET {SUPABASE_URL}/rest/v1/mentors|principles (the editor's registry, service key on the content server)
+// Live adapters for the sources whose vendor is not chosen yet (design 7: "나머지 공급사는 계약 전 교체 가능한 후보"). Each reads
+// ITS_BASE_URL (+ its key) and expects our normalized JSON below; when a vendor is signed, give the adapter a `map`
+// that turns that vendor's reply into this shape — nothing downstream changes. Replies are checked field by field; a
+// wrong shape is refused, never half-used.
+// prices GET {MARKET_DATA_URL}/bars?instrument=&exchange=&from=&to= → PriceSeries (MARKET_DATA_KEY) actions GET
+// {CORPORATE_ACTIONS_URL}/actions?instrument=&from=&to= → CorporateAction (CORPORATE_ACTIONS_KEY) news GET
+// {NEWS_API_URL}/search?entity=&since=&until=&cursor= → {items,cursor} (NEWS_API_KEY) macro GET
+// {MACRO_API_URL}/series/<id>?asOf= → MacroPoint (MACRO_API_KEY) policy GET
+// {POLICY_SOURCE_URL}?jurisdiction=&from=&to= → PolicyEvent mentors GET {SUPABASE_URL}/rest/v1/mentors|principles
+// (the editor's registry, service key on the content server)
 import {ProviderError,type ActionsProvider,type CorporateAction,type Ctx,type MacroPoint,type MacroProvider,type Mentor,type NewsItem,type NewsProvider,
   type PhilosophySource,type PolicyEvent,type PolicyProvider,type PriceSeries,type PricesProvider,type Principle} from '../ports';
 import {need,request} from './http';

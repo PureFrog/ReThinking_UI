@@ -1,10 +1,10 @@
 // 보리, the guinea pig friend (tools/blender/analysts.py bori.glb): not an analyst. Comes over when the garden opens
-// and starts the talk from what is going on in my garden today; sometimes just chats. Free talk with the LLM comes with
-// the server (docs/server.md); until then these lines and a few quick replies.
+// and starts the talk from what is going on in my garden today; sometimes just chats. Free talk with the LLM comes
+// with the server; until then these lines and a few quick replies.
 // Voice: quick, warm, a little nosy, 반말. Never tells anyone to buy or sell, never calls a price.
 export const FRIEND={id:'bori',name:'보리',role:'마을 안내 · 먼저 말 거는 동반자'} as const;
-// 보리's faces (tools/blender/analysts.py bori_faces, docs/mockups/bori-faces.html): the talk server picks one per line
-// (persona_bori.json allowed_emotions); anything else shows as neutral. The small talk's openers pick by topic.
+// 보리's faces: the talk server picks one per line (persona_bori.json allowed_emotions); anything else shows as
+// neutral. The small talk's openers pick by topic.
 export const BORI_FACES=['neutral','curious','concerned','happy','thinking','playful','tired'] as const;
 export type BoriFace=typeof BORI_FACES[number];
 export const FRIEND_FACE={of:(e:string):BoriFace=>(BORI_FACES as readonly string[]).includes(e)?e as BoriFace:'neutral',
@@ -14,7 +14,8 @@ export type FriendTopic='grades'|'signal'|'chat';
 
 const pick=(list:string[],seed:string)=>{let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return list[h%list.length]};
 // 보리 (npc_personas v3 npc_bori): calm, warm 반말, one or two sentences, the point first and one question at a time;
-// opens on a small change instead of a set greeting; a signal goes name → what was seen → one question, never a verdict
+// opens on a small change instead of a set greeting; a signal goes name → what was seen → one question, never a
+// verdict
 const hello=(hour:number)=>hour<11?'있잖아, 아침 공기가 차다.':hour<17?'있잖아,':hour<21?'있잖아, 해 지는 쪽 하늘 봤어?':'있잖아, 아직 안 잤구나.';
 
 // what 보리 says first, and what it is about (so the reply buttons fit); short is the bubble over its head
@@ -46,8 +47,8 @@ export function friendReplies(topic:FriendTopic,seed:string):FriendReply[]{
     {label:'수다 떨자',answer:small,go:null}];
 }
 
-// Free talk with 보리 through the LLM (db/functions/friend-chat, OpenAI). The prompt is built here so the server and the
-// tests share it; whatever comes back passes friendSafe before anyone sees it.
+// Free talk with 보리 through the LLM (db/functions/friend-chat, OpenAI). The prompt is built here so the server and
+// the tests share it; whatever comes back passes friendSafe before anyone sees it.
 export const FRIEND_TALK={maxIn:200/* characters a player may send */,history:10/* lines of the talk sent along */,perDay:30/* answers a day */};
 export type TalkLine={who:'bori'|'me';text:string};
 export function friendPrompt(c:FriendCtx,history:TalkLine[],message:string):{role:'system'|'user'|'assistant';content:string}[]{

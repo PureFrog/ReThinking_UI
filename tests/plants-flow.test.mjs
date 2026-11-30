@@ -1,5 +1,5 @@
-// Feedback 11-17: the 꽃집's planting rules (core/plants.ts) and the journal's one line on the stock's flow
-// (core/jigi/flow.ts: only what the bars show, no calls on what comes next).
+// the 꽃집's planting rules (core/plants.ts) and the journal's one line on the stock's flow (core/jigi/flow.ts: only
+// what the bars show, no calls on what comes next).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';

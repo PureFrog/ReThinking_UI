@@ -1,5 +1,4 @@
-// 오늘 퀘스트 change every day (core/today.ts questsFor, 피드백 2026-11-26): one from each group, the same all day,
-// never the same three two days running.
+// 오늘 퀘스트 change every day: one from each group, the same all day, never the same three two days running.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';

@@ -1,14 +1,12 @@
 # The rethinking logo as a game title: chunky extruded letters (Luckiest Guy, Apache 2.0, tools/blender/fonts/), a
-# round bevel, a glossy top-to-bottom gradient on the faces, darker sides, a dark outline (inverted hull), letters that
-# bounce off the baseline, a sprout on the first i, and the ? / ! mark in seal red. Re-run to change it.
-#
-#   blender -b --factory-startup --python tools/blender/logo.py -- <out dir>
-#
-# Writes, all 1800x640 with a transparent background, from one camera so the layers stack exactly:
-#   logo.png          rethinking!      (the end state)
-#   logo-q.png        rethinking?
-#   layer-<k>.png     one layer each: the letters r0 e1 t2 h3 i4 n5 k6 i7 n8 g9, q (?), bang (!), sprout
-#   layers.json       each layer's box in pixels (for the animation: rt? → rethinking → !)
+# round bevel, a glossy top-to-bottom gradient on the faces, darker sides, a dark outline (inverted hull), letters
+# that bounce off the baseline, a sprout on the first i, and the ? / ! mark in seal red. Re-run to change it.
+# blender -b --factory-startup --python tools/blender/logo.py -- <out dir>
+# Writes, all 1800x640 with a transparent background, from one camera so the layers stack exactly: logo.png
+# rethinking! (the end state)
+# logo-q.png rethinking?
+# layer-<k>.png one layer each: the letters r0 e1 t2 h3 i4 n5 k6 i7 n8 g9, q (?), bang (!), sprout layers.json each
+# layer's box in pixels (for the animation: rt? → rethinking → !)
 import bpy, bmesh, json, math, os, sys
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
@@ -126,7 +124,8 @@ def letter(ch, name, size=1.0):
 
 # The mark as a thick rod that bends: the ? is a straight stem, then a hook that first kinks right, then turns left
 # over the top and down; ! is the same rod with no bend. Frames scale the bend by (1 - t), so the length stays and the
-# hook visibly unbends (t past 1 bends it slightly the other way, a little spring). A glyph from the font cannot morph.
+# hook visibly unbends (t past 1 bends it slightly the other way, a little spring). A glyph from the font cannot
+# morph.
 MARK_LEN = 1.0       # rod length (set from the cap height below)
 MR = 0.135           # rod radius (as stout as the letters' strokes)
 
@@ -195,7 +194,8 @@ for i, ch in enumerate(WORD):
     layers[f'{i}'] = ob
     x += w * 0.93
 # the mark after the word, a bit bigger, leaning
-# the ? → ! morph: t per frame, with a little overshoot past straight and back (layers m0..m7); q and bang are its ends
+# the ? → ! morph: t per frame, with a little overshoot past straight and back (layers m0..m7); q and bang are its
+# ends
 MORPH = [0, 0.18, 0.4, 0.62, 0.82, 1.0, 1.1, 0.97]
 bpy.context.view_layer.update()
 CAP = max(v.co.y for v in layers['2'].data.vertices)
@@ -257,8 +257,8 @@ for k in layers:
 json.dump({'size': [W, H], 'morph': [f'm{i}' for i in range(len(MORPH))], 'layers': {k: box(o) for k, o in layers.items()}},
           open(os.path.join(OUT, 'layers.json'), 'w'), indent=1)
 
-# ── the app icon: RT! with the sprout on the T, on a full-bleed paper ground (store icon), and the same letters alone,
-# smaller, for Android's adaptive icon foreground (it must sit inside the middle 66%)
+# ── the app icon: RT! with the sprout on the T, on a full-bleed paper ground (store icon), and the same letters
+# alone, smaller, for Android's adaptive icon foreground (it must sit inside the middle 66%)
 for o in layers.values(): o.hide_render = True
 icon = {}
 ix = 0.0

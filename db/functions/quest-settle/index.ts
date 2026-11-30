@@ -1,20 +1,21 @@
 // Supabase edge function (Deno): settles a 오늘의 관측소 run (daily_quest_design 6·7·8·10, db/migrations/008, 009).
-//   1. who: the player's own JWT; private test: only players who entered an invite code (like bori-talk)
-//   2. replay: app/core/game/daily/server.ts on the same pack (the bundled sample, or a published pack from `packs`) —
-//      the course order (no skipping), the day (KST; finished late = practice), every scene's fields and choice; the
-//      client's own scores are never read
-//   3. judge: with LLM_API_KEY the Toulmin judge (core/content/llm-tasks.ts, its reply checked by the server; one stored
-//      assessment per input, so asking again cannot buy a better score). If the model cannot answer, the run is kept
-//      as pending: returns shown now, 일지 점수·순위·XP '평가 중' until `result` grades it. Without a key: the trial judge.
-//   4. record: quest_runs (once per run id) and, for the player's first scored run of that day/pack/quest, one
-//      quest_awards row; the finished run unlocks the next quest even while its assessment waits
-//   5. profile: investor_progress = the ledger folded, written into llm1_docs 'profile' only if the stored revision is
-//      still the one read (PATCH … doc->>revision=eq.N); on a miss it reads again and retries. No profile yet → template.
-// actions: settle {run, quest, pack, version, day, decisions[]} · result {run}  (a pending run: try the judge again)
-//          progress {} (investor_progress + quests finished on the server) · ranking {daily_id} (scored ranked runs)
+// 1. who: the player's own JWT; private test: only players who entered an invite code (like bori-talk)
+// 2. replay: app/core/game/daily/server.ts on the same pack (the bundled sample, or a published pack from `packs`) —
+// the course order (no skipping), the day (KST; finished late = practice), every scene's fields and choice; the
+// client's own scores are never read
+// 3. judge: with LLM_API_KEY the Toulmin judge (core/content/llm-tasks.ts, its reply checked by the server; one
+// stored assessment per input, so asking again cannot buy a better score). If the model cannot answer, the run is
+// kept
+// as pending: returns shown now, 일지 점수·순위·XP '평가 중' until `result` grades it. Without a key: the trial judge.
+// 4. record: quest_runs (once per run id) and, for the player's first scored run of that day/pack/quest, one
+// quest_awards row; the finished run unlocks the next quest even while its assessment waits
+// 5. profile: investor_progress = the ledger folded, written into llm1_docs 'profile' only if the stored revision is
+// still the one read (PATCH … doc->>revision=eq.N); on a miss it reads again and retries. No profile yet → template.
+// actions: settle {run, quest, pack, version, day, decisions} · result {run} (a pending run: try the judge again)
+// progress {} (investor_progress + quests finished on the server) · ranking {daily_id} (scored ranked runs)
 // Build: node tools/build-functions.mjs quest-settle. Secrets: LLM_API_KEY (+ LLM_BASE_URL, MODEL_JUDGE) to turn the
-// Toulmin judge on; SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are given. Not deployed from here.
-// deno-lint-ignore-file no-explicit-any
+// Toulmin judge on; SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are given. Not deployed from here. deno-lint-ignore-file
+// no-explicit-any
 import {replaySubmission,finishRun,toulminJudge,extractForecasts,progressFromAwards,withProgress,type Submission,type GradeCache} from '../../../app/core/game/daily/server';
 import {settlePending,summaryOf} from '../../../app/core/game/daily/settle';
 import {checkExplain,EXPLAIN_SCHEMA,EXPLAIN_SYSTEM} from '../../../app/core/content/llm-tasks';
@@ -93,8 +94,9 @@ Deno.serve(async(req:Request)=>{
 
   if(b.action==='progress'){await grantClosedDays();return json({progress:progressFromAwards(await ledger()),finished:[...new Set(await finishedQuests())],grants:await myGrants()})}
   if(b.action==='ranking'){const id=String(b.daily_id??'').slice(0,80);if(!id)return json({error:'bad-request'},400);
-    // one cohort: the same day, pack and quest (so the same level, in the daily id) and the same judge version — trial
-    // and Toulmin scores are never ranked together; sorted by the asked measure, 50 a page (cursor = the next offset)
+    // one cohort: the same day, pack and quest (so the same level, in the daily id) and the same judge version —
+    // trial and Toulmin scores are never ranked together; sorted by the asked measure, 50 a page (cursor = the next
+    // offset)
     const gv=String((b as any).grade_version??'').slice(0,40),metric=(b as any).metric==='excess'?'excess':'journal',offset=Math.max(0,Number((b as any).cursor)||0);
     const rows=(await get(`quest_runs?daily_id=eq.${encodeURIComponent(id)}&mode=eq.ranked&assessment=eq.scored${gv?`&grade_version=eq.${encodeURIComponent(gv)}`:''}&select=player_id,journal,excess&order=${metric}.desc&limit=51&offset=${offset}`)) as any[];
     const more=rows.length>50;rows.splice(50);

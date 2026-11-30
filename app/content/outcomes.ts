@@ -1,9 +1,9 @@
-// What a stock did after a judgment, for grading (app/core/judgment.ts). A stock on real prices (a holding put in from
-// the KRX names, price_daily) is graded on its real closes: from the last close on or before the judgment day to the
-// last close on or before the mark day, once a close on or after the mark day is in (until then the grade waits).
+// What a stock did after a judgment, for grading (app/core/judgment.ts). A stock on real prices (a holding put in
+// from the KRX names, price_daily) is graded on its real closes: from the last close on or before the judgment day to
+// the last close on or before the mark day, once a close on or after the mark day is in (until then the grade waits).
 // Everything else (the demo garden, typed-in mock stocks) keeps the mock: a fixed drift per demo holding (so the
-// flagged ones mostly kept falling, and one flag turns out wrong) plus a small steady wobble, or a made-up drift from a
-// hash of the holding id. The grading rules do not change.
+// flagged ones mostly kept falling, and one flag turns out wrong) plus a small steady wobble, or a made-up drift from
+// a hash of the holding id. The grading rules do not change.
 import {shiftDay,type Judgment,type Mark} from '../core/judgment';
 import type {Holding} from '../core/model';
 import {bars,isReal,type Bar} from '../core/jigi/stocks';

@@ -1,5 +1,5 @@
-// 처분효과 (증권사 멘토링 2026-11-22, 1.7; app/core/recheck.ts · app/content/recheck.ts): in the 3D garden the days held
-// change nothing on the tree, and the card asks a gain and a loss the same question.
+// 처분효과: in the 3D garden the days held change nothing on the tree, and the card asks a gain and a loss the same
+// question.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';

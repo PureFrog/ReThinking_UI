@@ -1,5 +1,5 @@
-// 1번 LLM field registry (port of 정균 fds_llm1/registry.py): profile path → value type, and value checks
-// (design 5.3, 5.5). Data: app/content/llm1/field_registry.json (copied as is).
+// 1번 LLM field registry (port of 정균 fds_llm1/registry.py): profile path → value type, and value checks (design 5.3,
+// 5.5). Data: app/content/llm1/field_registry.json (copied as is).
 export type ValueType='text'|'quantity'|'age';
 export type Resolved={path:string;valueType:ValueType;kind:'static'|'concept'|'company_view'|'strategy';companyId?:string;strategyId?:string|null;relPath?:string};
 export class PathError extends Error{}

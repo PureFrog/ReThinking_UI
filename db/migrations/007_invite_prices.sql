@@ -1,8 +1,6 @@
--- 007: 입장코드와 실제 시세 (2026-11-17, private test: the app works only for signed-in players who entered an invite
--- code; prices are real KRX daily bars uploaded from the team PC). Run once in Supabase → SQL Editor after 006.
---
+-- 007: 입장코드와 실제 시세. Run once in Supabase → SQL Editor after 006.
 -- invite_codes: the codes you hand out (add rows in Table Editor: code, note, max_uses). invite_uses: who came in
--- with which code. Players never read either table; they call redeem_invite(code) once and has_invite() after.
+-- with which code. Players never read either table; they call redeem_invite(code) once and has_invite after.
 create table if not exists invite_codes (
   code        text primary key check (length(code) between 4 and 32),
   note        text,
@@ -42,8 +40,8 @@ revoke all on function public.redeem_invite(text) from public, anon;
 grant execute on function public.redeem_invite(text) to authenticated;
 
 -- KRX names for the stock search (latest trading day, all of KOSPI and KOSDAQ) and daily bars for the stocks the app
--- needs (tools/prices/push_prices.py: top 300 by market value, the 12 journal stocks, every stock in a player's garden).
--- Uploaded with the service key; only invited players can read them.
+-- needs (tools/prices/push_prices.py: top 300 by market value, the 12 journal stocks, every stock in a player's
+-- garden). Uploaded with the service key; only invited players can read them.
 create table if not exists stock_names (
   code        text primary key,
   name        text not null,

@@ -1,12 +1,11 @@
-// The server side of 오늘의 관측소 (daily_quest_design 8·10), pure so the edge function and the tests run the same code
-// the app does. The client sends what it wrote and chose; the server replays it on the same pack with the same rules
-// and keeps only what it computes — the client's own score or XP is never read.
-//   verifySubmission  replay + checks: pack and version, the course order (no skipping), the day, every scene's fields
-//                     and choice. Ranked = the player's first settled run of that (day, pack, quest); after the day,
-//                     practice.
-//   progressFromAwards  investor_progress is derived from the award ledger, never stored on its own authority
-//   withProgress / mergeProgress  writing it into the profile v5.0 doc (revision-conditional), and keeping it when
-//                     보리's talk saves a profile it read before an award landed
+// The server side of 오늘의 관측소 (daily_quest_design 8·10), pure so the edge function and the tests run the same code the
+// app does. The client sends what it wrote and chose; the server replays it on the same pack with the same rules and
+// keeps only what it computes — the client's own score or XP is never read.
+// verifySubmission replay + checks: pack and version, the course order (no skipping), the day, every scene's fields
+// and choice. Ranked = the player's first settled run of that (day, pack, quest); after the day, practice.
+// progressFromAwards investor_progress is derived from the award ledger, never stored on its own authority
+// withProgress / mergeProgress writing it into the profile v5.0 doc (revision-conditional), and keeping it when 보리's
+// talk saves a profile it read before an award landed
 import {blankFields,defOf,DIRS,FRACTIONS,SHIFTS,structured,award,blankProgress,decide,dailyIdOf,setDraft,setPick,setStage,startRun,type Award,type DailyPack,type DailyRun,type Fields,type Fraction,type InvestorProgress,type QuestId} from './model';
 import {settle} from './settle';
 import {TRIAL_JUDGE,precomputedJudge,type Judge} from './judge';
@@ -22,7 +21,7 @@ export type Submission={run:string;quest:QuestId;pack:string;version:number;day:
 // finishedOn: the KST day each finished quest was finished on (one new request a day)
 export type ServerState={finishedQuests:string[];awards:Award[];finishedOn?:{quest:string;day:string}[]};
 export type Verified={ok:true;run:DailyRun;award:Award|null;progress:InvestorProgress}|{ok:false;error:string};
-const TEXT_MAX=600,FRACS:Fraction[]=FRACTIONS.map(f=>f.id);// the offered choices only (feedback F4)
+const TEXT_MAX=600,FRACS:Fraction[]=FRACTIONS.map(f=>f.id);  // the offered choices only
 const text=(v:unknown)=>typeof v==='string'?v.slice(0,TEXT_MAX):'';
 // a picked target or period: an id from the scene's list (decide checks it is one of them)
 const pickId=(v:unknown)=>typeof v==='string'&&/^[A-Za-z0-9-]{1,24}$/.test(v)?v:null;
@@ -91,8 +90,7 @@ export function mergeProgress<T extends ProfileLike>(ours:T,latest:ProfileLike|n
 }
 
 // the Toulmin judge (design 6·7) over a replayed run: one assessment per scene, keyed by its input so the same words
-// always get the same grades (a stored grade is reused, never re-asked); throws when the model cannot give a valid
-// answer, and the run waits as pending
+// always get the same grades; throws when the model cannot give a valid answer, and the run waits as pending
 export type GradeCache={get(key:string):Promise<DimGrade[]|null>;put(key:string,dims:DimGrade[],model:string):Promise<void>};
 export async function toulminJudge(llm:LLMProvider,pack:DailyPack,run:DailyRun,cache:GradeCache,onRefuse?:OnRefuse):Promise<Judge>{
   const q=defOf(run),byScene:Record<string,DimGrade[]>={};

@@ -1,12 +1,12 @@
-// The player's holdings come from a capture of their brokerage screen (onboarding, ux-spec 8장; the user's choice).
-// Signed in, the picture is read for real by the server (proto3d/supabase.ts readCapture → OpenAI vision, rules in
-// core/capture.ts). Without an account this mock stands in: it never looks at the picture, the picture stays in the
-// browser, and the screen says the result is an example.
+// The player's holdings come from a capture of their brokerage screen. Signed in, the picture is read for real by the
+// server (garden/supabase.ts readCapture → OpenAI vision, rules in core/capture.ts). Without an account this mock
+// stands in: it never looks at the picture, the picture stays in the browser, and the screen says the result is an
+// example.
 import type {ReadHolding} from '../core/capture';
 export type {ReadHolding};
 export type PortfolioReader={read(file:Blob):Promise<ReadHolding[]>};
 
-// What the mock capture "shows" (피드백 2026-11-23 "코스피 종목이 나와"): four KOSDAQ120 names, the only market we use.
+// What the mock capture "shows": four KOSDAQ120 names, the only market we use.
 export const MOCK_CAPTURE:ReadHolding[]=[
  {name:'클래시스',rate:12.4,quantity:12,price:52000},
  {name:'네오위즈',rate:7.2,quantity:8,price:34000},

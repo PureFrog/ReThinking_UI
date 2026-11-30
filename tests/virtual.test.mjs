@@ -1,4 +1,4 @@
-// 게임 구성 2026-11-20: coins in 원, the 가상 종목 밭 (core/virtual.ts), real stocks only in the 밭 (core/land.ts fieldPlots)
+// coins in 원, the 가상 종목 밭 (core/virtual.ts), real stocks only in the 밭 (core/land.ts fieldPlots)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';
@@ -28,7 +28,7 @@ test('buying whole shares with enough coins into a free plot; a second buy avera
   assert.ok(V.quote('005930','2026-11-20').price>0);
 });
 
-// 2026-11-23: real closes for virtual stocks (kept apart from the journals' bars) and lots that keep their own prices
+// real closes for virtual stocks (kept apart from the journals' bars) and lots that keep their own prices
 const K2=await load('core/jigi/stocks');
 function realSeries(from,closes){const out=[];let t=Date.parse(from+'T00:00:00Z');
   for(const c of closes){while([0,6].includes(new Date(t).getUTCDay()))t+=864e5;out.push({d:new Date(t).toISOString().slice(0,10),o:c,h:c,l:c,c});t+=864e5}

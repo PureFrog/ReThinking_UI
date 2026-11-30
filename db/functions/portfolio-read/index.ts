@@ -1,7 +1,7 @@
 // Supabase edge function (Deno): reads the holdings off a brokerage screenshot (app/core/capture.ts, OpenAI vision).
 // Signed-in players only; counted in llm_take with the other AI calls (db/migrations/003_jigi.sql). The picture is
 // not stored anywhere: it is sent to OpenAI once and dropped. Only names and the numbers beside them come back.
-// Build one pasteable file: node tools/build-functions.mjs portfolio-read  →  db/functions/portfolio-read/bundle.js
+// Build one pasteable file: node tools/build-functions.mjs portfolio-read → db/functions/portfolio-read/bundle.js
 // Secrets (Supabase → Edge Functions → Secrets): OPENAI_API_KEY, optional OPENAI_VISION_MODEL. Never in the repo.
 // deno-lint-ignore-file no-explicit-any
 import {chatBody,VISION_DEFAULT} from '../../../app/core/llmModel';

@@ -1,7 +1,7 @@
--- 004: 보리 대화 (정균 1번 LLM, ported to db/functions/bori-talk). Run once in Supabase → SQL Editor after 003.
--- One row per player and collection: 'conversation' (recent messages, temporary state, visit count) and 'profile'
--- (the user JSON 보리 learns from the player's own words — design 5). Only the function (service role) writes them;
--- the player can read their own profile (to see and delete what 보리 remembers).
+-- 004: 보리 대화 (정균 1번 LLM, ported to db/functions/bori-talk). Run once in Supabase → SQL Editor after 003. One row per
+-- player and collection: 'conversation' (recent messages, temporary state, visit count) and 'profile' (the user JSON
+-- 보리 learns from the player's own words — design 5). Only the function (service role) writes them; the player can
+-- read their own profile (to see and delete what 보리 remembers).
 create table if not exists llm1_docs (
   player_id   uuid not null references players(id) on delete cascade,
   coll        text not null check (coll in ('conversation','profile')),

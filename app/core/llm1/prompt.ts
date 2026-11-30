@@ -1,13 +1,13 @@
 // 1번 LLM prompt assembly (port of 정균 fds_llm1/prompts.py, design 11, 12).
 // system = 공통 지침 + 페르소나(운영 설정) + 표정 + 모드 지침 + 출력 계약 + 경로 레지스트리 + 단위
-// user   = 각 입력 객체를 JSON으로 넣은 데이터 블록 (사용자·외부 데이터)
-// For OpenAI's prompt cache the system message stays the same between turns of one player (it only changes when a
-// new strategy id appears), so most of it is billed at the cached rate.
+// user = 각 입력 객체를 JSON으로 넣은 데이터 블록 (사용자·외부 데이터)
+// For OpenAI's prompt cache the system message stays the same between turns of one player (it only changes when a new
+// strategy id appears), so most of it is billed at the cached rate.
 import {COMMON,DAILY,ELICITATION,OUTPUT_SCHEMA} from '../../content/llm1/prompts';
 import type {RegistryData} from './registry';
 
 const j=(o:unknown)=>JSON.stringify(o,null,1);
-// 피드백 2026-11-26 "할 말 없는데 억지로 이어가, 시적·추상적 말투": plain words, and a talk that may end itself
+// plain words, and a talk that may end itself
 const CLOSING='[말투와 대화 마무리]\n쉬운 말로 한두 문장. 시적인 표현, 비유, 억지 감동이나 감성 문구는 쓰지 않는다.\n사용자가 맞장구나 인사만 하거나(응, 그치, 알겠어, 고마워 등) 더 나눌 얘기가 없으면 새 화제를 꺼내지 말고 짧게 인사한 뒤 reply.text 맨 끝에 ⟨끝⟩ 을 붙인다. 그러면 대화가 끝난다.';
 export function pathRegistryForPrompt(reg:RegistryData,userJson:Record<string,unknown>){
   const strategies=Object.keys((((userJson.investment_philosophy as Record<string,unknown>)??{}).strategies as Record<string,unknown>)??{});
@@ -35,8 +35,8 @@ export function buildMessages(ci:CallInput,reg:RegistryData,allowedEmotions:stri
   return [{role:'system' as const,content:system},{role:'user' as const,content:user}];
 }
 
-// OpenAI Structured Outputs (json_schema strict) for the daily turn: every key required, nulls spelled out
-// (the pydantic DailyTurnOutput in 정균's schemas.py, strict mode)
+// OpenAI Structured Outputs (json_schema strict) for the daily turn: every key required, nulls spelled out (the
+// pydantic DailyTurnOutput in 정균's schemas.py, strict mode)
 const S=(t:string|string[])=>({type:t});
 const refs={type:'array',items:{type:'object',additionalProperties:false,required:['message_id','quote'],properties:{message_id:S('string'),quote:S('string')}}};
 const quantity={type:'object',additionalProperties:false,required:['amount','unit','reference','condition'],properties:{amount:S(['number','null']),unit:S('string'),reference:S(['string','null']),condition:S('string')}};

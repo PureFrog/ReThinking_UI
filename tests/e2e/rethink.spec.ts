@@ -1,11 +1,11 @@
 import { test, expect, type Page } from "./fixtures";
-// where things stand comes from the app's own map (the garden was spread out 1.4× on 2026-11-16, core/world.ts SPREAD)
-import { place } from "../../app/proto3d/places";
+// where things stand comes from the app's own map
+import { place } from "../../app/garden/places";
 import * as V from "./village";
 
-// R3–R6 ReThink Garden on /proto3d: the analysts, the judgment loop, grades, cooldown, today's case, track record,
-// league, the game door, cart and drawer. Every test starts from a fresh demo save (?demo) under a fixed sky.
-// The demo save holds two old judgments, so grades are due on the first visit (app/proto3d/state.ts demoSave).
+// the analysts, the judgment loop, grades, cooldown, today's case, track record, league, the game door, cart and
+// drawer. Every test starts from a fresh demo save (?demo) under a fixed sky. The demo save holds two old judgments,
+// so grades are due on the first visit (app/garden/state.ts demoSave).
 test.describe.configure({ timeout: 180_000 });
 type Hooks = { frames: number; treeModels: number; trees: Record<number, { x: number; y: number }>; points: Record<string, { x: number; y: number }> };
 const hooks = (page: Page) => page.evaluate(() => (window as unknown as { __proto3d?: Hooks }).__proto3d ?? null);
@@ -14,17 +14,16 @@ const BANNED = /괜찮|천천히|마음|네 속도|옆에 있|팔아|사세요|�
 async function open(page: Page, errors: string[], query = "") {
   page.on("pageerror", e => errors.push(e.message));
   page.on("console", m => { if (m.type() === "error") errors.push(m.text()) });
-  await page.goto("/proto3d?weather=clear" + query);
+  await page.goto("/?weather=clear" + query);
   await expect(page.locator(".proto3d canvas")).toBeVisible({ timeout: 30_000 });
   await expect.poll(async () => (await hooks(page))?.treeModels ?? 0, { timeout: 30_000 }).toBeGreaterThanOrEqual(7);
-  // 루온 has loaded and reports where it stands (토리·모아 left the village on 2026-11-23, d75ab89 "분석가 셋 빼기":
-  // only the 토론 character stands there now, so waiting for three never ended)
+  // 루온 has loaded and reports where it stands
   await expect.poll(async () => Object.keys((await hooks(page))?.points ?? {}).filter(k => k.startsWith("analyst-")), { timeout: 30_000 }).toEqual(["analyst-luon"]);
   await settled(page);
   await V.villageReady(page);
 }
-// the camera eases into place after loading (upright phones look ahead of the player, look.ts camera.frames):
-// wait until the landmarks and trees stop moving on screen before tapping them
+// the camera eases into place after loading (upright phones look ahead of the player, look.ts camera.frames): wait
+// until the landmarks and trees stop moving on screen before tapping them
 async function settled(page: Page) {
   const snap = async () => { const h = (await hooks(page))!; return [...Object.values(h.points), ...Object.values(h.trees)] };
   await expect.poll(async () => {
@@ -39,11 +38,11 @@ const dock = (page: Page, name: "일지" | "관측소" | "더보기") => ({ clic
 const journal = (page: Page) => sheet(page, "투자일지");
 // an analyst signal row in the 일지 tab (not the stock's card on the shelf)
 const noteRow = (page: Page, name: RegExp) => journal(page).locator("button.rt-row").filter({ hasText: name }).filter({ hasNotText: "일 채점" });
-// the old judgments' track record: 일지 → 이전 판단 (지기, docs/jigi.md)
+// the old judgments' track record: 일지 → 이전 판단
 async function records(page: Page) { await dock(page, "일지").click(); await journal(page).getByRole("button", { name: /^이전 판단 \d/ }).click() }
 async function more(page: Page, name: string) { await (await V.moreSheet(page)).getByRole("button", { name: new RegExp("^" + name) }).click() }
 const coins = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("rethink-garden-v1") ?? "{}").currency as number);
-// the grades that came back: the next-step card is gone (2026-11-22); the notebook's top row opens them
+// the grades that came back: the next-step card is gone; the notebook's top row opens them
 async function grades(page: Page, n?: number) {
   await V.journal(page);
   if (n) await expect(journal(page)).toContainText(`이전 판단 채점 결과 ${n}건`);
@@ -99,10 +98,10 @@ test("briefing: a research note leads to a journal on that stock, and the signal
   await expect(journal(page)).toContainText("신호 5건");
   await noteRow(page, /POSCO홀딩스/).click();
   const brief = sheet(page, "브리핑");
-  const note = brief.getByRole("article", { name: "모아 리서치 노트" });// the Olson model is 모아's since 2026-11-22
+  const note = brief.getByRole("article", { name: "모아 리서치 노트" });  // the Olson model is 모아's since
   await expect(note).toContainText("부도 위험");
   await expect(note).toContainText("올슨");
-  // 지기 (docs/jigi.md): no one-line judgment any more; the note opens a journal page on that stock
+  // 지기: no one-line judgment any more; the note opens a journal page on that stock
   await expect(brief.getByRole("form", { name: "판단 기록" })).toHaveCount(0);
   await brief.getByRole("button", { name: "이 종목 일지 쓰기" }).click();
   const w = sheet(page, "일지 쓰기");
@@ -112,7 +111,7 @@ test("briefing: a research note leads to a journal on that stock, and the signal
 });
 
 test("an analyst's bubble in the world opens their note", async ({ page }) => {
-  test.skip(true, "the analysts' bubbles left the village on 2026-11-22 (Proto3D bubbles: only 보리 speaks there); their notes open from the notebook");
+  test.skip(true, "the analysts' bubbles left the village on 2026-11-22 (GardenApp bubbles: only 보리 speaks there); their notes open from the notebook");
   const errors: string[] = [];
   await open(page, errors, "&demo");
   // one bubble at a time: wait for moa's turn
@@ -126,7 +125,7 @@ test("an analyst's bubble in the world opens their note", async ({ page }) => {
 test("cooldown: wanting to sell plants a seed; deciding a day later counts as waited", async ({ page }) => {
   const errors: string[] = [];
   await open(page, errors, "&demo");
-  // the old tree card (a tap on a tree opens its read-only status since 2026-11-22): through the e2e hook
+  // the old tree card: through the e2e hook
   const id = 7;
   await V.treeCard(page, id);
   const card = page.getByRole("dialog", { name: /나무$/ });
@@ -135,7 +134,7 @@ test("cooldown: wanting to sell plants a seed; deciding a day later counts as wa
   await expect(page.getByRole("status")).toContainText("24시간");
   await expect(card.getByRole("button", { name: /쿨다운 .* 남음/ })).toBeVisible();
   // a day later (the save is kept in the browser)
-  await page.goto("/proto3d?weather=clear&ahead=1");
+  await page.goto("/?weather=clear&ahead=1");
   await expect.poll(async () => (await hooks(page))?.treeModels ?? 0, { timeout: 30_000 }).toBeGreaterThanOrEqual(7);
   await settled(page);
   await V.villageReady(page);
@@ -184,12 +183,11 @@ test("league, game door, cart and drawer", async ({ page }) => {
   await expect(game).toContainText("관측소 숙련도");
   await expect(game.getByRole("button", { name: /의뢰 시작 · 가격표 뒤의 고객/ })).toBeEnabled();
   await game.getByRole("button", { name: "닫기" }).click();
-  // the shop (the 건물 상인's, since 2026-11-24 the coins up top open the coin top-up instead): its 소품 tab leads to the goods
+  // the shop: its 소품 tab leads to the goods
   await V.openSheet(page, { kind: "cart" });
   const shop = sheet(page, "상점");
   await shop.getByRole("tab", { name: "소품" }).click();
   await shop.getByRole("button", { name: "소품 보러 가기" }).click();
-  // (the goods sheet is titled with my coins in 원 since 2026-11-20)
   const cart = sheet(page, /^코인 [\d,]+원$/);
   await expect(cart).toBeVisible();
   const had = await coins(page);
@@ -199,7 +197,7 @@ test("league, game door, cart and drawer", async ({ page }) => {
   await more(page, "꾸미기");
   const drawer = sheet(page, /^물건/);
   await drawer.getByLabel("자료 상자 놓을 곳").selectOption({ label: "현관 왼쪽" });
-  await page.goto("/proto3d?weather=clear");
+  await page.goto("/?weather=clear");
   await V.villageReady(page);// the page's hooks come with the garden: wait for it after the reload
   await more(page, "꾸미기");
   await expect(sheet(page, /^물건/).getByLabel("자료 상자 놓을 곳")).toHaveValue("door-l");
@@ -211,8 +209,8 @@ test("the quest board and the signpost in the world open today's quests and the 
   await open(page, errors, "&demo");
   let pts = (await hooks(page))!.points;
   const vp = page.viewportSize()!;
-  // check whichever is in view; on a phone the spread-out garden (2026-11-16) can leave both off screen, so the map
-  // walks the player to the observatory first
+  // check whichever is in view; on a phone the spread-out garden can leave both off screen, so the map walks the
+  // player to the observatory first
   const seen: (readonly ["signpost" | "observatory", string])[] = [];
   for (const e of [["signpost", "정원 지도"], ["observatory", "퀘스트 게시판"]] as const) if (await tappable(page, pts[e[0]], vp)) seen.push(e);
   if (!seen.length) {
@@ -229,15 +227,12 @@ test("the quest board and the signpost in the world open today's quests and the 
   clean(errors);
 });
 
-// R6: the 3D garden is the main page; the classic 2D garden moved to /classic
-test("the main page is the 3D garden and the classic garden lives at /classic", async ({ page }) => {
+test("the main page is the 3D garden", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("proto3d")).toBeVisible({ timeout: 30_000 });
   // a first visit lands on the onboarding
   await expect(page.getByRole("dialog", { name: "내 종목 넣기" })).toBeVisible();
   await expect(page).toHaveTitle("rethinking!");
-  await page.goto("/classic");
-  await expect(page.locator(".world")).toBeVisible({ timeout: 30_000 });
 });
 
 // sound (core/sound.ts) is on by default; the switch in the numbers row turns it off and the save keeps it off
@@ -247,7 +242,7 @@ test("sound can be turned off and stays off", async ({ page }) => {
   await more(page, "설정");
   await sheet(page, "설정").getByRole("button", { name: "소리 끄기" }).click();
   await expect(sheet(page, "설정").getByRole("button", { name: "소리 켜기" })).toHaveAttribute("aria-pressed", "true");
-  await page.goto("/proto3d?weather=clear");
+  await page.goto("/?weather=clear");
   await expect(page.locator(".proto3d canvas")).toBeVisible({ timeout: 30_000 });
   await more(page, "설정");
   await expect(sheet(page, "설정").getByRole("button", { name: "소리 켜기" })).toBeVisible();
@@ -255,7 +250,8 @@ test("sound can be turned off and stays off", async ({ page }) => {
 });
 
 // 되감기 (core/rewind.ts, content/rewind.ts): a made-up past case, the same call as in the real loop, the 30 days after
-// revealed at once with the grade reveal; the first three a day pay, the rest are practice; the record keeps the rounds
+// revealed at once with the grade reveal; the first three a day pay, the rest are practice; the record keeps the
+// rounds
 test("rewind: a made-up past case graded at once, round after round", async ({ page }) => {
   test.setTimeout(300_000);// four rounds, each with the full reveal: the slowest test on a software-rendered desktop
   const errors: string[] = [];
@@ -294,8 +290,8 @@ test("rewind: a made-up past case graded at once, round after round", async ({ p
   clean(errors);
 });
 
-// today's three (core/today.ts, 게임 구성 2026-11-20): the quiz in the house, a journal on a real stock, a cast at the pond.
-// They sit under the weather (오늘 퀘스트) and on the quest board (the old observatory), whose 하기 goes to each one
+// today's three: the quiz in the house, a journal on a real stock, a cast at the pond. They sit under the weather (오늘
+// 퀘스트) and on the quest board (the old observatory), whose 하기 goes to each one
 test("today's three: the quests under the weather, the board, and the way to each one", async ({ page }) => {
   const errors: string[] = [];
   await open(page, errors, "&demo");
@@ -312,15 +308,13 @@ test("today's three: the quests under the weather, the board, and the way to eac
   clean(errors);
 });
 
-// W2 (docs/brief-wow.md), since feedback 11-17: the ground no longer opens under the tree (the roots looked odd). A long
-// press on a tree or the note's 재무 체력 opens the numbers sheet only; nothing says sell.
+// A long press on a tree or the note's 재무 체력 opens the numbers sheet only; nothing says sell.
 type Cut = { open: boolean };
 const cutaway = async (page: Page) => ((await hooks(page)) as unknown as { cutaway?: Cut })?.cutaway ?? null;
 test("a tree's financial health opens as numbers, without a root cut-away", async ({ page }) => {
   const errors: string[] = [];
   await open(page, errors, "&demo");
-  // (a long press on a tree no longer opens the numbers: a tree's card has its 재무 체력 button. The start view shows the
-  // orchard, so the card is opened the way a tap on the tree does, through the page's hook)
+  // The start view shows the orchard, so the card is opened the way a tap on the tree does, through the page's hook)
   const trees = (await hooks(page))!.trees;
   const id = Number(Object.keys(trees)[0]);
   expect(id).toBeGreaterThan(0);
@@ -347,19 +341,18 @@ test("a tree's financial health opens as numbers, without a root cut-away", asyn
   clean(errors);
 });
 
-// W3 (docs/brief-wow.md): a judgment is buried under its tree as a capsule (core/capsule.ts) with a D-n marker; when
-// its grade arrives, light leaks out of the marker, and tapping it digs the capsule up: the memo first, then the reveal.
+// a judgment is buried under its tree as a capsule (core/capsule.ts) with a D-n marker; when its grade arrives, light
+// leaks out of the marker, and tapping it digs the capsule up: the memo first, then the reveal.
 type CapHooks = { capsules?: { holdingId: number; due: boolean }[]; capsuleFx?: { kind: string; holdingId: number } | null };
 const caps = async (page: Page) => (await hooks(page)) as unknown as CapHooks;
 test("a judgment is buried as a capsule and dug up when its grade arrives", async ({ page }) => {
-  test.skip(true, "the capsule markers left the village on 2026-11-22 (Proto3D world.capsules is empty); the grades open from the notebook");
+  test.skip(true, "the capsule markers left the village on 2026-11-22 (GardenApp world.capsules is empty); the grades open from the notebook");
   const errors: string[] = [];
   await open(page, errors, "&demo");
   // the demo's two old judgments are due: their markers glow from the start
   await expect.poll(async () => (await caps(page)).capsules?.filter(c => c.due).map(c => c.holdingId).sort()).toEqual([6, 7]);
   await expect(page.getByRole("button", { name: "POSCO홀딩스 · 채점 완료" })).toHaveCount(1);
 
-  // (no new judgment capsules since 지기, docs/jigi.md 2.4: hypothesis capsules come in J2; the old ones still open)
   // a glowing one: dug up, the memo of that day first, then the reveal
   await page.getByRole("button", { name: "POSCO홀딩스 · 채점 완료" }).dispatchEvent("click");
   const memo = sheet(page, "30일 전 내 판단");
@@ -378,8 +371,8 @@ test("a judgment is buried as a capsule and dug up when its grade arrives", asyn
   clean(errors);
 });
 
-// W4 (docs/brief-wow.md): a grade as a portrait picture to show someone (ui/Share.tsx, core/share.ts): 1080×1920,
-// saved as a file where the phone cannot share one. Only the move in %; "모의 데이터 · 투자 권유 아님" at the bottom.
+// a grade as a portrait picture to show someone (ui/Share.tsx, core/share.ts): 1080×1920, saved as a file where the
+// phone cannot share one. Only the move in %; "모의 데이터 · 투자 권유 아님" at the bottom.
 test("a grade becomes a share card that can be saved", async ({ page }) => {
   const errors: string[] = [];
   await open(page, errors, "&demo");
@@ -401,8 +394,8 @@ test("a grade becomes a share card that can be saved", async ({ page }) => {
   clean(errors);
 });
 
-// W5 (docs/brief-wow.md): the garden's year as a timelapse (core/history.ts). Trees bought within the year are not
-// there a year ago, the sky is that day's market, and the last frame is today's garden again.
+// the garden's year as a timelapse (core/history.ts). Trees bought within the year are not there a year ago, the sky
+// is that day's market, and the last frame is today's garden again.
 test("the timelapse shows the garden a year ago and comes back to today", async ({ page }) => {
   const errors: string[] = [];
   await open(page, errors, "&demo");
@@ -428,7 +421,7 @@ test("the timelapse shows the garden a year ago and comes back to today", async 
   clean(errors);
 });
 
-// W6 (docs/brief-wow.md, core/tilt.ts): tilting the phone moves the camera a little. The first reading is the rest angle.
+// tilting the phone moves the camera a little. The first reading is the rest angle.
 test("tilting the phone leans the view", async ({ page }) => {
   const errors: string[] = [];
   await open(page, errors, "&demo");
@@ -451,7 +444,7 @@ test("tilting the phone leans the view", async ({ page }) => {
   clean(errors);
 });
 
-// The wider map (app/proto3d/places.ts, World3D.tsx): the map sends the player walking; the case library up the north
+// The wider map (app/garden/places.ts, World3D.tsx): the map sends the player walking; the case library up the north
 // path and the league square across the stream (over the bridge) open their sheets when tapped.
 type Pt = { x: number; z: number };
 const player = async (page: Page) => (await page.evaluate(() => (window as unknown as { __proto3d: { player: Pt } }).__proto3d.player));
@@ -469,7 +462,6 @@ test("the map walks over the bridge to the league square (the sky)", async ({ pa
   const errors: string[] = [];
   await open(page, errors, "&demo");
   const vp = page.viewportSize()!;
-  // (the library left the village on 2026-11-22, Scene3D: the cases are worked at the desk in the house)
   // across the stream: the walk goes by the bridge
   await walkTo(page, "리그 광장", place("plaza").walk);
   const sq = (await hooks(page))!.points.plaza;
@@ -480,8 +472,8 @@ test("the map walks over the bridge to the league square (the sky)", async ({ pa
   clean(errors);
 });
 
-// Inside the house (Interior3D.tsx): the workroom. The desk is today's three, the shelf the track record, the board the
-// buried capsules; the door (or the button) goes back out.
+// Inside the house (Interior3D.tsx): the workroom. The desk is today's three, the shelf the track record, the board
+// the buried capsules; the door (or the button) goes back out.
 test("the house opens into the analysts' workroom and back out", async ({ page }) => {
   test.skip(true, "the house opens the third-person room since 2026-11-22 (house.spec.ts), not the workroom");
   const errors: string[] = [];
@@ -510,7 +502,7 @@ test("the house opens into the analysts' workroom and back out", async ({ page }
 // it), two of them meet now and then and talk, and at night they are home (not out in the garden).
 async function quietGarden(page: Page, errors: string[], hour: string) {
   page.on("pageerror", e => errors.push(e.message));
-  await page.goto(`/proto3d?reset&weather=clear&hour=${hour}`);
+  await page.goto(`/?reset&weather=clear&hour=${hour}`);
   await expect.poll(async () => (await hooks(page))?.frames ?? 0, { timeout: 60_000 }).toBeGreaterThan(10);
   await page.getByRole("button", { name: /직접 입력/ }).click();
   const list = sheet(page, "종목 확인");
@@ -520,12 +512,11 @@ async function quietGarden(page: Page, errors: string[], hour: string) {
   await page.getByRole("button", { name: "건너뛰기" }).click({ timeout: 4_000 }).catch(() => {});
 }
 test("with nothing flagged the analysts go about their day, meet and talk, and go home at night", async ({ page }) => {
-  test.skip(true, "the analysts stand at fixed spots since 2026-11-22 (Proto3D FIXED_SPOT): no day routine, no meeting bubbles");
+  test.skip(true, "the analysts stand at fixed spots since 2026-11-22 (GardenApp FIXED_SPOT): no day routine, no meeting bubbles");
   const errors: string[] = [];
   await quietGarden(page, errors, "14");// 14:00 is a meeting slot
-  // (their meeting lines no longer float as bubbles in the village since 2026-11-22: only 보리's bubble is shown)
   await expect(page.locator(".rt-bubble:not([data-analyst=bori])")).toHaveCount(0);
-  await page.goto("/proto3d?weather=clear&hour=23");
+  await page.goto("/?weather=clear&hour=23");
   await expect.poll(async () => (await hooks(page))?.frames ?? 0, { timeout: 60_000 }).toBeGreaterThan(10);
   await page.waitForTimeout(1500);
   // at night nobody is out: no analyst reports a point in the garden
@@ -534,8 +525,8 @@ test("with nothing flagged the analysts go about their day, meet and talk, and g
   clean(errors);
 });
 
-// My observer (ui/MyPage.tsx, Showroom3D.tsx): the chip opens the stage; a piece put on is saved and worn in the garden;
-// locked pieces say how to get them; the record and the stamps are there.
+// My observer (ui/MyPage.tsx, Showroom3D.tsx): the chip opens the stage; a piece put on is saved and worn in the
+// garden; locked pieces say how to get them; the record and the stamps are there.
 test("my observer's stage: dress up, see my record and stamps, back to the garden", async ({ page }) => {
   const errors: string[] = [];
   await open(page, errors, "&demo");
@@ -557,9 +548,8 @@ test("my observer's stage: dress up, see my record and stamps, back to the garde
   await me.getByRole("button", { name: /먹/ }).click();
   const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem("rethink-garden-v1")!));
   await expect.poll(async () => (await saved()).look).toMatchObject({ hat: null, palette: "ink" });
-  // (since 2026-11-22 내 프로필 is the wardrobe only: its title, no tabs; the record lives in the notebook's 이전 판단)
   await expect(me.getByRole("heading", { name: /옷 갈아입기/ })).toBeVisible();
-  // 피드백 2026-11-26: clothes are bought only at the clothes shop; the wardrobe has no 구매 button
+  // clothes are bought only at the clothes shop; the wardrobe has no 구매 button
   await me.getByRole("button", { name: "겉옷", exact: true }).click();
   await expect(me.getByRole("button", { name: /^구매$/ })).toHaveCount(0);
   await expect(me.getByRole("tab")).toHaveCount(0);
@@ -581,8 +571,8 @@ test("settings change the text size and keep things still; the letter and the we
   await st.getByRole("group", { name: "글자 크기" }).getByRole("button", { name: "크게", exact: true }).click();
   await st.getByLabel(/움직임 줄이기/).check();
   await expect(page.locator("html")).toHaveAttribute("data-text", "l");
-  // 2026-11-24: the attribute alone passed while the bigger text pushed the sheet off the top: the text really grows and
-  // the sheet stays on the screen
+  // the attribute alone passed while the bigger text pushed the sheet off the top: the text really grows and the
+  // sheet stays on the screen
   const box = await st.boundingBox(), vh = page.viewportSize()!.height;
   expect(box!.y).toBeGreaterThanOrEqual(0);expect(box!.y + box!.height).toBeLessThanOrEqual(vh + 1);
   expect(await st.locator(".rt-sheet-body").evaluate(e => getComputedStyle(e).zoom)).toBe("1.06");

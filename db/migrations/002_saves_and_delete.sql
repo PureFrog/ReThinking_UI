@@ -1,8 +1,9 @@
 -- 002: the whole garden kept on the server, and deleting my account from inside the app.
--- Run once in Supabase → SQL Editor after db/schema.sql (docs/server.md "Supabase 시작하기" 10).
+-- Run once in Supabase → SQL Editor after db/schema.sql.
 
--- One row per player: the garden save (app/proto3d/state.ts GardenSave) as it is on the device. app/core/sync.ts picks
--- which one wins on sign-in (newest; an empty garden never overwrites a planted one). Only its owner reads or writes it.
+-- One row per player: the garden save (app/garden/state.ts GardenSave) as it is on the device. app/core/sync.ts
+-- picks which one wins on sign-in (newest; an empty garden never overwrites a planted one). Only its owner reads or
+-- writes it.
 create table if not exists garden_saves (
   player_id   uuid primary key references players(id) on delete cascade default auth.uid(),
   body        jsonb not null,
@@ -17,7 +18,7 @@ create policy garden_saves_insert_own on garden_saves for insert with check (pla
 create policy garden_saves_update_own on garden_saves for update using (player_id = auth.uid());
 
 -- 계정 삭제 (Google Play needs it inside the app): everything of mine, then the sign-in itself. Runs as the owner of the
--- function so it may remove the auth user; it only ever touches the caller's own rows (auth.uid()).
+-- function so it may remove the auth user; it only ever touches the caller's own rows (auth.uid).
 create or replace function public.delete_me() returns void language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid();
 begin

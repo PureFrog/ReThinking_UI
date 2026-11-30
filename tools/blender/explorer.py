@@ -1,12 +1,10 @@
 # The player's own figure (the garden observer) and everything it can wear, generated in Blender. Re-run to change.
-#
-#   blender -b --factory-startup --python tools/blender/explorer.py -- public/models/explorer
-#
-# explorer.glb: the figure. Node names the scene uses (app/proto3d/Explorer3D.tsx):
-#   body (hips pivot) · head (neck pivot) · arm_l, arm_r (shoulders) · eye_l, eye_r (blink)
-#   hat, back, hand: empty sockets where a hat, a bag and a held tool are put on
-# Items, one file each, built round their socket (origin = the socket):
-#   coat_*  over the body (put on the body pivot) · hat_* on the head · bag_* on the back · tool_* in the right hand
+# blender -b --factory-startup --python tools/blender/explorer.py -- public/models/explorer
+# explorer.glb: the figure. Node names the scene uses (app/proto3d/Explorer3D.tsx)
+# body (hips pivot) · head (neck pivot) · arm_l, arm_r (shoulders) · eye_l, eye_r (blink)
+# hat, back, hand: empty sockets where a hat, a bag and a held tool are put on
+# Items, one file each, built round their socket (origin = the socket)
+# coat_* over the body (put on the body pivot) · hat_* on the head · bag_* on the back · tool_* in the right hand
 # Material names the scene tints from the player's colours: primary (top/coat), secondary (trousers/bag), accent.
 # Faces look down -Y in Blender (+Z in glTF, towards the camera).
 import bpy, math, os, sys
@@ -74,7 +72,7 @@ def figure():
         attach_new(a, s | {a})
 
 
-# ---------- coats (over the torso; built round the body pivot at z=0.42) ----------
+# coats (over the torso; built round the body pivot at z=0.42)
 def coat_vest():
     c, t = material('primary', '#4b6638'), material('accent', '#d8b25a')
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1, location=(0, 0, 0.21))
@@ -118,7 +116,7 @@ def coat_knit():
     ring('collar', (0, 0, 0.44), 0.16, 0.04, c, rot=(0, 0, 0))
 
 
-# ---------- hats (origin = top of the head) ----------
+# hats (origin = top of the head)
 def hat_explorer():
     c, t = material('secondary', '#c9a77a'), material('accent', '#5b3d2e')
     cyl('brim', (0, 0, -0.04), 0.46, 0.03, c)
@@ -146,7 +144,7 @@ def hat_lamp():
     ball('lamp_glass', (0, -0.38, -0.1), (0.045, 0.02, 0.045), lamp, (16, 8))
 
 
-# ---------- bags (origin = the middle of the back) ----------
+# bags (origin = the middle of the back)
 def bag_specimen():
     c, t = material('secondary', '#6f5040'), material('accent', '#d8b25a')
     rbox('box', (0, 0.1, 0), (0.36, 0.18, 0.3), c, bevel=0.2)
@@ -168,7 +166,7 @@ def bag_tube():
         cyl('cap', (0.05 + d * math.sin(0.5), 0.1, d * math.cos(0.5)), 0.095, 0.05, t, rot=(0, 0.5, 0))
 
 
-# ---------- tools (origin = the right hand) ----------
+# tools (origin = the right hand)
 def tool_loupe():
     c, g = material('accent', '#c99a3e'), material('glass', '#bfe2ff')
     capsule('handle', (0, -0.02, -0.02), (0.02, -0.04, 0.16), 0.022, material('secondary', '#5b3d2e'))

@@ -1,9 +1,9 @@
--- 018: 행성은 늘 보이고, 접속 중인지만 (2026-11-26, 사용자 "행성이 존재하는 건 계속 보이고 온라인인지 오프라인인지만").
+-- 018: 행성은 늘 보이고, 접속 중인지만.
 -- Run once in Supabase → SQL Editor after 017.
---   player_presence  when each player's app last said "I'm here" (app/proto3d/social.ts, every minute while the app is
---                    open and in front). Online = seen in the last 2 minutes; the app decides, the server keeps the time.
---   social_planets   now every invited player except me: a player who has not shared a garden (no planet yet, or set to
---                    비공개) still has a planet, with only the nickname and the presence time.
+-- player_presence when each player's app last said "I'm here" (app/garden/social.ts, every minute while the app is
+-- open and in front). Online = seen in the last 2 minutes; the app decides, the server keeps the time. social_planets
+-- now every invited player except me: a player who has not shared a garden (no planet yet, or set to 비공개) still has a
+-- planet, with only the nickname and the presence time.
 
 create table if not exists player_presence (
   player_id   uuid primary key references players(id) on delete cascade default auth.uid(),

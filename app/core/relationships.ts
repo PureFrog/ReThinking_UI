@@ -1,6 +1,6 @@
-// ux-spec 3장 relationship stages: closeness is kept per friend and split into five stages. Each stage reached plays
-// its short scene once (lines in app/content/dialogue/<id>.json) and opens that stage's lines. A daily cap keeps clicking from
-// farming it; the retrospective (12.4) is the one reward outside the cap.
+// closeness is kept per friend and split into five stages. Each stage reached plays its short scene once (lines in
+// app/content/dialogue/<id>.json) and opens that stage's lines. A daily cap keeps clicking from farming it; the
+// retrospective (12.4) is the one reward outside the cap.
 export const STAGES=['처음 만남','아는 사이','친구','단짝','가족 같은'] as const;
 export type Stage=0|1|2|3|4;
 // points needed for each stage
@@ -9,7 +9,8 @@ export const DAILY_CAP=6;
 // talk: a conversation once per visit · story: a tree story taken to a recorded decision · visit: the first visit of
 // a day, streak: on top of it when the friend also came the day before
 export const POINTS={talk:1,story:3,visit:1,streak:1};
-// visits: arrivals counted (a gift given shows on the next one) · told: memory keys already brought up (app/core/memory.ts)
+// visits: arrivals counted (a gift given shows on the next one) · told: memory keys already brought up
+// (app/core/memory.ts)
 export type Relation={points:number;stage:Stage;daily:{day?:string;got?:number};lastVisit?:string;streak?:number;scenes?:number[];visits?:number;told?:string[]};
 export const blankRelation=():Relation=>({points:0,stage:0,daily:{}});
 

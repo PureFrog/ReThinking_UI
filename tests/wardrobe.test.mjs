@@ -7,8 +7,8 @@ const {STAMPS, newStamps} = await load('core/stamps');
 
 const fresh = {rank: 0, stamps: [], trust: {tori: 0, moa: 0, luon: 0}, bought: []};
 test('every piece has its model file, a way to get it, and the start look is wearable at once', () => {
-  // a Blender model each, or (kit) made in code in app/proto3d/WearKit.tsx
-  const kitSrc = fs.readFileSync(new URL('../app/proto3d/WearKit.tsx', import.meta.url), 'utf8');
+  // a Blender model each, or (kit) made in code in app/garden/WearKit.tsx
+  const kitSrc = fs.readFileSync(new URL('../app/garden/WearKit.tsx', import.meta.url), 'utf8');
   for (const w of WEAR) assert.ok(w.kit ? kitSrc.includes(`  ${w.id}:<`) : fs.existsSync(new URL(`../public/models/explorer/${w.id}.glb`, import.meta.url)), w.id);
   assert.ok(fs.existsSync(new URL('../public/models/explorer/explorer.glb', import.meta.url)));
   for (const s of SLOTS) assert.ok(WEAR.some(w => w.slot === s.id), s.id);

@@ -1,6 +1,6 @@
 // The player's own growth (not the portfolio's): judging experience turns into a title, and each new title brings a
-// thing for the garden (content/garden-items.ts rank items). Experience counts the work of judging, never returns:
-// a graded judgment, a solved case, a 되감기 round. Right or wrong both count; the track record shows the quality.
+// thing for the garden (content/garden-items.ts rank items). Experience counts the work of judging, never returns: a
+// graded judgment, a solved case, a 되감기 round. Right or wrong both count; the track record shows the quality.
 export const RANKS=[
   {name:'인턴',xp:0},{name:'주니어 애널리스트',xp:12},{name:'애널리스트',xp:35},{name:'시니어 애널리스트',xp:80},{name:'수석 애널리스트',xp:160},{name:'리서치 헤드',xp:300},
 ] as const;

@@ -1,6 +1,6 @@
-// ux-spec 3장 memory: friends remember the player. Each greeting may bring up one thing the friend noticed, each thing
-// once (its key is kept in the friend's record). The lines are templates in app/content/dialogue/<id>.json under "memory";
-// a friend only brings up the kinds it has lines for (moa alone worries about a tree in a deep loss).
+// friends remember the player. Each greeting may bring up one thing the friend noticed, each thing once (its key is
+// kept in the friend's record). The lines are templates in app/content/dialogue/<id>.json under "memory"; a friend
+// only brings up the kinds it has lines for (moa alone worries about a tree in a deep loss).
 export type MemoryKind='absence'|'holding'|'loss'|'mine'|'decor'|'outfit'|'decision';
 // the first one found wins
 export const MEMORY_ORDER:MemoryKind[]=['absence','holding','loss','mine','decor','outfit','decision'];

@@ -1,6 +1,6 @@
-// The operations view (design 7: 운영 화면에서 모델별 비용·대기시간·실패율 및 편집자 수정률을 조회한다). Every model call is
-// recorded — task, model, ok or why not, time, tokens; never the prompt or the reply — and summed here per task and
-// model. The editors' revision rate is how many of the editing model's first drafts a person changed before upload.
+// The operations view (design 7: 운영 화면에서 모델별 비용·대기시간·실패율 및 편집자 수정률을 조회한다). Every model call is recorded — task,
+// model, ok or why not, time, tokens; never the prompt or the reply — and summed here per task and model. The
+// editors' revision rate is how many of the editing model's first drafts a person changed before upload.
 import type {LLMProvider,LlmTask} from './ports';
 export type OpsRow={at:string;fn:string;task:LlmTask;model:string;ok:boolean;ms:number;input:number;output:number;error:string|null};
 // wrap a provider so each call leaves one row (the caller decides where rows go: a table on the server)

@@ -20,11 +20,11 @@ test('a holding\'s past runs from 0 on the day it was bought to today\'s return,
 });
 
 test('the holding as it stood then is younger, and absent before it was bought', () => {
-  const h = DEMO_HOLDINGS.find(x => x.name === 'SK하이닉스');// bought 2026-08-01
+  const h = DEMO_HOLDINGS.find(x => x.name === 'SK하이닉스');  // bought
   const then = holdingAt(h, 30);
   assert.equal(heldDays(then.date), heldDays(h.date) - 30);
   assert.equal(holdingAt(h, 365), null);
-  const old = DEMO_HOLDINGS.find(x => x.name === 'NAVER');// bought 2025-06-01: there a year ago
+  const old = DEMO_HOLDINGS.find(x => x.name === 'NAVER');  // bought: there a year ago
   assert.ok(holdingAt(old, 365));
 });
 

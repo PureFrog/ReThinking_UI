@@ -1,7 +1,7 @@
-// redesign 4장 the core loop: a judgment (choice + one-line reason + confidence 1–5) is recorded, and 30 and 90 days
-// later it is graded against what the stock did after. The grade is about the quality of the call, not about price:
-// whether the choice held up, and whether the confidence matched (a sure call that missed costs, an unsure one barely).
-// Nothing here buys or sells; choices are what the player decided to do with their own view.
+// a judgment (choice + one-line reason + confidence 1–5) is recorded, and 30 and 90 days later it is graded against
+// what the stock did after. The grade is about the quality of the call, not about price: whether the choice held up,
+// and whether the confidence matched (a sure call that missed costs, an unsure one barely). Nothing here buys or
+// sells; choices are what the player decided to do with their own view.
 export const CHOICES=[
   {id:'hold',label:'홀드',sub:'산 이유가 아직 유효'},
   {id:'review',label:'손절 검토',sub:'기준을 다시 본다'},
@@ -59,8 +59,8 @@ export function grade(j:Judgment,mark:Mark,after:number,day:string):Graded{
   return {judgmentId:j.id,mark,after,hit,signalRight:j.signalId?after<=GRADE.drop:null,points:pointsOf(hit,j.confidence),day};
 }
 
-// The track record (redesign 4-2): hit rate, calibration (1 - Brier score, so 100 = confidence always matched),
-// and impulse control from the cooldowns (app/core/cooldown.ts).
+// The track record: hit rate, calibration (1 - Brier score, so 100 = confidence always matched), and impulse control
+// from the cooldowns (app/core/cooldown.ts).
 export type Track={judged:number;graded:number;hits:number;hitRate:number|null;calibration:number|null;points:number;signalsRight:number;signalsGraded:number};
 export function trackOf(list:Judgment[],graded:Graded[]):Track{
   const byId=new Map(list.map(j=>[j.id,j]));
@@ -70,8 +70,8 @@ export function trackOf(list:Judgment[],graded:Graded[]):Track{
   const n=graded.filter(g=>byId.has(g.judgmentId)).length;
   return {judged:list.length,graded:n,hits,hitRate:n?Math.round(hits/n*100):null,calibration:n?Math.round((1-brier/n)*100):null,points,signalsRight:sr,signalsGraded:sg};
 }
-// First visit (redesign 4-2): a new player has no old judgments, so the grade moment would be a month away. The
-// look-back puts one of today's signals 30 days back, the player judges it as they would have then, and the 30-day
-// grade opens at once. Once per player; it counts like any judgment (its 90-day grade comes due later as usual).
+// First visit: a new player has no old judgments, so the grade moment would be a month away. The look-back puts one
+// of today's signals 30 days back, the player judges it as they would have then, and the 30-day grade opens at once.
+// Once per player; it counts like any judgment (its 90-day grade comes due later as usual).
 export const LOOKBACK=30;
 export function lookbackPick<T extends {loss:boolean}>(signals:T[]):T|null{return signals.find(s=>s.loss)??signals[0]??null}

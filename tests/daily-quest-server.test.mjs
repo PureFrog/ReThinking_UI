@@ -80,7 +80,8 @@ test('the profile: the template carries investor_progress; settle writes it with
   const w=V.withProgress(doc,p,'2026-11-18T03:00:00Z');
   assert.equal(w.revision,5);assert.equal(w.json.revision,5);assert.deepEqual(w.json.investor_progress,p);
   assert.equal(doc.revision,4);// not mutated
-  // 보리 read revision 4, learned something (5); meanwhile quest-settle wrote 5 with XP: the save keeps the XP, moves on
+  // 보리 read revision 4, learned something (5); meanwhile quest-settle wrote 5 with XP: the save keeps the XP, moves
+  // on
   const ours={...doc,revision:5,json:{...doc.json,revision:5,interests:'반도체'}};
   const m=V.mergeProgress(ours,w,4);
   assert.deepEqual(m.json.investor_progress,p);assert.equal(m.json.interests,'반도체');assert.equal(m.revision,6);assert.equal(m.json.revision,6);
@@ -103,7 +104,7 @@ test('official packs scene by scene: the cut hides later scenes, prices past thi
   const O=await load('core/game/daily/official');
   const d0=O.sceneDto(P,0);
   assert.equal(d0.scenes.length,3);
-  // this scene whole, except what was announced later (feedback F2: the values a hypothesis is checked against)
+  // this scene whole, except what was announced later
   assert.deepEqual(d0.scenes[0],{...P.scenes[0],observe:{...P.scenes[0].observe,actual:undefined}});
   assert.equal(d0.scenes[1].title,'');assert.equal(d0.scenes[1].cards.length,0);assert.equal(d0.scenes[2].tick,-1);
   assert.equal(d0.prices.length,P.scenes[0].tick+1);assert.equal(d0.index.length,P.scenes[0].tick+1);

@@ -1,5 +1,5 @@
-// recall: what an analyst remembers about the player (redesign 2장 "버릇을 기억하고 짚어"): the latest judgment the player made
-// on one of that analyst's signals, and how it came out. The lines that say it are in content/analysts.ts LINES.remember.
+// recall: what an analyst remembers about the player: the latest judgment the player made on one of that analyst's
+// signals, and how it came out. The lines that say it are in content/analysts.ts LINES.remember.
 import {daysBetween,shiftDay,MARKS,CHOICE_LABEL,type Judgment,type Graded} from './judgment';
 export type Recall={kind:'hit'|'miss';name:string;choice:string;mark:number}|{kind:'waiting';name:string;choice:string;days:number};
 // holdingId: only memories about this company (a briefing on it); otherwise the latest of any

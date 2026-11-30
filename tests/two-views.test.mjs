@@ -1,6 +1,5 @@
-// Two views on one stock (멘토링 2026-11-22, app/core/views.ts · app/content/broker/two-views.ts): the books and the
-// price path are read apart, a disagreement is said out loud (the value trap), the garden's notes come from the same
-// numbers, and nothing tells the player to buy or sell.
+// Two views on one stock: the books and the price path are read apart, a disagreement is said out loud (the value
+// trap), the garden's notes come from the same numbers, and nothing tells the player to buy or sell.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';

@@ -6,7 +6,7 @@ const M=await load('core/master-study');
 const M_L=await load('content/master-books');
 const {BOOKS,BOOK_QUIZZES}=M_L;
 
-test('16 books, each a lesson with a quiz on the same revision (피드백 2026-11-26: lessons, not pages)', () => {
+test('16 books, each a lesson with a quiz on the same revision', () => {
   const {LESSONS}=M_L;
   assert.equal(BOOKS.length,16);assert.equal(LESSONS.length,16);
   for (const b of BOOKS) {const q=M.quizOf(b.book_id);assert.ok(q);assert.equal(q.revision,b.revision);assert.equal(q.revision,3);
@@ -14,7 +14,7 @@ test('16 books, each a lesson with a quiz on the same revision (피드백 2026-1
   // every step says something; a step that asks to try a thing names a picture that can wait for it
   const WAITS=['grow','loss','quote','gap','sort','moat','story','flow','choose'];
   for (const l of LESSONS) {assert.ok(l.steps.length>=3);for (const st of l.steps) {assert.ok(st.say.length>5);if (st.t) assert.ok(WAITS.includes(st.w),l.no+':'+st.say.slice(0,10));}
-    // no buy/sell advice or price calls in what Buffett says (CLAUDE.md)
+    // no buy/sell advice or price calls in what Buffett says
     for (const st of l.steps) assert.doesNotMatch(st.say+(st.ok??''),/사세요|파세요|오를 거|떨어질 거|사라고|팔라고/);}
 });
 

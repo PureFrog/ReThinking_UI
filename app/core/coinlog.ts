@@ -1,6 +1,7 @@
-// 피드백 2026-11-23 "오늘 획득한 코인량 달력에 적어주기 (달력은 코인 옆에 누르면 나옴)": the coins earned each day,
+// the coins earned each day
 // kept by the save as {day: coins}. Only gains are counted (spending is not a loss of the day's earning); the master
-// top-up and a save taken from the server are not earnings. Pure: proto3d/state.ts writes it, ui/CoinCalendar.tsx shows it.
+// top-up and a save taken from the server are not earnings. Pure: garden/state.ts writes it, ui/CoinCalendar.tsx
+// shows it.
 export type CoinLog=Record<string,number>;
 export const COINLOG={keepDays:400};
 export function addCoins(log:CoinLog|undefined,day:string,n:number):CoinLog{
@@ -18,8 +19,8 @@ export function monthGrid(month:string/* YYYY-MM */):(string|null)[][]{
 export const monthTotal=(log:CoinLog|undefined,month:string)=>Object.entries(log??{}).filter(([d])=>d.startsWith(month+'-')).reduce((a,[,v])=>a+v,0);
 export function shiftMonth(month:string,by:number){const [y,m]=month.split('-').map(Number),t=y*12+(m-1)+by;return `${Math.floor(t/12)}-${String(t%12+1).padStart(2,'0')}`}
 
-// "코인 결제창": the coin packs (UI only — no payment is connected; the purchase screen ends on a notice, nothing is charged
-// and no coins are given until a real payment is wired in here)
+// "코인 결제창": the coin packs (UI only — no payment is connected; the purchase screen ends on a notice, nothing is
+// charged and no coins are given until a real payment is wired in here)
 export type CoinPack={id:string;coins:number;bonus:number;price:number/* 원, real money */;tag?:string};
 export const COIN_PACKS:CoinPack[]=[
   {id:'p1',coins:100_000,bonus:0,price:1_100},

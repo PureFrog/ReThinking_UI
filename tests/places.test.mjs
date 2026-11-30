@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';
-const {route, PLOTS, PLACES, inStream, streamZ, BRIDGE, WORLD, southOfStream} = await load('proto3d/places');
+const {route, PLOTS, PLACES, inStream, streamZ, BRIDGE, WORLD, southOfStream} = await load('garden/places');
 const {GARDEN_PLOTS} = await load('content/demo-garden');
 const noPond = () => false;
 
@@ -21,7 +21,6 @@ test('plots: eighteen open at first (9 a field) (more with land, core/land.ts), 
 test('walking: straight on one side, over the bridge to cross, never into the water, held at the edge', () => {
   assert.deepEqual(route({x: 0, z: 2}, {x: 4, z: -3}, noPond), [{x: 4, z: -3}]);
   // across the stream: straight onto the bridge's near end, over to the far end, straight off, then the tap
-  // (피드백 2026-11-24 "다리가 통과돼": never across a rail)
   const r = route({x: 3, z: 4}, {x: -2, z: 22}, noPond);
   assert.equal(r.length, 5);
   for (const q of r.slice(0, 4)) assert.equal(q.x, BRIDGE.x);

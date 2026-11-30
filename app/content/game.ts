@@ -1,5 +1,5 @@
-// 관측소 원정 (docs/game.md): the observatory in the garden opens it (game/Expedition.tsx). The model cards are the
-// analysts' models (app/content/analysts.ts MODEL_INFO).
+// 관측소 원정: the observatory in the garden opens it (game/Expedition.tsx). The model cards are the analysts' models
+// (app/content/analysts.ts MODEL_INFO).
 export const GAME={
   name:'주간 챌린지',
   minutes:5,

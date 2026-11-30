@@ -1,8 +1,8 @@
-// The handshake between a brokerage app and ReThink opened inside it as a web view (멘토링 2026-11-22). Modelled on a
+// The handshake between a brokerage app and ReThink opened inside it as a web view. Modelled on a
 // real embedding: the host (the made-up MTS, app/mts/) opens /?embed=mts in a full-screen frame; ReThink says it is
-// ready; the host answers with the balance in the standard lines (core/holdings-in.ts). No picture, no typing.
-// A real broker's web view would carry the same two messages over its JS bridge instead of window.postMessage.
-// Only messages from the same origin and from the expected window are read (checked by the caller).
+// ready; the host answers with the balance in the standard lines (core/holdings-in.ts). No picture, no typing. A real
+// broker's web view would carry the same two messages over its JS bridge instead of window.postMessage. Only messages
+// from the same origin and from the expected window are read (checked by the caller).
 import {cleanInput,type HoldingsInput} from './holdings-in';
 export const EMBED_MSG={ready:'rethink:ready',holdings:'rethink:holdings'} as const;
 export type ReadyMsg={type:typeof EMBED_MSG.ready;v:1};

@@ -29,7 +29,7 @@ const prog=(p:QuizProgress,id:string):BookProgress=>p.books[id]??{right:[],marks
 export const isGold=(p:QuizProgress,b:Book)=>b.questions.every((_,i)=>prog(p,b.id).right.includes(i));
 export const goldCount=(p:QuizProgress)=>BOOKS.filter(b=>isGold(p,b)).length;
 export const hasMark=(p:QuizProgress,b:Book)=>prog(p,b.id).marks.length>0;
-// Bookmarked questions first, then ones never answered right; a gold book starts over from the top (review, unpaid).
+// Bookmarked questions first, then ones never answered right; a gold book starts over from the top.
 // skip: pages missed in this sitting, so a miss isn't simply answered again straight away; it comes back once the
 // other pages are done (or first thing next time).
 export function nextQuestion(p:QuizProgress,b:Book,skip:number[]=[]){const g=prog(p,b.id);const marked=g.marks.find(m=>!skip.includes(m));if(marked!==undefined)return marked;const fresh=b.questions.findIndex((_,i)=>!g.right.includes(i)&&!skip.includes(i));if(fresh>=0)return fresh;return g.marks[0]??0/* nothing else left: the missed page comes back */}

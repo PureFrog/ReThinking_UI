@@ -1,16 +1,14 @@
 # Holding trees for the 3D garden, generated in Blender (no hand modelling, re-run to change them).
-#
-#   blender -b --factory-startup --python tools/blender/holding_tree.py -- public/models/trees
-#
-# Writes tree_<growth>_<variant>.glb for seed / sprout / sapling / young / grand, plus stump.glb.
-# Every file uses the same object and material names, which the scene relies on
-# (app/proto3d/models.ts):
-#   trunk      bark; the scene gives it the shared soft material
-#   leaf_<n>   canopy clumps, ordered from most to least important; a wilting tree hides the later ones
-#   blossom    small flowers on the canopy; shown only when the tree is in bloom
-#   cut        (stump only) the pale sawn face
-#   fruit_<n>  apples on the canopy (2026-11-16: holding trees are fruit trees); how many show is the signal
-#   fallen     apples lying on the ground; shown only when the tree is wilting or rotting
+# blender -b --factory-startup --python tools/blender/holding_tree.py -- public/models/trees
+# Writes tree_<growth>_<variant>.glb for seed / sprout / sapling / young / grand, plus stump.glb. Every file uses the
+# same object and material names, which the scene relies on
+# (app/proto3d/models.ts)
+# trunk bark; the scene gives it the shared soft material
+# leaf_<n> canopy clumps, ordered from most to least important; a wilting tree hides the later ones blossom small
+# flowers on the canopy; shown only when the tree is in bloom
+# cut (stump only) the pale sawn face
+# fruit_<n> apples on the canopy; how many show is the signal fallen apples lying on the ground; shown only when the
+# tree is wilting or rotting
 # Sizes are final (1 unit = 1 m in the scene), the base sits at the origin, Blender Z-up becomes glTF Y-up.
 import bpy, math, os, random, sys
 from mathutils import Vector

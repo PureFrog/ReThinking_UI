@@ -23,8 +23,7 @@ export function parseCapture(raw:string):ReadHolding[]|null{
     const name=x.name.replace(/\s+/g,' ').trim().slice(0,30);
     // a row that is only digits, or looks like an account number, is not a stock
     if(name.length<1||/^[\d\s-]+$/.test(name)||/계좌|합계|총\s?평가|예수금/.test(name)||seen.has(name))continue;
-    // with the average price and the current price both on screen, the return is worked out from them (2026-11-24: a
-    // 현재가 view puts the day's move beside the price, and the model took it for the return)
+    // with the average price and the current price both on screen, the return is worked out from them
     const q=num(x.quantity),p=num(x.price),cur=num(x.current);
     const rate=p!=null&&p>0&&cur!=null&&cur>0?(cur/p-1)*100:num(x.rate);
     out.push({name,rate:rate!=null&&rate>-100&&rate<10000?Math.round(rate*100)/100:0,...(q!=null&&q>0&&q<1e9?{quantity:Math.round(q)}:{}),...(p!=null&&p>0&&p<1e9?{price:Math.round(p)}:{})});

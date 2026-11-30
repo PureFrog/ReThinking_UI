@@ -1,12 +1,13 @@
-// SERVER ONLY — never import this from app/proto3d (tests/daily-quest.test.mjs checks it). The sample event at levels
-// 4 and 5 (a rival held alongside, a scene that judges it): packs still to come, so they live with the server's course
-// (feedback 2026-11-19), used by db/functions and the tests.
+// SERVER ONLY — never import this from app/garden. The sample event at levels 4 and 5 (a rival held alongside, a
+// scene that judges it): packs still to come, so they live with the server's course, used by db/functions and the
+// tests.
 import type {Bar,Card,DailyPack,Observe} from '../../core/game/daily/model';
 import {SOLBIT,SOL_BEFORE,SOL_AFTER,seriesForPacks,PACK_LEN} from './solbit';
 import {DANPUNG} from './danpung';
-// ── the same event at levels 4 and 5 (design 3-3 several companies; levels 1~3 keep one) ─────────────────────────────
-// 다온포장 (made up too): a rival that promised to keep its dividend instead of buying — the same principle, kept.
-// Its prices are pinned to its cards: 발표 당일 +1.3% (39→40), 실적 날 −5% 영업이익 with the price flat-ish.
+// ── the same event at levels 4 and 5 (design 3-3 several companies; levels 1~3 keep one)
+// ───────────────────────────── 다온포장 (made up too): a rival that promised to keep its dividend instead of buying —
+// the same principle, kept. Its prices are pinned to its cards: 발표 당일 +1.3% (39→40), 실적 날 −5% 영업이익 with the price
+// flat-ish.
 const daonClose=seriesForPacks([[0,29500],[39,30000],[40,30400],[55,31000],[79,30800],[80,30500],[100,31200]],PACK_LEN,23,.01).map(v=>Math.round(v/50)*50);
 const DAON:Bar[]=daonClose.map((c,t)=>[t===0?c:Math.round(daonClose[t-1]*(1+(((t*53)%9)-4)/1000)/50)*50,c]);
 const daonBiz='산업용 포장재 제조. 솔빛산업과 같은 식품 회사들에 납품하는 경쟁사.';

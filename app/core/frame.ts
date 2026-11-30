@@ -1,6 +1,7 @@
 // Camera framing by screen shape: the frames (look.ts camera.frames) are sorted by aspect (width ÷ height); a screen
 // between two of them gets a straight blend, and one outside the range gets the nearest end.
-// fov: vertical degrees · dist: camera to the player · turn: radians the camera swings round the player (0 = from the south)
+// fov: vertical degrees · dist: camera to the player · turn: radians the camera swings round the player (0 = from the
+// south)
 // pitch: radians down from straight overhead · blur: tilt-shift strength (far and near edges)
 // lead: how far ahead of the player (away from the camera, on the ground) the camera looks
 export type Frame={aspect:number;fov:number;dist:number;turn:number;pitch:number;blur:number;lead:number};

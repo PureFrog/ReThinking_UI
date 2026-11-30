@@ -1,6 +1,6 @@
--- ReThink Garden server schema (R5 plan, docs/server.md). Postgres syntax (Supabase works as is; Cloudflare D1 needs
--- the types relaxed to TEXT/INTEGER). Not applied anywhere yet: the app runs on the local mock in app/proto3d/server.ts.
--- No orders or trades are stored, ever. Returns appear only as the graded move after a judgment.
+-- ReThink Garden server schema. Postgres syntax. Not applied anywhere yet: the app runs on the local mock in
+-- app/garden/server.ts. No orders or trades are stored, ever. Returns appear only as the graded move after a
+-- judgment.
 
 -- one row per Supabase Auth user (email, Kakao or Google). Made by the trigger below from the sign-up's nickname and
 -- consents (core/auth.ts CONSENTS); a Kakao or Google user fills them in on the consent step (ui/Welcome.tsx), which
@@ -117,9 +117,9 @@ create view league_points as
               where c.player_id = m.player_id and date_trunc('week', c.day) = lg.week), 0) as points
   from league_members m join league_groups lg on lg.id = m.group_id;
 
--- 관측소 원정 (docs/game.md, app/core/game/verify.ts). A run is a game on a past 판: its "orders" are moves inside that
--- old window, not real trades. The client submits what it did; the edge function db/functions/expedition-submit
--- replays it on the same pack and writes the score it computes (the client's own number is never stored).
+-- 관측소 원정. A run is a game on a past 판: its "orders" are moves inside that old window, not real trades. The client
+-- submits what it did; the edge function db/functions/expedition-submit replays it on the same pack and writes the
+-- score it computes (the client's own number is never stored).
 create table expedition_runs (
   id          uuid primary key default gen_random_uuid(),
   player_id   uuid not null references players(id),
@@ -134,7 +134,7 @@ create table expedition_runs (
   created_at  timestamptz not null default now()
 );
 create index expedition_runs_week on expedition_runs (pack_id, week, total desc);
--- the week's table: each player's first run of that week's 판 counts (docs/game.md 5-2)
+-- the week's table: each player's first run of that week's 판 counts
 create view expedition_week as
   select distinct on (r.pack_id, r.week, r.player_id) r.pack_id, r.week, p.handle, r.total, r.ret
   from expedition_runs r join players p on p.id = r.player_id
@@ -143,9 +143,9 @@ create view expedition_week as
 alter table expedition_runs enable row level security;
 create policy expedition_runs_read_own on expedition_runs for select using (player_id = auth.uid());
 
--- 다른 정원들 (docs/planets.md, app/core/planets.ts). One row per player: the planet summary its owner chose to share
--- (core/planets.ts wireOf: tree states and sectors, names only when opened, the judging numbers). Never amounts,
--- quantities, returns, notes or captures. A null body means the player keeps the planet private.
+-- 다른 정원들. One row per player: the planet summary its owner chose to share (core/planets.ts wireOf: tree states and
+-- sectors, names only when opened, the judging numbers). Never amounts, quantities, returns, notes or captures. A
+-- null body means the player keeps the planet private.
 create table planets (
   player_id   uuid primary key references players(id) default auth.uid(),
   body        jsonb,

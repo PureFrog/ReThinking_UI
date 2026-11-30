@@ -1,6 +1,6 @@
-// 지기 투자일지 (docs/jigi.md): one journal = one dated page about one stock. Nine things are required (stock, body,
-// mind, understanding, what I did, hypothesis, horizon, reason, re-check condition or "아직 모르겠음"); everything
-// else is optional. A journal stays a draft until saved; every save after the first is a new version. Nothing here
+// 지기 투자일지: one journal = one dated page about one stock. Nine things are required (stock, body, mind, understanding,
+// what I did, hypothesis, horizon, reason, re-check condition or "아직 모르겠음"); everything else is optional. A journal
+// stays a draft until saved; every save after the first is a new version. Nothing here
 // grades anything: hypotheses and their verdicts are in hypothesis.ts. Words follow the prototype; UI is 해요체.
 import {lastConfirmed,stockOf} from './stocks';
 
@@ -50,8 +50,8 @@ const TZ=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch{
 export const blankFields=():Fields=>({phys:'',ment:'',mood:'',understand:'',action:'',hypo:'',conf:'',horizon:'',checkDate:'',reason:'',recheck:'',recheckUnknown:false,opt:{},
   exit:{holdN:'',holdUnit:'개월',stop:'',target:'',expire:''}});
 
-// the tree card's quick chips (old 판단 기록) open a journal with "한 일" filled; 손절 검토 is not a sale yet, so it
-// stays 보유 and opens the 손절·청산 plan instead (docs/jigi.md 3.1 (가))
+// the tree card's quick chips (old 판단 기록) open a journal with "한 일" filled; 손절 검토 is not a sale yet, so it stays 보유
+// and opens the 손절·청산 plan instead (3.1 (가))
 export type Quick='hold'|'review'|'watch';
 export const QUICK:Record<Quick,{label:string;action:typeof ACTIONS[number];openExit?:boolean}>={hold:{label:'보유',action:'보유'},watch:{label:'관찰',action:'관찰'},review:{label:'손절 검토',action:'보유',openExit:true}};
 
@@ -70,8 +70,8 @@ export const addMonths=(day:string,m:number)=>{const d=new Date(day+'T00:00:00Z'
 // the horizon gives the day to look again (and the end date the hypotheses default to)
 export const checkDateOf=(horizon:Horizon|'',from:string)=>horizon&&horizon!=='아직 모르겠음'?addMonths(from,HORIZONS[horizon]):'';
 
-// the nine required things, in the order the pages ask for them, with the page each is on (1~4)
-// three pages since feedback 11-17: 몸·마음·기분 left the journal (the fields stay in the data for old journals)
+// the nine required things, in the order the pages ask for them, with the page each is on (1~4) three pages since:
+// 몸·마음·기분 left the journal (the fields stay in the data for old journals)
 export type Req={key:string;label:string;page:1|2|3;ok:boolean};
 export function required(j:Journal):Req[]{const f=j.f;return [
   {key:'stock',label:'종목',page:1,ok:!!j.stock},{key:'understand',label:'이해 정도',page:1,ok:!!f.understand},{key:'action',label:'한 일',page:1,ok:!!f.action},

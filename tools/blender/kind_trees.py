@@ -1,11 +1,4 @@
-# Fruit and flower trees for the 2026-11-16 feedback ("과일 / 꽃 나무로", 꽃·나무 가게). Mockup stage: builds a few
-# kinds on top of the holding-tree builder (holding_tree.py) and renders them on a patch of grass, so the team can
-# pick a direction before anything goes into public/models.
-#
-#   blender -b --factory-startup --python tools/blender/kind_trees.py -- <out_dir>
-#
-# Writes <out_dir>/kinds.png (the line-up), <out_dir>/apple_states.png (one apple tree in good, dull and wilting
-# condition: fruit is the signal) and one .glb per kind.
+# Fruit and flower trees for the 꽃·나무 가게: builds each kind on top of the holding-tree builder (holding_tree.py).
 import bpy, math, os, random, sys
 from mathutils import Vector
 
@@ -157,7 +150,7 @@ def ground_fruit(n, size, mt, rnd, rad=1.2):
 BARK = '#6c5b53'
 
 
-# ---- kinds ----
+# kinds
 
 def apple(rnd, state='well'):
     leaf = {'well': '#4d9d45', 'dull': '#a9b14c', 'wilt': '#bc9c58'}[state]

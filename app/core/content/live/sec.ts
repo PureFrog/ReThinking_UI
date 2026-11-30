@@ -1,12 +1,13 @@
 // SEC EDGAR, live (design 7: FilingsProvider, HoldingsProvider · SEC_USER_AGENT). Public data, no key; the SEC asks
-// every automated client to name itself in the User-Agent (SEC_USER_AGENT, set on the content server — never a person's
-// address in the code) and to keep under 10 requests a second.
-//   submissions  https://data.sec.gov/submissions/CIK##########.json     the filing list (form, filed, accepted, period)
-//   companyfacts https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json   every XBRL fact with the filing it came in
-//   13F          https://www.sec.gov/Archives/edgar/data/<cik>/<accession>/index.json → primary_doc.xml + information table
-// Rules kept here: a fact is taken as filed by asOf (a later restatement never overwrites what was known then); 13F rows
-// join by CUSIP only; an amendment is applied by its type (RESTATEMENT replaces, NEW HOLDINGS adds); 13F values before
-// 2023-01-03 were reported in thousands of dollars.
+// every automated client to name itself in the User-Agent (SEC_USER_AGENT, set on the content server — never a
+// person's address in the code) and to keep under 10 requests a second.
+// submissions https://data.sec.gov/submissions/CIK##########.json the filing list (form, filed, accepted, period)
+// companyfacts https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json every XBRL fact with the filing it came
+// in 13F https://www.sec.gov/Archives/edgar/data/<cik>/<accession>/index.json → primary_doc.xml + information table
+// Rules kept here: a fact is taken as filed by asOf (a later restatement never overwrites what was known then); 13F
+// rows join by CUSIP only; an amendment is applied by its type (RESTATEMENT replaces, NEW HOLDINGS adds); 13F values
+// before
+// were reported in thousands of dollars.
 import {ProviderError,type Ctx,type Filing,type FilingFact,type FilingsProvider,type Holding13F,type HoldingsProvider} from '../ports';
 import {need,request} from './http';
 const P='sec';
@@ -59,7 +60,7 @@ export function parseInfoTable(xml:string){
   return rows;
 }
 export const amendmentTypeOf=(primaryXml:string):'RESTATEMENT'|'NEW HOLDINGS'|null=>{const m=/<(?:\w+:)?amendmentType>\s*([A-Z ]+?)\s*</i.exec(primaryXml);const t=m?.[1].toUpperCase();return t==='RESTATEMENT'||t==='NEW HOLDINGS'?t:null};
-// thousands of dollars before the 2023-01-03 rule change, dollars after
+// thousands of dollars before the rule change, dollars after
 export const valueUsdOf=(value:number,filedAt:string)=>filedAt<'2023-01-03'?value*1000:value;
 // one quarter's holdings: the original, then each amendment in filing order (RESTATEMENT replaces, NEW HOLDINGS adds)
 export function mergeQuarter(filings:{filedAt:string;amendment:boolean;amendmentType:'RESTATEMENT'|'NEW HOLDINGS'|null;rows:Holding13F[]}[]){

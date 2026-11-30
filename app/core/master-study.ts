@@ -1,9 +1,9 @@
-// 거장의 집 · 버핏의 서재 (buffett_house_ui.md, 2026-11-24): what the study remembers and its rules, apart from the 3D.
-// - reading: each book keeps the paragraph it was opened at (para, counted through all its sections), so a new window
-//   size cuts new pages and still opens on the same text; 'done' is set only by "다 읽고 덮기" on the last page
-// - quiz: one per book, found by book_id AND revision (never by number, shelf slot or title); answers are kept as they
-//   are submitted, 'seen' counts the explanations moved past (a leave right after a submit comes back to that one)
-// - coins: the first time a book's quiz is finished, right or wrong (the grant tag stops a second payment)
+// 거장의 집 · 버핏의 서재: what the study remembers and its rules, apart from the 3D.
+// reading: each book keeps the paragraph it was opened at (para, counted through all its sections), so a new window
+// size cuts new pages and still opens on the same text; 'done' is set only by "다 읽고 덮기" on the last page
+// quiz: one per book, found by book_id AND revision (never by number, shelf slot or title); answers are kept as they
+// are submitted, 'seen' counts the explanations moved past (a leave right after a submit comes back to that one)
+// coins: the first time a book's quiz is finished, right or wrong (the grant tag stops a second payment)
 import {BOOKS,BOOK_QUIZZES,type Book,type BookQuestion,type BookQuiz} from '../content/master-books';
 
 export type BookRead={para:number;done?:boolean;doneAt?:number};
@@ -19,7 +19,7 @@ export function quizOf(id:string,quizzes:BookQuiz[]=BOOK_QUIZZES,books:Book[]=BO
   const b=books.find(x=>x.book_id===id);if(!b)return null;
   return quizzes.find(q=>q.book_id===id&&q.revision===b.revision)??null}
 
-// ---- pages: a book's paragraphs, cut to a budget of characters per page; a section's title goes with its first
+// pages: a book's paragraphs, cut to a budget of characters per page; a section's title goes with its first
 // paragraph, a paragraph is never split (a long one gets a page of its own)
 export type Para={sec:number;i:number/* through the book */;text:string;head?:string;cont?:boolean/* goes on from the page before */};
 export const parasOf=(b:Book):Para[]=>{let i=0;const out:Para[]=[];
@@ -27,7 +27,8 @@ export const parasOf=(b:Book):Para[]=>{let i=0;const out:Para[]=[];
 const HEAD=24;
 // a paragraph that does not fit what is left of a page is cut between sentences and goes on over the page (the team's
 // paragraphs run long); one sentence longer than a page still gets a page of its own
-// endRoom: what the last page also has to hold (the source line and 다 읽고 덮기); when it does not fit, its last paragraph goes over
+// endRoom: what the last page also has to hold (the source line and 다 읽고 덮기); when it does not fit, its last
+// paragraph goes over
 export function paginate(b:Book,budget:number,endRoom=0):Para[][]{const pages:Para[][]=[];let cur:Para[]=[],used=0;
   const put=(p:Para)=>{cur.push(p);used+=p.text.length+(p.head?HEAD:0)};
   const turn=()=>{if(cur.length){pages.push(cur);cur=[];used=0}};
@@ -47,13 +48,13 @@ export const pageOfSec=(pages:Para[][],sec:number)=>{const i=pages.findIndex(pg=
 // characters a page holds at this size (the page's inner box and a ~15px Korean line)
 export const pageBudget=(w:number,h:number)=>Math.max(90,Math.round((w/15.5)*(h/27)*0.9));
 
-// ---- reading
+// reading
 export const putRead=(s:StudySave,id:string,para:number):StudySave=>({...s,read:{...s.read,[id]:{...s.read[id],para}}});
 export function finishRead(s:StudySave,id:string,para:number):StudySave{const seq=s.seq+1,was=s.read[id];
   return {...s,seq,nod:id,read:{...s.read,[id]:{para,done:true,doneAt:was?.done?was.doneAt??seq:seq}}}}
 export const readState=(s:StudySave,id:string):'new'|'reading'|'done'=>s.read[id]?.done?'done':s.read[id]&&s.read[id].para>0?'reading':'new';
 
-// ---- quiz
+// quiz
 export const norm=(x:string)=>x.trim().replace(/\s+/g,'');
 export const isRight=(q:BookQuestion,a:number|string)=>q.kind==='mc'?a===q.answer:typeof a==='string'&&norm(a)===norm(q.answer);
 export function startQuiz(s:StudySave,id:string,rev:number):StudySave{const was=s.quiz[id];
@@ -74,7 +75,7 @@ export function quizAt(r:QuizRun|undefined,n:number):{i:number;explain:boolean;r
   return {i:r.answers.length,explain:false,result:false}}
 export const rightCount=(qs:BookQuestion[],r:QuizRun)=>r.answers.filter((a,i)=>qs[i]&&isRight(qs[i],a)).length;
 
-// ---- what Buffett offers: the books read, newest first, each with its quiz's state
+// what Buffett offers: the books read, newest first, each with its quiz's state
 export type QuizStatus={kind:'none'|'new'|'progress'|'done'|'missing';k:number;n:number;paid:boolean};
 export function quizStatus(s:StudySave,id:string):QuizStatus{const q=quizOf(id);if(!q)return {kind:'missing',k:0,n:0,paid:false};
   const r=s.quiz[id],n=q.questions.length;

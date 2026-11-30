@@ -1,13 +1,12 @@
-// 집과 마을 (docs/house-village.md, PM 설계 2026-11-19): every visit starts at the desk in the house. The day is a quiz
-// bundle of quiz papers (core/desk.ts) and, from quiz Lv.5 on, one case file (core/casefile.ts). The door opens once the
+// 집과 마을: every visit starts at the desk in the house. The day is a quiz bundle of quiz papers (core/desk.ts) and,
+// from quiz Lv.5 on, one case file (core/casefile.ts). The door opens once the
 // quiz is done. Pure: the screen keeps the save, these say what the desk looks like and what 보리 says.
-//
-// Two kinds of state are kept apart (설계 7장): the account's quiz level and unlock (they never go back), and today's quiz
-// and case progress (a new Korean day starts them over).
+// Two kinds of state are kept apart: the account's quiz level and unlock (they never go back), and today's quiz and
+// case progress (a new Korean day starts them over).
 import {DESK,KO_COUNT,type DeskDay} from './desk';
 const N=()=>KO_COUNT[DESK.perDay]??String(DESK.perDay);
 
-// 2장, 9-4: the unlock level lives in DESK (core/desk.ts); the check and the lock plate read the same value
+// the unlock level lives in DESK (core/desk.ts); the check and the lock plate read the same value
 export const HOUSE={unlockLevel:DESK.unlockLevel};
 
 // the Korean date (Asia/Seoul) of a moment, whatever the device's time zone
@@ -16,10 +15,11 @@ export function kstDay(at:number|Date=Date.now()){
   return k.getUTCFullYear()+'-'+String(k.getUTCMonth()+1).padStart(2,'0')+'-'+String(k.getUTCDate()).padStart(2,'0');
 }
 
-// what is kept for the house (one save per account; app/proto3d/house-store.ts)
+// what is kept for the house (one save per account; app/garden/house-store.ts)
 export type CaseStatus='new'|'open'|'done';
 export type HouseSave={v:1;
-  // the account: unlocked for good once the level is reached; unlockedOn = the day it happened (the drawer opens that day)
+  // the account: unlocked for good once the level is reached; unlockedOn = the day it happened (the drawer opens that
+  // day)
   unlocked:boolean;unlockedOn:string|null;
   // the case of each day: which file and how far (the bookmark lives with the file, core/casefile.ts)
   cases:{day:string;packId:string;status:CaseStatus}[];
@@ -54,7 +54,7 @@ export function putDesk(h:HouseSave,d:DeskDay):HouseSave{
 }
 export const seenPapers=(h:HouseSave)=>[...new Set(h.desk.flatMap(d=>d.stamps.map(s=>s.id)))];
 export const caseOf=(h:HouseSave,day:string)=>h.cases.find(c=>c.day===day)??null;
-// today's case file is handed out once; the server checks the same (설계 7장) — here the device keeps it
+// today's case file is handed out once; the server checks the same — here the device keeps it
 export function assignCase(h:HouseSave,day:string,packId:string):HouseSave{
   if(!h.unlocked||caseOf(h,day))return h;
   return {...h,cases:[...h.cases.slice(-60),{day,packId,status:'new'}]};
@@ -65,13 +65,13 @@ export function setCaseStatus(h:HouseSave,day:string,status:CaseStatus):HouseSav
 }
 export const hear=(h:HouseSave,id:string):HouseSave=>h.heard.includes(id)?h:{...h,heard:[...h.heard,id]};
 
-// the desk as the player sits down (설계 2장 표). One of six states:
-//   quiz        before Lv.5, today's quiz not done: one sheet, the drawer locked, the door shut
-//   locked-done quiz done, still under Lv.5: the sheet stamped, 보리 closes the day, the door open
-//   unlocked    today's quiz just reached Lv.5: the latch comes off, 보리 brings out the first case file
-//   quiz-first  unlocked before, a new day: the sheet first, today's case file beside it
-//   case        quiz done, today's case not finished: the file (new or bookmarked), the door open
-//   day-done    both done: things put away, 보리 turns toward the door
+// the desk as the player sits down. One of six states
+// quiz before Lv.5, today's quiz not done: one sheet, the drawer locked, the door shut locked-done quiz done, still
+// under Lv.5: the sheet stamped, 보리 closes the day, the door open unlocked today's quiz just reached Lv.5: the latch
+// comes off, 보리 brings out the first case file quiz-first unlocked before, a new day: the sheet first, today's case
+// file beside it
+// case quiz done, today's case not finished: the file (new or bookmarked), the door open day-done both done: things
+// put away, 보리 turns toward the door
 export type DeskState='quiz'|'locked-done'|'unlocked'|'quiz-first'|'case'|'day-done';
 export function deskState(o:{unlocked:boolean;unlockedOn:string|null;quizDone:boolean;caseStatus:CaseStatus|null;day:string}):DeskState{
   if(!o.unlocked)return o.quizDone?'locked-done':'quiz';
@@ -81,12 +81,12 @@ export function deskState(o:{unlocked:boolean;unlockedOn:string|null;quizDone:bo
   if(o.unlockedOn===o.day&&(o.caseStatus===null||o.caseStatus==='new'))return 'unlocked';
   return 'case';
 }
-// the door opens with the day's quiz (2장: going out is possible once the quiz is done)
+// the door opens with the day's quiz
 export const doorOpen=(d:DeskState)=>d!=='quiz'&&d!=='quiz-first';
 // what 보리 says as you look up (no advice, no calls on prices)
 export function boriLine(d:DeskState,o:{first:boolean;level:number;caseStatus:CaseStatus|null;started?:boolean}):string{
   switch(d){
-    // 피드백 2026-11-25: plain, short lines (no "맛있는 문제", no errands for 보리)
+    // plain, short lines (no "맛있는 문제", no errands for 보리)
     case 'quiz':return o.started?'하던 데서 이어서 풀자.':`왔구나. 오늘 퀴즈는 ${N()} 문제야.`;
     case 'locked-done':return '오늘 퀴즈 끝! 문 열어 뒀어.';
     case 'unlocked':return '풀어 볼 사건이 하나 있어. 펼쳐 볼래?';

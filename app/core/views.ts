@@ -1,8 +1,8 @@
-// Two views on one stock (멘토링 2026-11-22, 1.3·1.4): the company's books and the price's path are read apart, and
-// when they disagree the player is told so instead of being given one verdict. Books (토리·루온): F-score and the
-// O-score bankruptcy odds, the team's fundamentals models. Path (모아): the daily closes against their 60-day average.
-// A healthy book under a falling price is the value-trap case: the company not being broken is not the same thing as
-// the holding doing well, so the two are shown side by side. Nothing here says to buy or sell.
+// Two views on one stock: the company's books and the price's path are read apart, and when they disagree the player
+// is told so instead of being given one verdict. Books (토리·루온): F-score and the O-score bankruptcy odds, the team's
+// fundamentals models. Path (모아): the daily closes against their 60-day average. A healthy book under a falling price
+// is the value-trap case: the company not being broken is not the same thing as the holding doing well, so the two
+// are shown side by side. Nothing here says to buy or sell.
 import type {Bar} from './jigi/stocks';
 
 // what the books say: fscore 0~9 (higher is healthier), oscore: bankruptcy odds in % (last quarter → this quarter)

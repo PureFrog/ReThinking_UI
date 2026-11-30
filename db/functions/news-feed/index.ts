@@ -1,10 +1,10 @@
 // Supabase edge function (Deno): today's real news on the player's stocks, from the NAVER API HUB news search
-// (app/core/content/live/naver.ts). Shown in the 통신기 뉴스 탭 and the 뉴스 표지판 in place of the 모의 기사.
-// Signed-in players who entered an invite code only (same gate as portfolio-read). Each stock's search is kept in
-// news_cache (db/migrations/016_news_cache.sql) for 30 minutes, so many players on one stock cost one call: the
-// search allows 25,000 calls a day. A failed search falls back to the stock's last cached list, else nothing.
-// Build one pasteable file: node tools/build-functions.mjs news-feed  →  db/functions/news-feed/bundle.js
-// Secrets (Supabase → Edge Functions → Secrets): NAVER_API_HUB_CLIENT_ID, NAVER_API_HUB_CLIENT_SECRET. Never in the repo.
+// (app/core/content/live/naver.ts). Shown in the 통신기 뉴스 탭 and the 뉴스 표지판 in place of the 모의 기사. Signed-in players who
+// entered an invite code only (same gate as portfolio-read). Each stock's search is kept in news_cache
+// (db/migrations/016_news_cache.sql) for 30 minutes, so many players on one stock cost one call: the search allows
+// 25,000 calls a day. A failed search falls back to the stock's last cached list, else nothing.
+// Build one pasteable file: node tools/build-functions.mjs news-feed → db/functions/news-feed/bundle.js Secrets
+// (Supabase → Edge Functions → Secrets): NAVER_API_HUB_CLIENT_ID, NAVER_API_HUB_CLIENT_SECRET. Never in the repo.
 // deno-lint-ignore-file no-explicit-any
 import {NAVER_NEWS_URL,naverItems,naverQuery,type LiveNews} from '../../../app/core/content/live/naver';
 declare const Deno:any;

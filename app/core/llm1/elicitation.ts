@@ -1,15 +1,15 @@
-// 1번 LLM detection talk — the evidence-collection session (port of 정균 fds_llm1/elicitation.py, design 3.3–3.7,
-// 8.2, 9.1–9.3): after a stop-loss signal on a holding, 보리 hears in the player's own words why they hold it.
-// Evidence is quotes of the player's messages; finishing is checked by rules; the packet is the active quotes in order.
+// 1번 LLM detection talk — the evidence-collection session (port of 정균 fds_llm1/elicitation.py, design 3.3–3.7, 8.2,
+// 9.1–9.3): after a stop-loss signal on a holding, 보리 hears in the player's own words why they hold it. Evidence is
+// quotes of the player's messages; finishing is checked by rules; the packet is the active quotes in order.
 import {MessageIndex,isBackchannel,validateSourceRefs,type Msg,type SourceRef} from './validate';
 
 export const EVIDENCE_KINDS=['claim','reason','horizon','condition','background'] as const;
 export const ORIGINS=['user_initiated','topic_prompted','new_reflection'] as const;
-// 사용자가 추가 설명을 시작한 신호 → finish 금지 (설계 3.5)
+// 사용자가 추가 설명을 시작한 신호 → finish 금지
 const CONTINUE=/(그리고\s*하나\s*더|하나\s*더\s*있|또\s*있어|그리고\.{0,3}$|\.\.\.$|…$|잠깐만?)/;
 // 더 없다는 신호 (limited_more 근거)
 const NO_MORE=/(더\s*는?\s*없|그게\s*다|잘\s*모르겠|몰라|그냥\s*그래|딱히\s*없|이유\s*없)/;
-// 분석 중단·보류 요청 (limited_more와 구분, 설계 3.6)
+// 분석 중단·보류 요청
 const STOP=/(그만\s*(하자|해)|분석\s*하지\s*마|다음에\s*(하자|얘기)|나중에\s*(하자|얘기)|이\s*얘기\s*그만)/;
 export const isStopRequest=(t:string|null|undefined)=>!!t&&STOP.test(t);
 
@@ -89,9 +89,9 @@ export function validateFinish(s:Session,el:ElicitationBlock,current:string|null
   else if(el.finish_reason!=='no_basis')return [false,`알 수 없는 finish_reason: ${el.finish_reason}`];
   return [true,'ok'];
 }
-// 전달 패킷 v2.0 (정균 changed_files, 2026-11-17): 본문 = conversation(질문·답 쌍). 나머지는 전달·멱등 처리 메타데이터.
+// 전달 패킷 v2.0: 본문 = conversation(질문·답 쌍). 나머지는 전달·멱등 처리 메타데이터.
 // answer = 수집 세션의 사용자 발언 원문(메시지 하나 = 항목 하나). question = 그 발언 바로 앞 캐릭터 대사가 질문이었으면
-// (asked_questions에 있거나 '?'로 물었으면) 그 대사, 반응만 했거나 사용자가 연달아 말했으면 null.
+// 그 대사, 반응만 했거나 사용자가 연달아 말했으면 null.
 // 정정·철회 발언도 말한 순서대로 들어간다. 근거(evidence)는 서버 안에서 종료 검증에만 쓴다.
 export type QA={question:string|null;answer:string};
 export type Packet={schema_version:'2.0';request_id:string;detection_event_id:string;company_id:string|null;collection_revision:number;finish_reason:string|null;

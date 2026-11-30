@@ -1,6 +1,6 @@
-// Holdings coming in from a brokerage (멘토링 2026-11-22, app/core/holdings-in.ts): one standard line for every source,
-// untrusted messages cleaned, the buying day asked once, the account as the garden's source of truth, the MTS badges
-// matching the garden's notes, and the embed handshake.
+// Holdings coming in from a brokerage: one standard line for every source, untrusted messages cleaned, the buying day
+// asked once, the account as the garden's source of truth, the MTS badges matching the garden's notes, and the embed
+// handshake.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';

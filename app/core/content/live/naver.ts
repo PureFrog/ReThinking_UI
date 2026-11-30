@@ -1,10 +1,10 @@
-// News from the NAVER API HUB news search (사용자 2026-11-26 "신문기사 → 실제 기사로"). The search gives a headline, the
-// publisher's link, the Naver link, a short description and the time; the body is never fetched (no licence for it).
-// Called only from the server function db/functions/news-feed (the keys never reach the browser):
-//   GET https://naverapihub.apigw.ntruss.com/search/v1/news?query=&display=&start=&sort=date
-//   headers X-NCP-APIGW-API-KEY-ID / X-NCP-APIGW-API-KEY (NCP console → API HUB → 검색), 25,000 calls a day
-// Kept: only articles whose headline names the company as a word (삼성전자 yes, 삼성전자우·삼성전자서비스 no), the same
-// rule the sudden-drop model uses (investment-evidence-system news_review.name_in).
+// News from the NAVER API HUB news search. The search gives a headline, the publisher's link, the Naver link, a short
+// description and the time; the body is never fetched (no licence for it). Called only from the server function
+// db/functions/news-feed (the keys never reach the browser): GET
+// https://naverapihub.apigw.ntruss.com/search/v1/news?query=&display=&start=&sort=date
+// headers X-NCP-APIGW-API-KEY-ID / X-NCP-APIGW-API-KEY (NCP console → API HUB → 검색), 25,000 calls a day
+// Kept: only articles whose headline names the company as a word (삼성전자 yes, 삼성전자우·삼성전자서비스 no), the same rule the
+// sudden-drop model uses.
 import {decode,excerpt} from './rss';
 
 export const NAVER_NEWS_URL='https://naverapihub.apigw.ntruss.com/search/v1/news';
@@ -12,16 +12,16 @@ export type NaverRaw={title?:unknown;originallink?:unknown;link?:unknown;descrip
 export type LiveNews={id:string;code:string;title:string;summary:string|null;press:string;publishedAt:string;url:string;theme:NewsTheme};
 export type NewsTheme='실적'|'업황'|'정책'|'공시';
 
-// the names the press writes for a stock when it is not the listing name (NAVER → 네이버): the first is searched, any
-// of them in a headline counts
+// the names the press writes for a stock when it is not the listing name (NAVER → 네이버): the first is searched, any of
+// them in a headline counts
 const ALIASES:Record<string,string[]>={'035420':['네이버','NAVER'],'005490':['포스코홀딩스','POSCO홀딩스','포스코'],'005380':['현대차','현대자동차'],
   '373220':['LG에너지솔루션','LG엔솔'],'207940':['삼성바이오로직스','삼성바이오'],'012450':['한화에어로스페이스','한화에어로'],
   '105560':['KB금융','KB금융지주'],'055550':['신한지주','신한금융'],'086790':['하나금융지주','하나금융'],'068270':['셀트리온'],
   '000270':['기아'],'051910':['LG화학'],'006400':['삼성SDI'],'028260':['삼성물산'],'032830':['삼성생명'],'003550':['LG'],'034730':['SK'],
   '017670':['SK텔레콤','SKT'],'030200':['KT'],'066570':['LG전자'],'009150':['삼성전기'],'010130':['고려아연'],'011200':['HMM'],'316140':['우리금융지주','우리금융']};
 export const namesOf=(code:string,name:string)=>[...new Set([...(ALIASES[code]??[]),name])];
-// the newest 100 (the most one call gives): a busy name's headlines about its group companies (카카오뱅크, 카카오페이)
-// are dropped by the name rule, so 30 could leave none
+// the newest 100 (the most one call gives): a busy name's headlines about its group companies (카카오뱅크, 카카오페이) are
+// dropped by the name rule, so 30 could leave none
 export const naverQuery=(name:string,code='')=>({query:`"${namesOf(code,name)[0]}"`,display:'100',start:'1',sort:'date'});
 
 const esc=(s:string)=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -59,8 +59,8 @@ const THEME_WORDS:[NewsTheme,RegExp][]=[
   ['정책',/정부|정책|규제|법안|금리|관세|세제|지원책|금융위|공정위|국회|당국/]];
 export const themeOf=(title:string,summary:string|null):NewsTheme=>THEME_WORDS.find(([,re])=>re.test(title)||(!!summary&&re.test(summary)))?.[0]??'업황';
 
-// a reporter's byline at the head of the description ("| 이코노미사이언스 박성현 기자 |", "[서울=뉴시스] 홍길동 기자 =",
-// "인더스트리뉴스 박현우 기자 ") says nothing about the story: it is dropped
+// a reporter's byline at the head of the description ("| 이코노미사이언스 박성현 기자 |", "[서울=뉴시스] 홍길동 기자 =", "인더스트리뉴스 박현우 기자 ")
+// says nothing about the story: it is dropped
 export function byline(t:string|null){
   if(!t)return t;
   const out=t.replace(/^\|?\s*[^|]{0,24}기자\s*\|\s*/u,'').replace(/^\[[^\]]{0,24}\]\s*/u,'').replace(/^(?:\p{L}{2,12}\s)?[가-힣]{2,4}\s?기자\s*=\s*|^\p{L}{2,12}\s[가-힣]{2,4}\s기자\s+/u,'').trim();

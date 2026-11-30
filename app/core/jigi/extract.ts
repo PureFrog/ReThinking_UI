@@ -1,6 +1,6 @@
-// 지기 J2 (docs/jigi.md): from a saved journal's own words to hypothesis drafts, and confirming one. Until the server
-// brings LLM call A this is the prototype's rule-based split: each sentence of 가설 (and of 반대 근거, as a counter-
-// scenario) becomes a draft with a field, a form, its place in the chain of reasoning and a direction. Nothing is
+// 지기 J2: from a saved journal's own words to hypothesis drafts, and confirming one. Until the server brings LLM call
+// A this is the prototype's rule-based split: each sentence of 가설 (and of 반대 근거, as a counter- scenario) becomes a
+// draft with a field, a form, its place in the chain of reasoning and a direction. Nothing is
 // invented: no dates, numbers or confidence that are not in the text. The player edits, confirms or deletes each.
 import {lastConfirmed} from './stocks';
 import {autoGradable,isRecord} from './hypothesis';
@@ -34,8 +34,8 @@ export function extractDrafts(j:Journal):Draft[]{
 export function missingOf(h:Pick<Hypo,'form'|'domain'|'dir'|'endDate'>){if(isRecord(h as Hypo)||!autoGradable(h as Hypo))return [] as string[];
   const m:string[]=[];if(h.dir==='없음')m.push('방향');if(!h.endDate)m.push('평가 종료일');return m}
 // confirm: a stock-direction hypothesis is fixed against the last confirmed close (its base) and needs an end date
-// after the next close; anything incomplete waits as 보완 대기. A hypothesis whose result I already know is kept as
-// 사후 기록 and never counted. Returns the hypothesis as it is after the try, and what to tell the player.
+// after the next close; anything incomplete waits as 보완 대기. A hypothesis whose result I already know is kept as 사후 기록
+// and never counted. Returns the hypothesis as it is after the try, and what to tell the player.
 export function confirmHypo(j:Journal,h:Hypo,today:string,now:number):{h:Hypo;say:string}{
   if(!h.text.trim())return {h,say:'가설 문장이 비어 있어요'};
   if(!isRecord(h)&&autoGradable(h)&&!h.postHoc){

@@ -1,7 +1,6 @@
-// W2 뿌리 단면 (docs/brief-wow.md): above the ground is the price, below it the company's real strength. Three
-// numbers (content/health.ts) become what the cut-away shows, so the difference reads at a glance:
-//   재무 체력 (F-score 0–9) → how many roots and how thick · 부도 위험 (Ohlson %) → dark spots spreading on the roots
-//   빚 부담 (debt ratio %) → the size of the stone caught in the roots
+// above the ground is the price, below it the company's real strength. Three numbers (content/health.ts) become what
+// the cut-away shows, so the difference reads at a glance: 재무 체력 (F-score 0–9) → how many roots and how thick · 부도 위험
+// (Ohlson %) → dark spots spreading on the roots 빚 부담 (debt ratio %) → the size of the stone caught in the roots
 // A healthy company shows thick clean roots: the contrast is the point, not fear. Nothing here says sell.
 import type {Health} from '../content/health';
 export type Tone='good'|'mid'|'weak';

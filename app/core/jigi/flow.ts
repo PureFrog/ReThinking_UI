@@ -1,4 +1,4 @@
-// One line on how the stock has been moving (feedback 11-17: "어제에 비해 30%가 급격하게 떨어지며 많은 투자자들의
+// One line on how the stock has been moving (: "어제에 비해 30%가 급격하게 떨어지며 많은 투자자들의
 // 혼란을 샀어요!"), shown at the top of each journal page. Only what the bars up to today show: the last day against the
 // one before, the volume against the 20 days before it, the month. No calls on what comes next, no buy/sell.
 import type {Bar} from './stocks';

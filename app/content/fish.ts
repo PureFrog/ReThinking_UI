@@ -1,4 +1,4 @@
-// The pond's fish (feedback 11-17, docs/mockups/otter-fishing.html): twelve for the log, by how rare. Sizes in cm.
+// The pond's fish: twelve for the log, by how rare. Sizes in cm.
 // weight: how often it bites among its rarity. Pure fun, nothing to do with investing.
 export type Rarity='보통'|'희귀'|'전설';
 export type Fish={id:string;name:string;rarity:Rarity;min:number;max:number;color:string;weight:number};

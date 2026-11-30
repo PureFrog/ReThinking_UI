@@ -1,9 +1,9 @@
 // The team's 서서히 verdicts (investment-evidence-system → holding_signals, ops/ui/push_signals.py) turned into the
 // analysts' notes. One row per real holding (stock code + buy date): the three model risk scores and the numbers
 // behind them, from the buy date's filing snapshot to the latest session. Each friend keeps one model
-// (content/analysts.ts: 토리 듀퐁, 모아 올슨, 루온 F-Score); a friend speaks only when their model's risk score
-// reaches the team's line (BAD below, pipeline.py BAD_THRESHOLD). The numbers come from the row; nothing is made up.
-// Wording follows redesign 2장: what the model saw, never "팔아"/"사" or a price call.
+// (content/analysts.ts: 토리 듀퐁, 모아 올슨, 루온 F-Score); a friend speaks only when their model's risk score reaches the
+// team's line (BAD below, pipeline.py BAD_THRESHOLD). The numbers come from the row; nothing is made up.
+// Wording: what the model saw, never "팔아"/"사" or a price call.
 import type {AnalystId,ModelId} from '../content/analysts';
 import type {Holding} from './model';
 
@@ -83,22 +83,23 @@ export function verdictFor(h:Holding,rows:ReadonlyMap<string,HoldingVerdict>):Ho
   return r&&r.status!=='not_covered'&&r.status!=='no_signal'?r:null;
 }
 
-// ── 반박 (rebuttal) results: what the player told 보리 about why they hold, checked against the company's numbers by
-// the team's Toulmin pipeline (investment-evidence-system backend/llm/fds_rebuttal → ops/ui/analysis_worker.py →
-// analysis_results.result, schema toulmin.1). 루온 brings it back as a note on that holding: the decision (S8 D-1..D-5),
-// each of the player's points with its tag, and the open conditions the data could not settle.
+// ── 반박 (rebuttal) results: what the player told 보리 about why they hold, checked against the company's numbers by the
+// team's Toulmin pipeline (investment-evidence-system backend/llm/fds_rebuttal → ops/ui/analysis_worker.py →
+// analysis_results.result, schema toulmin.1). 루온 brings it back as a note on that holding: the decision, each of the
+// player's points with its tag, and the open conditions the data could not settle.
 export type RebuttalDecision='thesis_factually_inconsistent'|'thesis_weakened'|'mixed'|'thesis_supported'|'insufficient_evidence';
 type Mention={mid?:string;span?:string|null;mapping_status?:string|null;evaluation?:{tag?:string|null}|null};
 type Path={path_id?:string;from_mid?:string|null;to_mid?:string|null};
 export type Toulmin={decision?:string|null;as_of?:string|null;claim?:Mention[];grounds?:Mention[];
   warrant?:{explicit?:Path[];bridged?:Path[];chain?:Path[]};rebuttal?:{tag?:string;path_id?:string|null;mid?:string|null}[];
   question_candidates?:{text?:string|null}[];unresolved_items?:unknown[]};
-// dialogue (db/migrations/020): the line 루온 says about the result, written by the pipeline's S10 (generate_momo_dialogue.py:
-// at most four sentences, numbers only inside the company-data quotes it checked, no buy/sell advice); null on older rows
+// dialogue (db/migrations/020): the line 루온 says about the result, written by the pipeline's
+// (generate_momo_dialogue.py: at most four sentences, numbers only inside the company-data quotes it checked, no
+// buy/sell advice); null on older rows
 export type Dialogue={character_message?:string|null;emotion_code?:string|null;asked_cc_id?:string|null;fallback?:boolean|null};
 export type AnalysisRow={request_id:string;company_id:string|null;status:'done'|'insufficient_input'|'failed';decision:string|null;
   result:Toulmin|null;alert_date:string|null;as_of:string|null;analyzed_at:string|null;dialogue?:Dialogue|null};
-// S10's own limit is four sentences; anything far longer than that is not a line from it
+// 's own limit is four sentences; anything far longer than that is not a line from it
 const LINE_MAX=400;
 export function dialogueLine(r:AnalysisRow|null|undefined):{text:string;emotion:string}|null{
   const d=r?.status==='done'?r.dialogue:null,t=typeof d?.character_message==='string'?d.character_message.replace(/\s+/g,' ').trim():'';
@@ -115,11 +116,11 @@ export const DECISION:Record<RebuttalDecision,{headline:string;say:string}>={
   thesis_supported:{headline:'네 근거, 지금 숫자와는 맞아',say:'확인한 건 다 맞아. 그래도 내가 반대편에 서 볼게.'},
   insufficient_evidence:{headline:'판단할 숫자가 아직 부족해',say:'네 말을 확인할 숫자가 모자라. 맞다 틀리다 못 하겠어.'},
 };
-// S8 tags (pipeline_s6_s7_s8.py TAG_DEFINITIONS) in the player's words
+// tags (pipeline_s6_s7_s8.py TAG_DEFINITIONS) in the player's words
 export const TAG:Record<string,string>={supported:'숫자와 일치',partial:'방향은 맞음',contradicted:'숫자와 반대',undercut:'지난 숫자가 약화',
   insufficient:'데이터 부족',direction_only:'방향만 확인',unknown:'확인 못 함',investor_claimed:'확인 안 된 주장',out_of_scope:'모델 밖 이야기'};
 const clip=(t:string,max=22)=>{const s=t.replace(/\s+/g,' ').trim();return s.length>max?s.slice(0,max-1)+'…':s};
-// a point's own tag; when it has none, the tag of a link the data went against on a path that starts from it (the S9
+// a point's own tag; when it has none, the tag of a link the data went against on a path that starts from it (the
 // rebuttal list: e.g. "매출이 좋아질 것 같아" undercut on revenue→gross_margin)
 function tagOf(m:Mention,against:ReadonlyMap<string,string>){
   const t=m.evaluation?.tag??(m.mid?against.get(m.mid):undefined);return t?TAG[t]??t:'확인 못 함'}
@@ -147,26 +148,26 @@ export function rebuttalNote(h:Holding,r:AnalysisRow):RebuttalNote|null{
   // checked points first (a tag the data gave), then the rest, four at most
   const rows=points.map(m=>({m,v:tagOf(m,against)})).sort((a,b)=>Number(a.v==='확인 못 함')-Number(b.v==='확인 못 함'));
   for(const {m,v} of rows){const k=clip(m.span!);if(seen.has(k))continue;seen.add(k);facts.push({k:`“${k}”`,v});if(facts.length>=4)break}
-  // the open conditions' own wording comes from machine-drafted cards (S2, review_status draft) and reads badly:
-  // count them here; the words wait until the cards are reviewed
+  // the open conditions' own wording comes from machine-drafted cards and reads badly: count them here; the words
+  // wait until the cards are reviewed
   const open=(t.question_candidates??[]).filter(q=>!!q.text&&!!q.text.trim()).length;
   if(open)facts.push({k:'숫자로 못 가린 조건',v:`${open}개`});
   const asOf=r.as_of??t.as_of;if(asOf)facts.push({k:'기업 데이터 기준',v:asOf});
-  // 루온 says the pipeline's own line when it made one (S10); older rows keep the fixed line of the decision
+  // 루온 says the pipeline's own line when it made one; older rows keep the fixed line of the decision
   const said=dialogueLine(r);
   return {holdingId:h.id,analyst:'luon',model:'rebuttal',loss:false,headline:words.headline,evidence:facts,say:said?.text??words.say,request:r.request_id,
     counter:{hold:'들고 가는 이유, 숫자로 확인된 것만 남기면 뭐가 남아?',review:'확인 못 한 조건이 풀리면 생각이 바뀔 수도 있지 않아?',
       watch:'못 가린 조건, 언제 어떤 숫자로 확인할 거야?'}};
 }
 
-// ── what the server sent this visit (proto3d/model-signals.ts fills it; content/signals.ts reads it)
+// ── what the server sent this visit (garden/model-signals.ts fills it; content/signals.ts reads it)
 const VERDICTS=new Map<string,HoldingVerdict>();
 let ANALYSES=new Map<string,AnalysisRow>();
 export function setVerdicts(rows:readonly HoldingVerdict[]){VERDICTS.clear();for(const r of rows)VERDICTS.set(verdictKey(r.code,r.buy_date),r)}
 export function setAnalyses(rows:readonly AnalysisRow[]){ANALYSES=latestByCompany(rows)}
 export const verdicts=():ReadonlyMap<string,HoldingVerdict>=>VERDICTS;
 export const analysisFor=(code:string|undefined)=>code?ANALYSES.get(code)??null:null;
-// 루온's first line in the debate: the newest S10 line about a stock the player still holds, for LUON_LINE_DAYS after the
+// 루온's first line in the debate: the newest line about a stock the player still holds, for LUON_LINE_DAYS after the
 // analysis (then the usual "어느 종목 얘기할래?" comes back)
 export const LUON_LINE_DAYS=3;
 export function luonOpener(holdings:readonly {code?:string;name:string;real?:boolean;virtual?:boolean}[],now:number,
@@ -179,9 +180,10 @@ export function luonOpener(holdings:readonly {code?:string;name:string;real?:boo
 }
 // the row for a real holding, whatever its status (the deep sheet says not_covered / no_signal in words)
 export const rowFor=(h:Holding)=>h.real&&h.code&&!h.virtual?VERDICTS.get(verdictKey(h.code,h.date))??null:null;
-// ── 급락 (models/sudden/events.py, daily: investment-evidence-system ops/ui/push_drops.py → drop_events). A drop day is
-// one whose return against the market index (AR) is at or below -1.96 times its usual spread (σ over the 120 sessions
-// before). Drops within 10 sessions are one event. 모아 brings the newest event since the buying day, while it is recent.
+// ── 급락 (models/sudden/events.py, daily: investment-evidence-system ops/ui/push_drops.py → drop_events). A drop day
+// is one whose return against the market index (AR) is at or below -1.96 times its usual spread (σ over the 120
+// sessions before). Drops within 10 sessions are one event. 모아 brings the newest event since the buying day, while it
+// is recent.
 export type DropEvent={code:string;drop_date:string;last_hit_date:string;n_hit_days:number;ret_pct:number|null;
   index_ret_pct:number|null;ar_pct:number|null;sigma_ar_pct:number|null;z:number|null;market_adjusted:boolean};
 export type DropNote={holdingId:number;analyst:'moa';model:'crash';loss:true;headline:string;evidence:Fact[];say:string;
@@ -201,7 +203,7 @@ const pct=(v:number|null,d=1)=>v==null?'-':`${v>0?'+':''}${v.toFixed(d)}%`;
 export function dropNote(h:Holding,r:DropEvent):DropNote{
   const times=r.z!=null?Math.abs(r.z).toFixed(1):null;
   return {holdingId:h.id,analyst:'moa',model:'crash',loss:true,drop:`${r.code}:${r.drop_date}`,
-    // AR is the drop; the stock itself can be flat or even up on a day the market jumped (2026-11-11: KOSDAQ +5.6%)
+    // AR is the drop; the stock itself can be flat or even up on a day the market jumped
     headline:r.ar_pct!=null?`${r.drop_date.slice(5).replace('-','/')} 시장 대비 ${r.ar_pct.toFixed(1)}%p`:`${r.drop_date} 급락`,
     evidence:[{k:'그날 등락',v:pct(r.ret_pct)},
       ...(r.market_adjusted?[{k:'코스닥 지수',v:pct(r.index_ret_pct)},{k:'시장 대비',v:pct(r.ar_pct)}]:[]),
@@ -211,13 +213,14 @@ export function dropNote(h:Holding,r:DropEvent):DropNote{
     say:r.ret_pct!=null&&r.ret_pct>=0?'시장이 크게 오른 날 혼자 제자리였어. 이유부터 찾자.':'어, 시장보다 훨씬 크게 빠졌어. 이유부터 찾자.',
     counter:{hold:'평소보다 훨씬 큰 하락이야. 이유도 모르고 버텨?',review:'원인도 모르고 정하면 나중에 복기는 어떻게 해?',watch:'공시 나올 때까지? 안 나오면 언제까지 볼 건데?'}};
 }
-// a real holding whose stock the team's models cover (its verdict row says so): the model's 급락 replaces the app's chart note
+// a real holding whose stock the team's models cover (its verdict row says so): the model's 급락 replaces the app's
+// chart note
 export const coveredBy=(h:Holding)=>{const r=rowFor(h);return !!r&&r.status!=='not_covered'};
 
 export const NOT_COVERED='우리 재무 모델은 아직 120개 종목만 봐. 이 종목은 그 밖이라 가격 신호만 볼 수 있어.';
 export const NO_SIGNAL='이 날짜 기준으로 계산된 재무 신호가 아직 없어.';
 
-// the deep sheet (proto3d/ui/Deep.tsx) for a real holding: the verdict's own numbers instead of the mock roots
+// the deep sheet (garden/ui/Deep.tsx) for a real holding: the verdict's own numbers instead of the mock roots
 export type VerdictRow={id:'fscore'|'ohlson'|'dupont'|'sum';word:string;model:string;value:string;tone:'good'|'mid'|'weak'};
 const toneRisk=(v:number|null,line:number)=>v==null?'mid':v>=line?'weak':v>0?'mid':'good';
 export const VERDICT_WORD:Record<string,string>={Yes:'손실 신호',주의:'주의',No:'신호 없음',유보:'판단 유보'};

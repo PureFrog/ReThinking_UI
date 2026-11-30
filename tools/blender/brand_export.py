@@ -1,14 +1,12 @@
-# Turns the raw logo renders (tools/blender/logo.py → 1800x640 full-frame PNG layers) into what the app ships:
-# each layer cropped to its own box and saved as WebP, the boxes in brand.json, and the app icon at the sizes the web
-# and Android ask for. Runs inside Blender (it brings numpy and an image writer; this PC has no other Python).
-#
-#   blender -b --factory-startup --python tools/blender/brand_export.py -- <renders dir> <out dir>
-#
-# Writes into <out dir> (public/brand):
-#   brand.json             {size:[w,h], morph:[...], layers:{k:[x0,y0,x1,y1]}} in the full frame's pixels
-#   l-<k>.webp             each layer cropped to its box (alpha kept)
-#   logo.webp              the whole end-state logo, cropped to the union of the boxes
-#   icon-512.png, icon-192.png, apple-touch-icon.png (180), favicon-32.png, icon-foreground-432.png
+# Turns the raw logo renders (tools/blender/logo.py → 1800x640 full-frame PNG layers) into what the app ships: each
+# layer cropped to its own box and saved as WebP, the boxes in brand.json, and the app icon at the sizes the web and
+# Android ask for. Runs inside Blender (it brings numpy and an image writer; this PC has no other Python).
+# blender -b --factory-startup --python tools/blender/brand_export.py -- <renders dir> <out dir>
+# Writes into <out dir> (public/brand)
+# brand.json {size:[w,h], morph:[...], layers:{k:[x0,y0,x1,y1]}} in the full frame's pixels l-<k>.webp each layer
+# cropped to its box (alpha kept)
+# logo.webp the whole end-state logo, cropped to the union of the boxes
+# icon-512.png, icon-192.png, apple-touch-icon.png (180), favicon-32.png, icon-foreground-432.png
 import bpy, json, os, sys
 import numpy as np
 

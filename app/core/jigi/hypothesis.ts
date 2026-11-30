@@ -1,7 +1,7 @@
-// 지기 hypotheses and their verdicts (docs/jigi.md 2.4, 3.2). Only "the stock goes up/down by the end date" is graded
+// 지기 hypotheses and their verdicts. Only "the stock goes up/down by the end date" is graded
 // automatically: the confirmed close on the end date (or the trading day before) against the close the day it was
-// confirmed; up is a hit when end > base, down when end < base, equal is a miss. Other hypotheses ("재고가 줄어든다")
-// wait for automatic grading from data the server will bring (자료 대기); actions and counter-scenarios are records only.
+// confirmed; up is a hit when end > base, down when end < base, equal is a miss. Other hypotheses ("재고가 줄어든다") wait
+// for automatic grading from data the server will bring (자료 대기); actions and counter-scenarios are records only.
 import {barOnOrBefore,type Bar} from './stocks';
 import type {Hypo,Journal} from './journal';
 

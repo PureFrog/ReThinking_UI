@@ -1,9 +1,9 @@
--- 012: 팀 모델 결과 (2026-11-23). Run once in Supabase → SQL Editor after 011.
+-- 012: 팀 모델 결과. Run once in Supabase → SQL Editor after 011.
 -- holding_signals: the 서서히 verdict for each real holding in a player's garden (code + buy date), uploaded by
---   investment-evidence-system ops/ui/push_signals.py (GitHub Actions, daily). status not_covered = outside the
---   team's 120 stocks; no_signal = nothing computed for that buy date yet.
+-- investment-evidence-system ops/ui/push_signals.py (GitHub Actions, daily). status not_covered = outside the team's
+-- 120 stocks; no_signal = nothing computed for that buy date yet.
 -- analysis_results: the 반박 (Toulmin) result for each packet in analysis_inbox, written by
---   investment-evidence-system ops/ui/analysis_worker.py (GitHub Actions, every 30 minutes).
+-- investment-evidence-system ops/ui/analysis_worker.py (GitHub Actions, every 30 minutes).
 -- Both are written with the service role only; a signed-in player reads their own rows.
 create table if not exists holding_signals (
   player_id        uuid not null references players(id) on delete cascade,

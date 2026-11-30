@@ -1,8 +1,7 @@
 'use client';
-// The answer in place (멘토링 2026-11-22 1.7: going into a game and back to the MTS is extra work): tapping a stock
-// or its badge on the balance opens this sheet over the MTS. The books and the price path side by side
-// (content/broker/two-views.ts), one line on whether they agree, what the models cannot see. The garden is one
-// button away for the long version, never on the way to the answer.
+// The answer in place: tapping a stock or its badge on the balance opens this sheet over the MTS. The books and the
+// price path side by side (content/broker/two-views.ts), one line on whether they agree, what the models cannot see.
+// The garden is one button away for the long version, never on the way to the answer.
 import {useEffect,useMemo} from 'react';
 import {TIMING} from '../core/timing';
 import {rateOf} from '../core/holdings-in';

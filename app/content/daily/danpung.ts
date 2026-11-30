@@ -1,8 +1,8 @@
-// The 입문 sample (feedback F2, 2026-11-19): 단풍식품 raises its prices and the question is whether customers stay — a
-// target the player can check (판매량, announced each quarter) under a principle on pricing power. A made-up company,
-// made-up numbers and a made-up master; every screen that shows it says so. 솔빛산업 (solbit.ts) is kept for the
-// later tiers. Prices agree with the cards on the anchor days (발표 당일 +2%, 시장 +0.1% · 실적 날 +3%, 시장 +0.2%), and
-// the announced values agree with each other (가격 +8%, 판매량 −1.2% → 매출 +6.6%).
+// The 입문 sample: 단풍식품 raises its prices and the question is whether customers stay — a target the player can check
+// (판매량, announced each quarter) under a principle on pricing power. A made-up company, made-up numbers and a made-up
+// master; every screen that shows it says so. 솔빛산업 (solbit.ts) is kept for the later tiers. Prices agree with the
+// cards on the anchor days (발표 당일 +2%, 시장 +0.1% · 실적 날 +3%, 시장 +0.2%), and the announced values agree with each other
+// (가격 +8%, 판매량 −1.2% → 매출 +6.6%).
 import type {Bar,DailyPack,Observe} from '../../core/game/daily/model';
 import {seriesForPacks,PACK_LEN} from './solbit';
 
@@ -12,7 +12,8 @@ const prices:Bar[]=close.map((c,t)=>[opens[t],c]);
 const index=seriesForPacks([[0,1000],[39,1002],[40,1003],[60,998],[79,1004],[80,1006],[100,1010]],PACK_LEN,13,.004).map(v=>Math.round(v*10)/10);
 
 // what can be checked (the editor sets the base and the band counted as 비슷 beforehand). Before the next results the
-// next quarter is n1; at the results (scene 3) the next one is n2. The announced changes are against each scene's base.
+// next quarter is n1; at the results (scene 3) the next one is n2. The announced changes are against each scene's
+// base.
 const targets=[{id:'vol',label:'단풍식품의 판매량'},{id:'rev',label:'단풍식품의 매출'}];
 const before:Observe={targets,periods:[{id:'n1',label:'다음 분기 실적 발표 때'},{id:'n2',label:'두 분기 뒤 실적 발표 때'}],
   base:'인상 전 분기 대비',flat:2,given:{target:'vol',period:'n1'},
@@ -41,8 +42,8 @@ export const DANPUNG:DailyPack={
   company:{alias:'단풍식품',business:'과자·즉석식품 제조. 대표 제품 단풍칩, 매출의 60%가 대형마트 납품.',qty:100},
   cash:2_000_000,currency:'원',prices,index,evalTick:100,
   market:{calendar:'XKRX',label:'한국 거래일 · 원화',fee:.001},
-  // the flow between moments (feedback F4): headlines on their trading day, names masked as on the cards; the summary
-  // stands in for a feed's excerpt (사용자 2026-11-22), held to the same rules as the headline
+  // the flow between moments: headlines on their trading day, names masked as on the cards; the summary stands in for
+  // a feed's excerpt, held to the same rules as the headline
   news:[
     {tick:12,title:'과자 원재료 값 오름세 이어져, 제과업계 부담 커져',summary:'밀가루와 설탕 수입 단가가 석 달째 올랐다. 업계는 원가 부담을 제품 가격과 판촉비 중 어디서 줄일지 검토하고 있다.',source:'경제 신문'},
     {tick:28,title:'단풍식품, 대형마트와 다음 분기 납품 조건 협의 중',summary:'납품 단가와 매대 행사 횟수가 함께 논의되고 있다. 회사는 협의가 끝나면 조건을 알리겠다고 밝혔다.',source:'업계 전문지'},

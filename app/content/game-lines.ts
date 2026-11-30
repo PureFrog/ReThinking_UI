@@ -1,5 +1,5 @@
-// 관측소 원정: what each analyst says when time stops (docs/game.md 4-1·4-2). Their voices (redesign 2장): tori counts,
-// moa reacts fast, luon asks back. They say what the models saw; none tells the player what to do or where prices go.
+// 관측소 원정: what each analyst says when time stops. Their voices: tori counts, moa reacts fast, luon asks back. They
+// say what the models saw; none tells the player what to do or where prices go.
 import type {CrashEvent,EarningsEvent} from '../core/game/pack';
 const pp=(x:number)=>`${x>0?'+':x<0?'−':''}${Math.abs(x).toFixed(2)}%`;
 export type Read={who:'tori'|'moa'|'luon';text:string};

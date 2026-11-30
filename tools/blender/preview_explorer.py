@@ -1,5 +1,5 @@
-# A front picture of the player's figure dressed four ways, to check the items sit on their sockets.
-#   blender -b --factory-startup --python tools/blender/preview_explorer.py -- public/models/explorer out.png
+# A front picture of the player's figure dressed four ways, to check the items sit on their sockets. blender -b
+# --factory-startup --python tools/blender/preview_explorer.py -- public/models/explorer out.png
 import bpy, math, os, sys
 args = sys.argv[sys.argv.index('--') + 1:]
 SRC, OUT = os.path.abspath(args[0]), os.path.abspath(args[1])

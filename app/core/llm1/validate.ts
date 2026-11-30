@@ -1,7 +1,7 @@
 // 1번 LLM output checks (port of 정균 fds_llm1/validation.py + the daily output contract in schemas.py).
-// - shape, types, enums: checkDaily() (pydantic DailyTurnOutput in Python)
-// - cross conditions: semanticErrors() (design 8.1)
-// - quotes: validateSourceRefs() — an exact substring of a user message that is in this call's input
+// shape, types, enums: checkDaily (pydantic DailyTurnOutput in Python)
+// cross conditions: semanticErrors (design 8.1)
+// quotes: validateSourceRefs — an exact substring of a user message that is in this call's input
 export type Msg={message_id:string;seq:number;role:'user'|'character';text:string;truncated?:boolean;created_at:string};
 export type SourceRef={message_id:string;quote:string};
 export type ProfileChange={op:'set'|'remove'|'unblock';path:string;value?:unknown;basis?:string|null;confidence?:string|null;scope?:string|null;evidence_summary?:string|null;source_refs:SourceRef[]};
@@ -13,7 +13,7 @@ export type DailyOut={reply:Reply|null;conversation_state_update:StateUpdate|nul
 import type {ElicitationBlock,EvidenceChange} from './elicitation';
 export type TurnOut=Omit<DailyOut,'elicitation'>&{elicitation:ElicitationBlock|null};
 
-// 단순 호응: 이것만으로 새 claim/reason을 만들 수 없음 (설계 3.3, 8.2)
+// 단순 호응: 이것만으로 새 claim/reason을 만들 수 없음
 const BACKCHANNELS=new Set(['응','어','ㅇㅇ','웅','그래','그렇지','맞아','그럴 수도 있지','그럴수도','글쎄','음','아','오','넵','네','예','ㅋㅋ','ㅎㅎ','그치','그러게','그럴지도']);
 export const isBackchannel=(t:string)=>{const s=t.trim().replace(/[.!?~… ]+$/,'').trim();return BACKCHANNELS.has(s)||[...s].length<=1};
 
@@ -34,7 +34,7 @@ export function validateSourceRefs(refs:unknown,index:MessageIndex,requireNonEmp
   return null;
 }
 
-// --- shape checks (what pydantic did): returns errors with a path, like "reply.emotion: ..."
+// shape checks (what pydantic did): returns errors with a path, like "reply.emotion:..."
 const isStr=(v:unknown)=>typeof v==='string',orNull=(f:(v:unknown)=>boolean)=>(v:unknown)=>v==null||f(v);
 const ENUMS={op:['set','remove','unblock'],basis:['explicit','inferred'],confidence:['low','medium','high'],usage:['unknown','example_only','considering','in_use','inactive']};
 function keysOnly(o:Record<string,unknown>,allowed:string[],at:string,errs:string[]){for(const k of Object.keys(o))if(!allowed.includes(k))errs.push(`${at}.${k}: 허용되지 않은 키`)}
@@ -117,7 +117,7 @@ function checkElicitation(v:unknown,errs:string[]):ElicitationBlock|null{
   return {base_revision:e.base_revision as number,decision:e.decision as ElicitationBlock['decision'],finish_reason:(e.finish_reason as ElicitationBlock['finish_reason'])??null,
     decision_note:(e.decision_note as string)??'',evidence_changes:changes,unresolved_points:(e.unresolved_points as string[])??[],next_question_goal:(e.next_question_goal as string)??null};
 }
-// 출력 계약 중 스키마로 표현하지 않은 것 (설계 8.1)
+// 출력 계약 중 스키마로 표현하지 않은 것
 export function semanticErrors(out:TurnOut,spontaneous:boolean,mode:'daily'|'elicitation'='daily'):string[]{
   const e:string[]=[];
   if(out.reply==null&&!spontaneous)e.push('사용자 발화에 대한 reply는 null일 수 없음');

@@ -1,7 +1,7 @@
-// Settling a finished run: the two scores (투자 성과, 일지 점수), the XP by policy v1, and the award into
-// investor_progress — only for a ranked run finished on its own day. A practice run, or one finished after midnight,
-// gets its scores but no XP. On the server this is `quest-settle` (design 8): same steps, the ledger is the truth and
-// investor_progress is recomputed from it.
+// Settling a finished run: the two scores (투자 성과, 일지 점수), the XP by policy v1, and the award into investor_progress —
+// only for a ranked run finished on its own day. A practice run, or one finished after midnight, gets its scores but
+// no XP. On the server this is `quest-settle` (design 8): same steps, the ledger is the truth and investor_progress
+// is recomputed from it.
 import {award,defOf,performance,xpFor,type DailyPack,type DailyRun,type InvestorProgress,type RunResult} from './model';
 import {gradeRun,TRIAL_JUDGE,type Judge} from './judge';
 import {judgeForecasts,type Forecast} from './forecast';
@@ -28,8 +28,9 @@ export function settlePending(pack:DailyPack,run:DailyRun,progress:InvestorProgr
     xp:{...xp,startXp:progress.total_xp},judge:'pending',late,pending:true,forecast:judgeForecasts(pack,run,forecasts)}};
 }
 
-// the result in one sentence (design 7 call C): the rule sentence is the facts; the server's model may only reword them
-// (no number, cause or advice of its own — llm-tasks.ts checkExplain), and the rule sentence stands when it cannot
+// the result in one sentence (design 7 call C): the rule sentence is the facts; the server's model may only reword
+// them (no number, cause or advice of its own — llm-tasks.ts checkExplain), and the rule sentence stands when it
+// cannot
 const p2=(x:number)=>`${x>=0?'+':'−'}${Math.abs(x).toFixed(2)}`;
 export function summaryOf(r:RunResult,dims?:{label:string;grade:number}[]):string{
   const vsHold=`계속 보유보다 ${p2(r.excess)}%p ${r.excess>=0?'앞섰고':'뒤졌고'}`;

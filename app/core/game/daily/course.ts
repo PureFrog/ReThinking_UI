@@ -1,14 +1,14 @@
-// SERVER ONLY — never import this from app/proto3d or app/content (tests/daily-quest.test.mjs checks it). (feedback
-// 2026-11-19: 미래 과제의 이름·순서·배정일·선행 조건·시나리오 팩은 백엔드에만.) The course and the one rule that gives a
+// SERVER ONLY — never import this from app/garden or app/content: future quests (names, order, dates,
+// prerequisites, scenario packs) stay on the server. The course and the one rule that gives a
 // player today's request: the request already finished today if there is one (one new request a day), else the first
-// of the course not finished yet. The app only ever receives the single definition handed out.
-// Tiers (feedback F2): each day teaches one new thing, and the help follows it (도움의 양은 그날 새로 배우는 기능에 맞춘다).
-//   입문  target and period given; pick the direction, write why in one line
-//   기초  the target stays given; one new practice a day — evidence, weighing two cards, choosing when to check (the
-//         only day the period is chosen), saying how the view moved since the last scene
-//   중급  choosing the target; the first counterexample day gives target and period again; a rival held alongside
-//   상급  the hypothesis written freely (target, period, direction) with reason, counterexample and a recheck condition
-// The level picks the sample pack when no official one is assigned (content/daily/server-packs.ts serverPackOf).
+// of the course not finished yet. The app only ever receives the single definition handed out. Tiers: each day
+// teaches one new thing, and the help follows it (도움의 양은 그날 새로 배우는 기능에 맞춘다). 입문 target and period given; pick the
+// direction, write why in one line
+// 기초 the target stays given; one new practice a day — evidence, weighing two cards, choosing when to check (the only
+// day the period is chosen), saying how the view moved since the last scene
+// 중급 choosing the target; the first counterexample day gives target and period again; a rival held alongside 상급 the
+// hypothesis written freely (target, period, direction) with reason, counterexample and a recheck condition The level
+// picks the sample pack when no official one is assigned (content/daily/server-packs.ts serverPackOf).
 import type {Aid,QuestDef} from './model';
 const GIVEN:Aid={target:'given',period:'given'};
 export const COURSE:QuestDef[]=[

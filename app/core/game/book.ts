@@ -1,6 +1,6 @@
-// The order book on screen. The packs only have daily bars, so the 10 levels are rebuilt from that day's price and volume:
-// real tick size and price limits, made-up but steady depth (same pack, code and tick → same book). The screen always says
-// "일봉으로 재구성한 호가".
+// The order book on screen. The packs only have daily bars, so the 10 levels are rebuilt from that day's price and
+// volume: real tick size and price limits, made-up but steady depth (same pack, code and tick → same book). The
+// screen always says "일봉으로 재구성한 호가".
 import {barAt,limits,tickOf,type GamePack} from './pack';
 export type Level={price:number;qty:number};
 export type Book={last:number;prev:number;unit:number;upper:number;lower:number;asks:Level[];bids:Level[];volume:number};

@@ -1,20 +1,20 @@
-// Supabase edge function (Deno): talking with 보리 through 정균's 1번 LLM, ported to TypeScript (app/core/llm1).
-// One conversation, one profile and one detection store per player, kept in llm1_docs (db/migrations/004, 005); the
-// model is asked with Structured Outputs (strict JSON schema, daily or elicitation) and every answer is checked by the
+// Supabase edge function (Deno): talking with 보리 through 정균's 1번 LLM, ported to TypeScript (app/core/llm1). One
+// conversation, one profile and one detection store per player, kept in llm1_docs (db/migrations/004, 005); the model
+// is asked with Structured Outputs (strict JSON schema, daily or elicitation) and every answer is checked by the
 // engine before anything is saved.
-// actions:
-//   message {text, client_message_id?}  a line from the player (daily talk, or the stop-loss talk while one is open)
-//   visit   {}                          보리 may speak first, once a visit
-//   open    {signals:[company_id]}      stop-loss signals on holdings → 보리 opens the talk about the oldest one
-//   pause   {} · resume {}              hold or pick up the stop-loss talk
-//   profile {} · forget {path}
-//   reopen  {request_id}                the analysis side sent a delivered packet back for a correction → a new talk
-//   signal  {stock}                     the player picked a stock (name or code) → detection mode on it (core/llm1/signal.ts);
-//                                       a message "/signal 종목명" does the same
-// speaker: 'bori' (default) or 'luon' (토론 캐릭터, 2026-11-24): 루온 has its own persona (persona_luon.json), conversation
-// and detection docs (conversation_luon, detection_luon) and ids ('lu-'); the profile is shared.
-// Every call first closes stop-loss talks left unanswered for 7 days (expireStale); each turn leaves one line in
-// llm1_ops (no message text, db/migrations/006_llm1_ops.sql).
+// actions
+// message {text, client_message_id?} a line from the player (daily talk, or the stop-loss talk while one is open)
+// visit {} 보리 may speak first, once a visit
+// open {signals:[company_id]} stop-loss signals on holdings → 보리 opens the talk about the oldest one pause {} ·
+// resume {} hold or pick up the stop-loss talk
+// profile {} · forget {path}
+// reopen {request_id} the analysis side sent a delivered packet back for a correction → a new talk signal {stock} the
+// player picked a stock (name or code) → detection mode on it (core/llm1/signal.ts); a message "/signal 종목명" does the
+// same
+// speaker: 'bori' (default) or 'luon': 루온 has its own persona (persona_luon.json), conversation and detection docs
+// (conversation_luon, detection_luon) and ids ('lu-'); the profile is shared. Every call first closes stop-loss talks
+// left unanswered for 7 days (expireStale); each turn leaves one line in llm1_ops (no message text,
+// db/migrations/006_llm1_ops.sql).
 // The app sends the player's holdings ({company_id, name}) with each call: they are what company paths may name.
 // After each turn ready packets go to analysis_inbox; only a matching stored hash counts as received (then the raw
 // quotes are dropped from llm1_docs).
@@ -79,7 +79,8 @@ Deno.serve(async(req:Request)=>{
   const persist=async(s:Store)=>{await save('conversation'+suffix,s.conv);if(s.profile!==profile)await saveProfile(s.profile);await save('detection'+suffix,{events:s.events,sessions:s.sessions,jobs:s.jobs})};
   const status=(s:Store)=>{const es=s.sessions.find(x=>x.elicitation_id===s.conv.active_elicitation_id);return es?{status:es.status,company_id:es.company_id}:null};
   if(b.action==='pause'){store=pauseElicitation(store,'user_request');await persist(store);return json({detection:status(store)})}
-  // /signal 종목명 (a message) or a stock picked (signal): resolve it before any AI call; not in the garden → a fixed line
+  // signal 종목명 (a message) or a stock picked (signal): resolve it before any AI call; not in the garden → a fixed
+  // line
   const asked=b.action==='signal'?String(b.stock??'').slice(0,40):b.action==='message'&&typeof b.text==='string'?parseSignal(b.text.slice(0,200)):null;
   let pickedId:string|null=null;
   if(asked!==null){const L=SIGNAL_LINES[speaker],emotion='thinking';
@@ -117,10 +118,9 @@ Deno.serve(async(req:Request)=>{
   else{if(b.action==='visit')store={...store,conv:startVisit(store.conv)};
     const r=await runTurn(store,world,model,{text:b.action==='message'?b.text!.slice(0,2000):null,spontaneous:b.action==='visit',clientMessageId:b.client_message_id??null});
     store=r.store;result=r.result}
-  // hand ready packets to the analysis inbox (receiver: insert once, then compare the stored hash)
-  // A talk numbers its requests per player (ar001, lu-ar001, …), but analysis_inbox.request_id is unique across players:
-  // the row's id is the player's id + the talk's id, in the payload too (2026-11-24: a second player's lu-ar001 would have
-  // been dropped as a duplicate and never analysed)
+  // hand ready packets to the analysis inbox (receiver: insert once, then compare the stored hash) A talk numbers its
+  // requests per player (ar001, lu-ar001, …), but analysis_inbox.request_id is unique across players: the row's id is
+  // the player's id + the talk's id, in the payload too
   const gid=(rid:string)=>`${me.id}:${rid}`;
   const receive:Receiver=async job=>{
     const payload={...job.payload,request_id:gid(job.request_id),supersedes_request_id:job.payload.supersedes_request_id?gid(job.payload.supersedes_request_id):null};

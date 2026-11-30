@@ -1,5 +1,5 @@
-// 일지 캡슐 (core/jigi/capsule.ts, 피드백 C): a draft or a journal with nothing to grade is a record; a hypothesis waiting
-// for its end date seals the capsule for the days left; stars are the share that came true.
+// 일지 캡슐: a draft or a journal with nothing to grade is a record; a hypothesis waiting for its end date seals the
+// capsule for the days left; stars are the share that came true.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';

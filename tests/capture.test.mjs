@@ -22,7 +22,7 @@ test('account numbers, totals, duplicates and junk are dropped; bad JSON is null
 });
 
 test('the return comes from the average and the current price, not the day\'s move beside the price', () => {
-  // the 토스 현재가 view (2026-11-24): 에코프로 avg 184,700, now 69,300, +9.6% today
+  // the 토스 현재가 view: 에코프로 avg 184,700, now 69,300, +9.6% today
   const r=C.parseCapture(JSON.stringify([{name:'에코프로',rate:9.6,price:184700,current:69300},{name:'아이렌',rate:null,price:59672,current:19566},{name:'HLB',rate:-12}]));
   assert.equal(r[0].rate,-62.48);
   assert.equal(r[1].rate,-67.21);

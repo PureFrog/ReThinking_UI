@@ -1,7 +1,7 @@
--- 003: 지기 투자일지 on the server (docs/jigi.md). Run once in Supabase → SQL Editor after 002.
+-- 003: 지기 투자일지 on the server. Run once in Supabase → SQL Editor after 002.
 -- The whole garden (journals included) already syncs through garden_saves (002). These tables keep each journal and
 -- hypothesis as its own row too, so the server can grade from real prices later (price_daily, KRX) and count the
--- league from the rows. The app writes them after each sync (app/proto3d/sync.ts pushJigi). Only the owner reads or
+-- league from the rows. The app writes them after each sync (app/garden/sync.ts pushJigi). Only the owner reads or
 -- writes their rows. Demo pages are never sent; practice pages are sent marked practice and left out of statistics.
 
 create table if not exists journals (

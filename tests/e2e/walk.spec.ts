@@ -1,8 +1,8 @@
-// 유저 워크플로우 (PM 2026-11-21, docs/user-workflow.md): a new account from the entry to the end of the first walk.
-// The list confirmed at the entry goes into the room; the first lesson (paper → level → lock → one paper → door); the
-// village's first walk station by station: 보리 on the square, the farmer plants my stock, the merchant's communicator
-// (the day before's news, the free tree), the farmer's practice harvest into the cart, the librarian's journal, the
-// news board, 나루's fishing, the two shops. Only the current station's person opens.
+// a new account from the entry to the end of the first walk. The list confirmed at the entry goes into the room; the
+// first lesson (paper → level → lock → one paper → door); the village's first walk station by station: 보리 on the
+// square, the farmer plants my stock, the merchant's communicator (the day before's news, the free tree), the
+// farmer's practice harvest into the cart, the librarian's journal, the news board, 나루's fishing, the two shops. Only
+// the current station's person opens.
 import { test, expect, type Page } from "./fixtures";
 import { answerPaper } from "./quiz-answer";
 test.describe.configure({ timeout: 600_000 });
@@ -48,8 +48,8 @@ test("the first walk: entry → room lesson → the village's people one by one"
   // the square: 보리 shows the way; my tree is not planted yet
   await expect(talk(page)).toContainText("만날 사람한테 빛을 비춰 줄게");// 보리's line since 06f4222 (content/villagers.ts square)
   expect((await hk(page)).walk?.planted).toBe(false);
-  // 피드백 2026-11-22: no round of introductions at the start any more (each person introduces themselves when met on
-  // the walk): 보리's line ends with 가 보자, and the walk's card points at the first one, the farmer, lit
+  // no round of introductions at the start any more (each person introduces themselves when met on the walk): 보리's
+  // line ends with 가 보자, and the walk's card points at the first one, the farmer, lit
   await say(page, "가 보자");
   await expect(page.locator(".vl-guide")).toContainText("농부");
   await expect(page.locator(".vl-npc-tag[data-hl=true]")).toHaveText(/농부/);
@@ -67,12 +67,12 @@ test("the first walk: entry → room lesson → the village's people one by one"
   expect((await hk(page)).walk?.planted).toBe(true);
   await say(page, "알겠어");
   await say(page, "가상 밭으로");
-  // the merchant (10:00, open): the start coins (no free tree: the virtual field is where buying and selling is tried,
-  // with game coins), the communicator, the day before's news, a buy with coins
+  // the merchant (10:00, open): the start coins (no free tree: the virtual field is where buying and selling is
+  // tried, with game coins), the communicator, the day before's news, a buy with coins
   await go(page, "상인");
   await expect(talk(page)).toContainText("사고파는 건 여기서", { timeout: 40_000 });
   await say(page, "코인 받고 모의투자 열기");
-  // 2026-11-23: the communicator is the practice-account MTS (ui/Comm.tsx), opened on its 주문 tab
+  // the communicator is the practice-account MTS (ui/Comm.tsx), opened on its 주문 tab
   const comm = page.getByRole("dialog", { name: "모의투자" });
   await expect(comm.getByRole("list", { name: "살 수 있는 종목" }).getByRole("listitem")).toHaveCount(5);
   await comm.getByRole("list", { name: "살 수 있는 종목" }).getByRole("button").first().click();
@@ -82,7 +82,8 @@ test("the first walk: entry → room lesson → the village's people one by one"
   await comm.getByRole("alertdialog", { name: "매수 주문 확인" }).getByRole("button", { name: "매수 확인" }).click();
   await expect(talk(page)).toContainText("심었어!", { timeout: 30_000 });
   await say(page, "농부한테 가기");
-  // selling: 0 cannot be confirmed; the farmer goes to the tree, picks, carries it to the cart, then says when it is paid
+  // selling: 0 cannot be confirmed; the farmer goes to the tree, picks, carries it to the cart, then says when it is
+  // paid
   await go(page, "농부");
   await expect(talk(page)).toContainText("몇 주 팔지 정해", { timeout: 40_000 });
   await say(page, "팔 수량 정하기");
@@ -96,7 +97,7 @@ test("the first walk: entry → room lesson → the village's people one by one"
   await expect(talk(page)).toContainText("수레에 실었어", { timeout: 60_000 });
   await expect.poll(async () => (await hk(page)).walk?.pile).toBe(1);
   await say(page, "도서관으로");
-  // the library (유저 워크플로우 2026-11-23: after selling, before the news)
+  // the library
   await expect.poll(async () => (await hk(page)).walk?.step).toBe("librarian");
   await page.evaluate(() => (window as unknown as { __proto3d: { walkPass: (s: string) => void } }).__proto3d.walkPass("librarian"));
   // the news board
@@ -117,7 +118,7 @@ test("the first walk: entry → room lesson → the village's people one by one"
   await go(page, "옷 상인");
   await expect(talk(page)).toContainText("옷 구경", { timeout: 40_000 });
   await say(page, "옷 보기");
-  // 피드백 2026-11-26: the tailor's is the one place to buy clothes (the room's 옷장 only changes them)
+  // the tailor's is the one place to buy clothes (the room's 옷장 only changes them)
   await expect(page.getByRole("dialog", { name: "내 프로필" }).getByRole("heading", { name: "옷 가게" })).toBeVisible();
   await page.getByRole("button", { name: /닫기|돌아가기/ }).first().click();
   await expect(talk(page)).toContainText("자유롭게 다녀", { timeout: 20_000 });
@@ -125,8 +126,8 @@ test("the first walk: entry → room lesson → the village's people one by one"
   await expect.poll(async () => (await hk(page)).walk?.on).toBe(false);
   // a tree opens its status, read only
   await page.screenshot({ path: info.outputPath("5-free.png") });
-  // 피드백 2026-11-22: back into the house after the first lesson: the room from outside (3인칭) with the teacher and the
-  // librarian, who say what they do the first time; the teacher keeps the quizzes I did
+  // back into the house after the first lesson: the room from outside (3인칭) with the teacher and the librarian, who
+  // say what they do the first time; the teacher keeps the quizzes I did
   await page.evaluate(() => (window as unknown as { __proto3d: { landmark?: (k: string) => void } }).__proto3d.landmark?.("house"));
   await expect.poll(async () => page.evaluate(() => (window as unknown as { __proto3d?: { inside?: boolean } }).__proto3d?.inside), { timeout: 15_000 }).toBe(true);
   await expect(talk(page)).toContainText("책상 뒤에", { timeout: 15_000 });

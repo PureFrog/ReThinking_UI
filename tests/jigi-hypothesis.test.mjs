@@ -1,5 +1,5 @@
-// 지기 J2 (app/core/jigi): rule-based drafts from a journal's own words, confirming (base close, end date, 보완 대기,
-// 사후 기록), the automatic verdict against the mock bars, and one capsule per tree.
+// 지기 J2 (app/core/jigi): rule-based drafts from a journal's own words, confirming (base close, end date, 보완 대기, 사후
+// 기록), the automatic verdict against the mock bars, and one capsule per tree.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';

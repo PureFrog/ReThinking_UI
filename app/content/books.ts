@@ -1,6 +1,6 @@
-// The books the fundamentals models read (F-score, O-score), per stock code. MOCK readings for the KOSDAQ names of the
-// practice account and the MTS demo (멘토링 2026-11-22): made up, labelled 모의 재무 wherever they show. The server (R5,
-// OpenDART) replaces booksOf with the team's model input; nothing else changes.
+// The books the fundamentals models read (F-score, O-score), per stock code. MOCK readings for the KOSDAQ names of
+// the practice account and the MTS demo: made up, labelled 모의 재무 wherever they show. The server replaces booksOf with
+// the team's model input; nothing else changes.
 // The eight are set so every case of core/views.ts shows once: both weak, the value trap (books fine, price down),
 // the price running ahead of weak books, and calm.
 import type {Books} from '../core/views';

@@ -1,7 +1,7 @@
-// 보리 자유 대화 (피드백 2026-11-23 "보리 LLM 나중에 넣을 건데 대화가 없어"): the one place the talk box asks for 보리's
-// answer. Until the LLM is attached, a few placeholder lines answer by what was said (no advice, no price calls).
+// 보리 자유 대화: the one place the talk box asks for 보리's answer. Until the LLM is attached, a few placeholder lines
+// answer by what was said (no advice, no price calls).
 // To attach the LLM: give boriChat a `llm` (history + message → {text, emotion}); the server's boriTalk is wired in
-// Proto3D when signed in. Nothing else in the UI changes.
+// GardenApp when signed in. Nothing else in the UI changes.
 export type ChatLine={who:'bori'|'me';text:string};
 export type ChatReply={text:string;emotion?:string;at?:string};
 export type BoriLLM=(history:ChatLine[],message:string)=>Promise<ChatReply>;

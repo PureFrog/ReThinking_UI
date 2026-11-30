@@ -1,5 +1,5 @@
-// Real holdings get no made-up numbers (2026-11-23): moa's chart note and the 되돌아보기 note read only real bars, a
-// real holding without loaded bars gets nothing (never the mock walk), and the small print says real vs mock prices.
+// Real holdings get no made-up numbers: moa's chart note and the 되돌아보기 note read only real bars, a real holding
+// without loaded bars gets nothing (never the mock walk), and the small print says real vs mock prices.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load-app.mjs';

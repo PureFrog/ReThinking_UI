@@ -1,16 +1,14 @@
 // Supabase edge function (Deno): an official 오늘의 관측소 run, scene by scene (daily_quest_design 8, db/migrations/009).
 // The app never holds more of an official pack than the scene it is on (app/core/game/daily/official.ts sceneDto).
-//   today  {}                               today's one request for this player (the server's course and their record;
-//                                           feedback 2026-11-19: nothing still to come is ever sent), its state, the pack
-//   start  {practice?}                      today's request on today's pack (a finished one only as practice) → the open
-//                                           run, or a new one → the pack cut at scene 1
-//   get    {run}                            the open run again (another device, a reload)
-//   decide {run, scene, fraction, fields}   the hypothesis and the decision committed together → the next cut; after
-//                                           the last scene the whole pack (reveal included), then quest-settle
-//   draft  {run, scene, fields, revision}   save what is being written (design 8 PUT draft); a stale revision →
-//                                           409 with the latest drafts, and the player chooses
-//   hint   {run, field}                     one directionless question from this scene's visible cards only (call B);
-//                                           no model or a refused reply → the fixed help
+// today {} today's one request for this player (the server's course and their record
+// nothing still to come is ever sent), its state, the pack start {practice?} today's request on today's pack (a
+// finished one only as practice) → the open run, or a new one → the pack cut at scene 1
+// get {run} the open run again (another device, a reload)
+// decide {run, scene, fraction, fields} the hypothesis and the decision committed together → the next cut; after the
+// last scene the whole pack (reveal included), then quest-settle draft {run, scene, fields, revision} save what is
+// being written (design 8 PUT draft); a stale revision → 409 with the latest drafts, and the player chooses hint
+// {run, field} one directionless question from this scene's visible cards only (call B); no model or a refused reply
+// → the fixed help
 // Build: node tools/build-functions.mjs quest-play. Secrets: LLM_API_KEY (+ MODEL_HINT) for the hint, optional.
 // deno-lint-ignore-file no-explicit-any
 import {applyDraft,playDecide,sceneDto,type PlayState} from '../../../app/core/game/daily/official';
@@ -25,8 +23,8 @@ const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,
 // the fixed help per field when there is no model (the analyst who asks it, design 3-6)
 const FIXED:Record<FieldKey,'tori'|'moa'|'luon'>={hypo:'tori',reason:'moa',counter:'luon',recheck:'luon',shift:'tori'};
 
-// a day with no published pack (발행 실패일): the oldest approved, never-used pack takes the day (level 0) and the
-// audit says so; with none left, the day is plainly practice on the sample (design 7)
+// a day with no published pack (발행 실패일): the oldest approved, never-used pack takes the day (level 0) and the audit
+// says so; with none left, the day is plainly practice on the sample (design 7)
 async function assignToday(get:(p:string)=>Promise<any[]>,send:(p:string,m:string,b:unknown,pr?:string)=>Promise<Response>,day:string){
   const used=new Set(((await get('daily_assignments?select=pack_id,version')) as any[]).map(a=>`${a.pack_id}@${a.version}`));
   const spare=((await get('packs?status=eq.approved&select=pack_id,version,approved_at&order=approved_at.asc')) as any[]).find(p=>!used.has(`${p.pack_id}@${p.version}`));
@@ -86,7 +84,7 @@ Deno.serve(async(req:Request)=>{
   const pack=await loadPack(row.pack_id,row.version);if(!pack)return json({error:'pack'},404);
   if(b.action==='get')return json({run:row.run_id,quest:row.quest,day:row.day,pack:row.pack_id,version:row.version,dto:sceneDto(pack,row.decisions.length),decisions:row.decisions,drafts:row.drafts,draftRev:row.draft_rev});
   if(b.action==='draft'){
-    // only the scene being played (or one already decided) can hold a draft; never one not opened yet
+    // only the scene being played can hold a draft; never one not opened yet
     const open=pack.scenes.slice(0,Math.min(row.decisions.length+1,pack.scenes.length)).map(s=>s.id);
     const r=applyDraft({drafts:row.drafts??{},rev:Number(row.draft_rev)},String(b.scene??''),b.fields??{},Number(b.revision),open);
     if(!r.ok)return 'conflict' in r?json({error:'conflict',drafts:r.conflict.drafts,revision:r.conflict.rev},409):json({error:r.error},422);

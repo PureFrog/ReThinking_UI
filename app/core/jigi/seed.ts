@@ -1,6 +1,6 @@
 // The demo garden's journals (지기 prototype seed, cut to the demo's stocks): saved pages from the past months, marked
-// demo so they never mix with real statistics (docs/jigi.md 4.3). Each has the two hypotheses the prototype seeds:
-// a premise (recorded only) and the stock's direction (graded automatically from the mock bars, hypothesis.ts).
+// demo so they never mix with real statistics. Each has the two hypotheses the prototype seeds: a premise (recorded
+// only) and the stock's direction (graded automatically from the mock bars, hypothesis.ts).
 import {addMonths,blankFields,type Journal} from './journal';
 import {lastConfirmed,stockOf} from './stocks';
 

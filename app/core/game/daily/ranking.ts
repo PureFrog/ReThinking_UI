@@ -1,6 +1,6 @@
-// The daily ranking (design 6): two tabs, 투자 성과 and 일지 점수, over the ranked first runs of the same day, pack,
-// quest and judge version. Until the server ranks real players these are steady example rows, always labelled; a
-// practice run is shown beside them but never placed. Ties share a place.
+// The daily ranking (design 6): two tabs, 투자 성과 and 일지 점수, over the ranked first runs of the same day, pack, quest
+// and judge version. Until the server ranks real players these are steady example rows, always labelled; a practice
+// run is shown beside them but never placed. Ties share a place.
 export type DailyRow={name:string;ret:number;journal:number;me?:boolean};
 const NAMES=['북극성','새벽창','반사경','망원','천칭','등대','나침반','초점','적도','자오선','은하','극광','삼각점','방위','항성','관측창','측량','성도','궤도','천정'];
 export function sampleDailyRanking(dailyId:string,me:{ret:number;journal:number}|null){

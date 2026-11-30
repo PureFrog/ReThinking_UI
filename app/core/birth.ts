@@ -1,8 +1,8 @@
-// W1 "내 계좌가 정원이 되는 순간" (docs/brief-wow.md): the holdings just put in are born one after another.
+// the holdings just put in are born one after another.
 // Per tree: its card flies to the plot → the ground cracks with a puff of dust → the sapling shoots up to its size,
 // overshoots a little and settles → its state (flowers, wilting, lean) goes on. Then the camera looks once round the
-// garden and the analysts walk in. The first time is the long version; after that (and for trees added later from
-// "내 종목 고치기") only the short one. Lengths live in TIMING (core/timing.ts); this file says where a moment is.
+// garden and the analysts walk in. The first time is the long version; after that (and for trees added later from "내
+// 종목 고치기") only the short one. Lengths live in TIMING (core/timing.ts); this file says where a moment is.
 import {TIMING} from './timing';
 export type BirthPhase='wait'|'card'|'crack'|'grow'|'settle'|'done';
 export type BirthStage='trees'|'orbit'|'walk'|'done';
@@ -29,7 +29,8 @@ export function stageAt(p:BirthPlan,ms:number):BirthStage{
   if(!p.long||ms<p.orbitAt)return 'trees';
   return ms<p.orbitAt+p.orbit?'orbit':'walk';
 }
-// the tree's size while it comes up: nothing until the ground cracks, then a quick rise that overshoots and settles at 1
+// the tree's size while it comes up: nothing until the ground cracks, then a quick rise that overshoots and settles
+// at 1
 const S=1.9;// overshoot (easeOutBack)
 export const easeOutBack=(k:number)=>{const c=Math.min(1,Math.max(0,k))-1;return 1+(S+1)*c*c*c+S*c*c};
 export function growScale(phase:BirthPhase,k:number){

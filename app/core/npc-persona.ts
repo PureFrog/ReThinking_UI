@@ -1,7 +1,7 @@
-// 마을 NPC 페르소나 (팀 문서 npc_personas v3, 2026-11-24, persona_version 2.0): who each one is and how each talks, kept as
-// the team wrote it in content/npc-personas/*.json. The game's fixed lines follow these voices (Proto3D talkOf,
-// content/villagers.ts, ui/House.tsx, ui/Fishing.tsx); the free talks (core/debate-chat.ts, and the teacher's when one is
-// made) give the LLM personaPrompt() as its system prompt when one is attached.
+// 마을 NPC 페르소나: who each one is and how each talks, kept as the team wrote it in content/npc-personas/*.json. The
+// game's fixed lines follow these voices (GardenApp talkOf, content/villagers.ts, ui/House.tsx, ui/Fishing.tsx); the
+// free talks (core/debate-chat.ts, and the teacher's when one is made) give the LLM personaPrompt as its system
+// prompt when one is attached.
 import bori from '../content/npc-personas/npc_bori.json';
 import teacher from '../content/npc-personas/npc_teacher.json';
 import farmer from '../content/npc-personas/npc_farmer.json';

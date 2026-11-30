@@ -1,6 +1,6 @@
 // Which implementation each port uses on the content server (design 7): live when its settings are present, the
-// fixture otherwise — so a pack can be built today with no key, and each source turns live alone once its contract and
-// key exist. The report says which were live.
+// fixture otherwise — so a pack can be built today with no key, and each source turns live alone once its contract
+// and key exist. The report says which were live.
 import type {Ctx,Providers} from '../../core/content/ports';
 import {secFilings,secHoldings} from '../../core/content/live/sec';
 import {policyFeed,registryPhilosophy,vendorActions,vendorMacro,vendorNews,vendorPrices} from '../../core/content/live/vendors';

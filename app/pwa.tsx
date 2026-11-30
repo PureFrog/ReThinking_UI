@@ -1,9 +1,9 @@
 'use client';
-// 앱으로 설치 (PWA, 2026-11-26 "앱 위주 서비스라 PWA 먼저"). Registers public/sw.js in a production build only (the dev
-// server's hot reload and a service worker fight), and keeps the browser's install offer so a button can show it.
-//   Android·PC Chrome/Edge: the browser offers it (beforeinstallprompt) → "앱 설치" opens the browser's own dialog
-//   iPhone·iPad Safari: no such offer → the button explains 공유 → 홈 화면에 추가
-//   already opened as the installed app (standalone): nothing to offer
+// 앱으로 설치. Registers public/sw.js in a production build only (the dev server's hot reload and a service worker fight),
+// and keeps the browser's install offer so a button can show it.
+// Android·PC Chrome/Edge: the browser offers it (beforeinstallprompt) → "앱 설치" opens the browser's own dialog
+// iPhone·iPad Safari: no such offer → the button explains 공유 → 홈 화면에 추가
+// already opened as the installed app (standalone): nothing to offer
 import {useEffect,useState} from 'react';
 
 type Offer=Event&{prompt:()=>Promise<void>;userChoice:Promise<{outcome:'accepted'|'dismissed'}>};

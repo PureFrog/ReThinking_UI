@@ -1,14 +1,13 @@
-// 오늘의 퀴즈: 서류와 도장 (설계 9-2, 9-4). 보리 pushes a bundle of papers over the desk, one at a time; the player reads
-// each and stamps one of two rubber stamps (맞다 / 아니다), or the clock runs out (시간 초과). Each stamp is kept at once,
-// so a visit that leaves halfway goes on from the next paper. The day's experience and the unlock are counted once,
-// when the last paper of the bundle is stamped (finishDay). Pure: the screen keeps the save.
+// 오늘의 퀴즈: 서류와 도장. 보리 pushes a bundle of papers over the desk, one at a time; the player reads each and stamps one of
+// two rubber stamps (맞다 / 아니다), or the clock runs out (시간 초과). Each stamp is kept at once, so a visit that leaves
+// halfway goes on from the next paper. The day's experience and the unlock are counted once, when the last paper of
+// the bundle is stamped (finishDay). Pure: the screen keeps the save.
 import {BOOKS} from './quiz-books';
 import {QUIZ100,TOPIC_LABEL,grade,type Q100,type Resp} from './quiz100';
 
 // the numbers in one place: the unlock check and the lock plate read the same values (9-4)
-// 2026-11-20: 5 papers a day (the doc's 8 cut so a first-time player doesn't tire); with 4 of 5 right a day is 6 xp,
-// so Lv.5 (24 xp) comes in about four days, as 9-4 planned
-// 피드백 2026-11-23 "퀴즈 2개를 주고 다 맞히면 기본 코인, 무한 도전 시작, 한 문제씩 맞힐 때마다 코인, 틀리면 거기서 끝":
+// 5 papers a day (the doc's 8 cut so a first-time player doesn't tire); with 4 of 5 right a day is 6 xp, so Lv.5 (24
+// xp) comes in about four days, as 9-4 planned
 // a day starts with 2 papers; both right pays the base coins and opens the endless run, one paper at a time
 export const DESK={perDay:2,xpRight:1,xpDone:2,perLevel:6,unlockLevel:5};
 export const KO_COUNT=['영','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'];
@@ -20,7 +19,7 @@ const BOOK_TOPIC:Record<string,Topic>={statements:'재무제표',disclosure:'공
 // the quiz books' questions as papers (ids from the book and the page, never renumbered)
 export const bookPapers=():Paper[]=>BOOKS.flatMap(b=>b.questions.map((q,i)=>({id:`book:${b.id}:${i}`,topic:BOOK_TOPIC[b.id]??'판단의 습관',q:q.q,options:q.options,answer:q.answer,why:q.why})));
 
-// 투자학습 퀴즈 100문항 (core/quiz100.ts) as papers: the day's quiz is dealt from these since 2026-11-21
+// 투자학습 퀴즈 100문항 (core/quiz100.ts) as papers: the day's quiz is dealt from these since
 export const quizPapers=():Paper[]=>QUIZ100.map(q=>({id:'q100:'+q.id,topic:TOPIC_LABEL[q.topic]??q.topic,q:q.prompt,options:['O','X'],answer:q.answer==='true'?0:1,why:q.explanation,quiz:q}));
 
 const hash=(s:string)=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
@@ -48,11 +47,10 @@ export function stampPaper(d:DeskDay,p:Paper,choice:0|1|null,resp?:Resp|null):De
   if(p.quiz){const r=choice===null?null:resp??null;return {...d,stamps:[...d.stamps,{id:p.id,choice:r===null?null:0,right:grade(p.quiz,r),...(r===null?{}:{resp:r})}]}}
   return {...d,stamps:[...d.stamps,{id:p.id,choice,right:choice!==null&&choice===p.answer}]};
 }
-// 피드백 2026-11-24 "입장 퀴즈 2개 다 맞히면 500코인, 도전": the day's first 2 papers all right make 500 coins and open a
-// challenge. A challenge stakes what is held now on 2 more papers: both right moves up to the next step's coins, one
-// wrong loses it all. After each step: stop and take it, or challenge again. The first challenge picks 쉬움 or 어려움,
-// fixed for the rest of that day's run (어려움: the harder papers, bigger steps). Each step is the final amount, not
-// added up; the last step ends the run. (어려움's steps are a first guess: the user only set 쉬움's.)
+// the day's first 2 papers all right make 500 coins and open a challenge. A challenge stakes what is held now on 2
+// more papers: both right moves up to the next step's coins, one wrong loses it all. After each step: stop and take
+// it, or challenge again. The first challenge picks 쉬움 or 어려움, fixed for the rest of that day's run (어려움: the harder
+// papers, bigger steps). Each step is the final amount, not added up; the last step ends the run.
 export type Level='easy'|'hard';
 export const CHALLENGE:Record<Level,number[]>={easy:[500,1000,2000,5000,10_000,30_000,100_000],hard:[500,2000,5000,15_000,50_000,150_000,500_000]};
 export const LEVEL_KO:Record<Level,string>={easy:'쉬운',hard:'어려운'};
@@ -65,8 +63,8 @@ export function stepOf(d:DeskDay):number{
   return Math.floor((d.stamps.length-DESK.perDay)/2);
 }
 export const stepCoins=(d:DeskDay,step=stepOf(d))=>step<0?0:CHALLENGE[d.level??'easy'][step]??0;
-// a stamp went down: a wrong paper ends the day (in a challenge at once; the entry pair is read to the end);
-// a pair finished all right waits for the choice (run), or closes the day paid at the last step
+// a stamp went down: a wrong paper ends the day (in a challenge at once; the entry pair is read to the end); a pair
+// finished all right waits for the choice (run), or closes the day paid at the last step
 export function finishDay(d:DeskDay):DeskDay{
   if(d.done)return d;
   const xp=()=>d.stamps.filter(s=>s.right).length*DESK.xpRight+DESK.xpDone;
